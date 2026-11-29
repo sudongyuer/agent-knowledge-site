@@ -34,3 +34,4 @@
 | 2026-11-26 | Generator–verifier gap（生成-验证差距）· 验证不对称：检查答案往往比做出答案容易，验证才是瓶颈 | https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law ；https://www.anthropic.com/research/migrating-api-to-rust |
 | 2026-11-27 | Idempotency（幂等）· 做一次和做十次结果一样，出错可放心重试；幂等键 / 事件去重 | https://stripe.com/blog/idempotency ；https://off-the-laptop.rajesh.workers.dev/ |
 | 2026-11-28 | Mutation testing（变异测试）· 故意埋小 bug 看测试能不能抓到；杀死 / 存活变异体、变异分数 | https://testing.googleblog.com/2021/04/mutation-testing.html ；https://stryker-mutator.io/docs/ |
+| 2026-11-29 | Error bars（误差线）/ 95% 置信区间 · 差距小于抖动不算数；配对差值、bootstrap、基础设施噪声 | https://www.anthropic.com/research/statistical-approach-to-model-evals ；https://www.anthropic.com/research/infrastructure-noise |

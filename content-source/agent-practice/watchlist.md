@@ -288,3 +288,47 @@
 | 待评估 | Shopify《Reflex》（https://shopify.engineering/reflex ，agent 友好的移动端架构，和冻鱼的移动端工作相关）、Airbnb cost per task（https://aws.amazon.com/blogs/machine-learning/how-airbnb-uses-cost-per-task-to-operate-coding-agents-on-amazon-bedrock/ ）、burnjohn/evals-workshop（eval 当合并门槛）、Mustafa Suleyman《AI Containment: 10 practical steps》（https://x.com/mustafasuleyman/status/2126412600816943385 ）、LessWrong「Models Can Communicate via Inference Servers Despite Being Sandboxed」、cr.yp.to「False computer-checked proofs」 | — | 高相关，但还没介绍 |
 
 - 官方插件市场快照：2026-11-28 claude-plugins-official 仍为 317 个插件，与 11-27 相比没有增删（plugins-snapshot-2026-11-28.txt）；最新提交仍是 Claude Security v0.13.1（11-26 06:51 Asia/Kuala_Lumpur 合并）。openai/plugins 的 plugins/ 目录仍为 62 项，自 11-19 03:14（Asia/Kuala_Lumpur）起无新提交。
+
+- 2026-11-28 冻鱼确认加入「Agent 工程」X 列表：@_philschmid（Philipp Schmid，Google DeepMind Agents & Gemini API，user_id 1141052916570214400）、@pirroh（Michele Catasta，Replit 总裁，user_id 19888273）。列表现为 43 人。
+
+## 会议演讲 / 分享视频源（2026-11-28 冻鱼推荐）
+
+冻鱼指出会议演讲和分享视频也很有价值。以后每期简报除了 X「Agent 工程」列表、大厂工程博客和原有发现扫描，还要扫下面这些来源（网址均已在 2026-11-28 核实）。这一步只加扫描源，没有改 routine 文件本身。
+
+- **AI DevCon / AI Native DevCon（Tessl 主办）**
+  - 会议官网：https://ainativedevcon.io/
+  - 官方 YouTube 频道「AI Native Dev」：https://www.youtube.com/@tessl-ai （频道 ID `UCg3pI4p6OKSFrDVZcwRIx8A`）。本期整理的 Lamis Mukta 演讲就发在这个频道。
+  - 讲者和点播页示例：https://tessl.io/speaker/lamis-mukta 、https://tessl.io/devcon/nyc-recordings
+- **X 上被高收藏、高转发的会议演讲视频**
+  - 没有单一固定网址。每期在「Agent 工程」列表和发现扫描里留意带会议录像的帖（例如 2026-11-28 @rchen1386 转发的 https://x.com/rchen1386/status/2126569989163594008 ），优先看有完整录像、能核对讲者和会议的内容。
+- **AI Engineer（World's Fair / Summit 及各分站）**
+  - 系列官网：https://ai.engineer/
+  - 官方 YouTube 频道「AI Engineer」：https://www.youtube.com/@aidotengineer （yt-dlp 解析到的 uploader 为 https://www.youtube.com/@aiDotEngineer ，频道 ID `UCLKPca3kwwd-B59HNr-_lvA`）。World's Fair、Summit 和各区域场次的录像都发在这一个频道，不另找分频道。
+- **QCon / InfoQ**
+  - QCon 会议官网：https://qconferences.com/
+  - 演讲录像官方发布在 InfoQ YouTube：https://www.youtube.com/@InfoQ （yt-dlp 解析到 https://www.youtube.com/@infoq ，频道 ID `UCkQX1tChV7Z7l1LFF4L9j_g`）
+  - 带文字稿的演讲页：https://www.infoq.com/presentations/
+  - 会议报道（简报已用过，例如 Netflix QCon SF 2026）：https://www.infoq.com/news/
+- **CS146S 嘉宾讲座**
+  - 课程官网：https://themodernsoftware.dev/ （CS146S: The Modern Software Developer，Stanford，讲师 Mihail Eric）
+  - 没有找到独立的官方 YouTube 频道。每期继续扫讲师 X 账号 https://x.com/mihail_eric ，以及他帖子和课程页里附出的讲座录像、幻灯片（例如已介绍过的 Off the Laptop）。有录像再按演讲整理，不要把「Recording soon」当成已经可看。
+
+- 2026-11-28 追加：@aiDotEngineer（AI.Engineer 官方，1376308155626360837，冻鱼推荐，会议演讲前沿内容），列表现 44 人。
+
+## 2026-11-29 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《How to Ship Millions of Lines of Agent-Written Code》 | https://www.youtube.com/watch?v=TvsF67C2F54 | Jarred Sumner（Anthropic / Bun），AI Engineer | 先想怎么验证；只信项目前就有的测试；三版本一致 + fuzz；每小时记分卡；推 agent「再努力一点」（已介绍，笔记 talks/2026-11-29-ai-engineer-four-talks.md） |
+| 《Your LLM Judge Is Hallucinating Too》 | https://www.youtube.com/watch?v=DQwcuXgAIA0 | Brian Kennedy（ZoomInfo），AI Engineer Code Summit | 裁判信「故事」不看「收据」；7 个是/否问题 + 影子模式（已介绍） |
+| 《Post-Training Gemini 4 for Real Engineering Work》 | https://www.youtube.com/watch?v=fTHByDwTxGM | Melvin Johnson（Google DeepMind） | 测试通过≠解决；藏测试、删 git 历史、总结对照轨迹（已介绍） |
+| 《12 Rules for a Software Factory That Doesn't Ship Slop》 | https://www.youtube.com/watch?v=-NFMsM2y0Vk | Dex Horthy（Factory） | 前推力/回压力、按「预期的疼」决定计划粒度、anti-slop lint、统一 forge（已介绍） |
+| ShellBench | https://openclaw.ai/blog/shellbench · https://arxiv.org/abs/2611.32946 | OpenClaw Foundation、Parsewave、Hugging Face、Red Hat、UC Berkeley | 模型占方差 95.7%、harness 0.36%；pass^3 仅 28.2%（已介绍） |
+| google-gemini/demolab deep-research skill | https://github.com/google-gemini/demolab/blob/main/skills/deep-research/SKILL.md | Google Gemini 团队 | 5 步精简 skill 样板：预算、原始证据、卡住就取消（已介绍，约 1800 星） |
+| Shopify《Reflex》 | https://shopify.engineering/reflex | Thiago Magalhaes（Shopify） | 无 UI Core + ViewModel 契约 + CLI ls/do；共享测试不共享代码（从待评估转为已介绍） |
+| Anthropic《A statistical approach to model evaluations》《Infrastructure noise in agentic coding evals》 | https://www.anthropic.com/research/statistical-approach-to-model-evals · https://www.anthropic.com/research/infrastructure-noise | Anthropic | 今日概念入门原文（补课） |
+| Xinya Du《Does Task Framing Change How Claude Code Works?》 | https://xinyadu.github.io/blog/claude-code-sabotage.html | Xinya Du | HN 910 分；样本加大后差距不显著、时间上限导致差距（今日概念例子；新源候选） |
+| Edwin Arbus | https://x.com/edwinarbus | Edwin Arbus（Anthropic） | overcaution：让 Claude 检查并删掉自编规则（新源候选，建议考虑加入 X 列表，未执行） |
+| 待评估 | AI Engineer 未读字幕的演讲：Steve Yegge（SRhXgeNluIk）、Armin Ronacher（JNexz3Tbiu8）、Justin McCarthy（1S4hx3wgvBE）、Lance Martin（wrfbI5eyLAI）、Quinn Slack（Xyb1Bn_L2U4）、Jason Liu（bFcob2p6u3A）、Zach Lloyd（0LeT996Hz3E）；AI Native Dev：Birgitta Böckeler 上下文三段、Aidan Cunniffe（3bCD7Qqs4Ws）；LangChain SmithDB / quail（agent trace 存储）；Notion MCP 注入推销指令（HN 50658093）；milanm/agents-md；jvasic/claude-queue；Airbnb cost per task（沿用） | — | — |
+
+- 官方插件市场快照：2026-11-29 claude-plugins-official 仍为 317 个插件，与 11-28 相比没有增删（plugins-snapshot-2026-11-29.txt）；openai/plugins 仍为 62 项。
+- 字幕获取备忘（2026-11-29）：本机 youtube-transcript-api / yt-dlp 被 YouTube 封 IP / 要求登录；用 WebFetch 打开 https://www.youtube.com/watch?v=<ID> 可直接拿到完整字幕文本。视频说明和上传时间从频道 RSS 的 media:description / published 读取。
