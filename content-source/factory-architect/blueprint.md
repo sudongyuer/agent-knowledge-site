@@ -12,7 +12,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 
 # agent 软件工厂蓝图
 
-> 把业内领先团队的真实做法拆成六个问题和一张自主等级表，判断你现在大概在哪一级，给出 8 步落地路线；v2 新增从想法到上线的 8 个阶段，重点讲 UI/UX 怎么交给 agent、怎么自动验证、人怎么高效地看。每步都附可直接复制给 coding agent 的 prompt。
+> 把业内领先团队的真实做法拆成六个问题和一张自主等级表，判断你现在大概在哪一级，给出 8 步落地路线；v2 新增从想法到上线的 8 个阶段，重点讲 UI/UX 怎么交给 agent、怎么自动验证、人怎么高效地看。每步都附可直接复制给 coding agent 的 prompt。v4.1 补上 HumanLayer 的 RPI，作为「人审计划、不必逐行看代码」的开源参考实现。
 
 **目录**
 
@@ -27,6 +27,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
   - [v3 本周新证据：四条真实的工厂流水线](#v3)
   - [v4 本周新证据：「通过」不等于「做对了」](#v4)
 - [3. 落地步骤和可复制 prompt](#steps)
+  - [参考实现：HumanLayer RPI（v4.1）](#rpi)
 - [4. 六个问题逐项分析](#six)
 - [补查名单结果](#people)
 - [5. 从想法到上线：新项目、新需求和 UI/UX（v2）](#flow)
@@ -47,7 +48,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 
 > **一句话结论**
 >
-> 能把人解放出来的不是更聪明的模型，而是更硬的验证：agent 能把应用真跑起来并交出证据，写代码的不给自己验收，判断规则放在改动碰不到的地方，出错能一步撤回。你现在大概在 L2（推测，待确认）。建议先用 8 步走到 L4b：默认 human-on-the-loop，低风险改动自动合并。黑灯工厂只在满足条件的窄车道上试，不作为整仓目标。UI 方面（v2）：把品味写成规则和检查，让 agent 在模拟器里自己操作并交截图录屏，人只挑方向、看 5 分钟审查包、在真机上摸手感。v3：本周 Runway、OpenAI、Cognition 公开了真实的工厂流水线，共同点是「量出最慢的一站再交出去，新权力先陪跑、有数据再放」，所以路线新增第 9 步（仪表盘和摩擦地图）、第 10 步（AI 批准先陪跑）和一条陌生仓库安全检查。v4：Anthropic 和 CircleCI 公开了「测试全绿、结果仍错」的真实案例，所以新增第 11 步（难改的决定先批计划）、第 12 步（验收只信收据、测试不许被悄悄改弱）和一条本机安全自查。
+> 能把人解放出来的不是更聪明的模型，而是更硬的验证：agent 能把应用真跑起来并交出证据，写代码的不给自己验收，判断规则放在改动碰不到的地方，出错能一步撤回。你现在大概在 L2（推测，待确认）。建议先用 8 步走到 L4b：默认 human-on-the-loop，低风险改动自动合并。黑灯工厂只在满足条件的窄车道上试，不作为整仓目标。UI 方面（v2）：把品味写成规则和检查，让 agent 在模拟器里自己操作并交截图录屏，人只挑方向、看 5 分钟审查包、在真机上摸手感。v3：本周 Runway、OpenAI、Cognition 公开了真实的工厂流水线，共同点是「量出最慢的一站再交出去，新权力先陪跑、有数据再放」，所以路线新增第 9 步（仪表盘和摩擦地图）、第 10 步（AI 批准先陪跑）和一条陌生仓库安全检查。v4：Anthropic 和 CircleCI 公开了「测试全绿、结果仍错」的真实案例，所以新增第 11 步（难改的决定先批计划）、第 12 步（验收只信收据、测试不许被悄悄改弱）和一条本机安全自查。v4.1：把 HumanLayer 开源的 RPI 流程写进蓝图，作为第 11 步「先批计划再动手」的参考实现，并附了一段可在你自己仓库里搭最小版流程的 prompt。
 
 ## 目标和读法 {#goal}
 
@@ -86,6 +87,10 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 | 最小代理权（least agency，v4） | 最小权限原则用在 agent 身上：只给这次任务需要的、短期的权限，不把开发者的全部权限给它。 | agent 会被骗，权限小，被骗了损失也小。 |
 | failIfUnavailable（v4） | Claude Code 沙箱的一个设置：沙箱起不来时，命令直接拒绝运行。 | 不开它的话，沙箱一旦启动失败，命令会在没有沙箱的情况下照常执行。 |
 | 混沌测试（v3） | 故意制造故障，比如 10 倍流量、杀掉服务器、让数据库卡住，看系统扛不扛得住。 | 上线前让 agent 自己找出并修掉会出事的地方。 |
+| RPI（v4.1） | Research-Plan-Implement 的缩写，意思是先调研、再出计划、最后写代码。HumanLayer 开源了一套这样的工作流 skill。 | 把人的审批放在计划和设计文档上，而不是等到代码写完再逐行看。 |
+| 制品 / 工作文档（artifact，v4.1） | 每个阶段留下的一份能审的文档，比如调研报告、设计讨论、结构大纲。 | 下一阶段只读已批准的文档接着做；人改的是文档，不是一大片代码。 |
+| 竖切（vertical slice，v4.1） | 一次做完一条能跑通、能检查的结果，而不是先把数据库、服务、界面各做一层。 | 每一刀结束时人都看得到、测得到，错了不用拆掉整层。 |
+| 检查点（checkpoint，v4.1） | 流程里规定 agent 不能替人做产品和设计决定的关口。 | agent 可以提出选项，决定权留在人手里。 |
 
 ## 1. 自主等级：从每步审批到黑灯工厂 {#levels}
 
@@ -131,7 +136,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 
 v3（2026-11-23）：本周没有拿到关于你的仓库和工作习惯的新信息，等级判断不变，上面的问题仍待你回答。第 9 步的只读仪表盘 prompt 能从 git 历史里回答其中一部分（比如人工介入次数、审批等待时间）。
 
-v4（2026-11-30）：本周仍没有拿到关于你的仓库和工作习惯的新信息，等级判断不变（L2，推测）。上面 5 个问题仍待你回答；新增第 11、12 步和 v4 安全补丁都是只读起步，可以帮你顺带回答其中「有哪些自动检查」「哪些改动必须人看」两题。
+v4（2026-11-30）：本周仍没有拿到关于你的仓库和工作习惯的新信息，等级判断不变（L2，推测）。上面 5 个问题仍待你回答；新增第 11、12 步和 v4 安全补丁都是只读起步，可以帮你顺带回答其中「有哪些自动检查」「哪些改动必须人看」两题。v4.1 加了 HumanLayer RPI 作为第 11 步的参考实现，不改变等级判断。
 
 ## 2. 升到下一级还缺什么 {#gap}
 
@@ -271,6 +276,8 @@ v4 补充（2026-11-30）：L3 → L4a 再加两条：验收只信收据、测�
 顺序的理由：先验证、后并行、再自动化。poteto 说不被信任的循环只会更快地产出没检查过的代码；Anthropic 说没有验证闭环，一个人只能同时盯一两个 Claude。每个 prompt 都不绑定技术栈，要求先给方案、等你确认，并附验收标准和证据要求。
 
 v3 为什么加第 9、10 步：Runway 的经验是「交出去一站，瓶颈就挪到下一站」，所以要先能量出现在最慢的是哪一站；而他们每次放权（AI 批准、调度器）都先陪跑或只读跑，用数据证明和人的判断一致。编号放在最后只是为了不打乱已有步骤，优先级见各步说明。
+
+v4.1 没有新增编号步骤。HumanLayer 的 RPI 是第 11 步「先批计划再动手」的一套开源参考实现，放在本部分末尾，并附了一段可在你自己仓库里搭最小版流程的 prompt。
 
 ### 第 1 步 · 只读体检
 
@@ -491,7 +498,7 @@ v3 为什么加第 9、10 步：Runway 的经验是「交出去一站，瓶颈�
 
 ### 第 11 步（v4）· 计划先批，按「预期的疼」分档
 
-为什么：CircleCI 删掉了「一句 prompt 直接开 PR」的入口，因为太多重要决定在代码写完后才被看到；现在架构师 agent 先写固定结构的计划（结果、设计和上下文、未决问题、走通的例子、工作单元），自动审一遍，再由工程师分两次批。Dex Horthy 的建议是按「改错的可能性 × 改起来多疼」决定计划写多细。这一步把人的注意力集中在撤不回的决定上，正是 human-on-the-loop 该在的位置。出处：circleci.com/blog/chunk-factory、youtube.com/watch?v=-NFMsM2y0Vk
+为什么：CircleCI 删掉了「一句 prompt 直接开 PR」的入口，因为太多重要决定在代码写完后才被看到；现在架构师 agent 先写固定结构的计划（结果、设计和上下文、未决问题、走通的例子、工作单元），自动审一遍，再由工程师分两次批。Dex Horthy 的建议是按「改错的可能性 × 改起来多疼」决定计划写多细。这一步把人的注意力集中在撤不回的决定上，正是 human-on-the-loop 该在的位置。同一思路的开源实现见本部分末尾「参考实现：HumanLayer RPI」。出处：circleci.com/blog/chunk-factory、youtube.com/watch?v=-NFMsM2y0Vk
 
 ```text
 目标：给这个仓库加一道「先批计划、再写代码」的门，并按「预期的疼」决定计划要写多细。这一步只读、出方案，等我确认后才写文件。
@@ -560,6 +567,89 @@ v3 为什么加第 9、10 步：Runway 的经验是「交出去一站，瓶颈�
 
 证据要求：贴出所有读过的文件路径和执行过的命令及输出。
 改任何配置之前，先把方案和 diff 给我看，等我回复「可以」再动手。
+```
+
+### 参考实现：HumanLayer RPI（v4.1） {#rpi}
+
+这不是要你必须使用 HumanLayer 的产品，而是一套已经写好、可以抄进自己仓库的流程。HumanLayer 的开源仓库（Apache-2.0 许可）里有一组叫 Research-Plan-Implement 的 skill，缩写 RPI，意思是先调研、再出计划、最后写代码。我读的是 2026-11-22 的提交 fb899cd（完整哈希 fb899cd8cba767f0392708efc20d00938dec6a87），主要依据是仓库里的说明文档，并用 apps/riptide-rpi-claude-plugin/skills/ 下的 SKILL.md 和模板做了对照。公开文档站点 docs.humanlayer.com 上的对应页面与仓库里的文本一致。
+
+它要解决的问题和第 11 步相同：agent 写代码比人审得快，如果设计是错的，初稿再快也省不了时间。所以把关键选择放到写代码之前，人改一份短文档，比改一个大 PR 便宜。调研只记录现在的系统怎么工作，不选未来方案，这样人能先纠正事实，再让事实变成设计假设。设计文档回答「应该做成什么样」，并记下人做的选择。结构大纲把已批准的设计拆成竖切：每一刀只做完一条能跑通、能检查的结果（比如先用固定数据跑通接口，再用 curl 检查，下一刀再接到真实存储），而不是先把数据库、服务、界面各做完一层。实现按大纲一次做一刀，检查通过后再停下来给人看。
+
+> Coding agents can write code faster than a person can review it. This speed moves the main delay from implementation to review. A fast first draft does not save time when its design is wrong. Planning puts key choices before implementation. Reviewers can change a short document faster than they can change a large pull request.
+>
+> —— HumanLayer《How workflow phases fit together》，仓库提交 fb899cd（2026-11-22）；公开页 https://docs.humanlayer.com/explanation/workflow-phases
+
+#### 怎么选路径，每一步留下什么、人在哪审
+
+创建任务时有四条路径，文档的建议是：选能管住主要风险的最短路径。小改、结果清楚的用 Oneshot；行为或代码形状还不清楚、需要调研和一份合并设计讨论的用 RPI；产品和技术方案需要分开审的用 PRD-Oriented；不需要固定阶段的用 Freeform。当前的 RPI 从结构大纲直接进入实现；更早的变体在大纲和实现之间还有一份详细计划，现在仍然能用，但任务表单不再把它列为单独选项。
+
+| 路径 | 经过的阶段 |
+| --- | --- |
+| Oneshot | 实现，然后开 PR。从 ticket.md 直接实现，中间没有计划阶段 |
+| RPI | 调研问题、调研、设计讨论、结构大纲、实现、开 PR |
+| PRD-Oriented | 调研问题、调研、产品需求文档（PRD）、技术设计文档（TDD，这里不是测试驱动开发）、结构大纲、实现、开 PR |
+| Freeform | 没有固定阶段 |
+| 详细计划（旧路径） | 在结构大纲和实现之间加一份代码级计划；仍可用，但不是任务表单上的单独选项 |
+
+每一步会在任务目录 `.humanlayer/tasks/任务名/` 下留下一份编号文档（`NN-` 前缀按目录里已有文档递增，下面的编号只是文档里的示例）。iterate 开头的 skill 用来按人的意见改已有文档，不另开一份。人在文档上留的云端评论，用 `review-artifact-comments` 一次处理一条。
+
+| 阶段 | 留下的文档 | 人必须守的门 | 能否自动进入下一阶段 |
+| --- | --- | --- | --- |
+| 调研问题 | `NN-research-questions-....md`：只问现在的代码怎么工作，附上工单或用户给出的链接和路径（Key Context Pointers） | 创建这一步在参考文档里写明没有审查检查点；发现问题用 iterate 改 | 可以自动进入调研 |
+| 调研 | `NN-research-....md`：用当前代码和测试里的事实回答问题，带代码引用；不选未来方案。默认不读 ticket.md，除非你点名 | 人可以审、可以要求补充；纠正事实发生在进入设计之前 | 可以自动进入设计讨论，或在 PRD-Oriented 路径进入 PRD |
+| 设计讨论 | `NN-design-discussion-....md`：现状、目标状态、不做的事、选项和未决问题。每个选择保持开放，直到你给出明确答案 | 这是必须由人守的门：agent 不能替你做设计决定；进入大纲必须等你 | 不能自动进入大纲。文档写明设计和大纲的交接一律等人 |
+| PRD（仅 PRD-Oriented） | `NN-prd-....md`，需要时加 mockup HTML：问题、成功标准、用户看得见的方案 | 一次只问一个产品问题，需要你批准完整方案 | 不能自动进入 TDD |
+| TDD（仅 PRD-Oriented；这里指技术设计文档，不是测试驱动开发） | `NN-tdd-....md`，需要时加示意图：系统设计（组件如何交互、接口和存储）和程序设计（代码形状、文件、测试边界）分两段写 | 系统设计、程序设计要分开批准 | 不能自动进入大纲 |
+| 结构大纲 | `NN-structure-outline-....md`：按顺序的竖切，每一刀写范围、文件、自动检查和需要人判断的检查，并汇总成总清单 | 对大纲的反馈只改大纲，绝不开始写代码；进入实现必须等你 | 不能自动进入实现。若工作目录选了 Later，先建 worktree 再实现 |
+| 详细计划（旧路径，可选） | `NN-plan-....md`：把每一刀扩成具体的代码改动和检查步骤 | 实现通常在各阶段之间停下来给你审 | 视工作目录时机，下一步是建 worktree 或开始按计划实现 |
+| 实现 | 代码、测试、提交；进度勾在大纲标题和检查项上（或详细计划的清单上） | 默认一次做一刀，跑检查、报告需要人做的验证、等人审、再提交。你可以要求一次做多刀，或在最后一起看 | 打开自动进入时，实现阶段内部的停顿会去掉，但仍每刀提交；实现完成后可以自动进入写 PR |
+| 开 PR | `pr-description.md` 作为 GitHub PR 正文；改动至少 300 行且至少 5 个文件时，另加 `pr-walkthrough.html`（含任务上下文、实现步骤、diff 摘录和检查结果） | 这是 RPI 的最后一条命令，之后走普通的 PR 审查 | 没有下一步命令 |
+
+工单怎么进来：先在 HumanLayer 产品里连接 GitHub、Linear 或 Jira，创建任务时选一张工单。GitHub 集成文档写明，创建时会再拉一次 issue，存成 `ticket.md`，内容包括 issue 详情、评论和来源链接，图片能导入就存成任务附件。Linear 和 Jira 的文档写的是「从工单创建任务，并保持和来源工单的关联」；产品里的启动说明也写创建路径会把工单存成 `ticket.md`。Linear 另外有一套 18 个工作流状态（每个阶段各有 ready / in-progress / in-review，开发阶段是 ready-for-dev、in-dev、code-review），名称要写对，团队各自配置；打开 Linear 自动推进时，开始 create 或 iterate 会把工单推到「进行中」，写出阶段文档推到「审查中」，开始实现或建 worktree 推到 in-dev。Jira 文档没有写这套状态机，不能假定 Jira 也有同样的列。孤立使用这组 skill、不跑 HumanLayer 产品时，这些状态推进不会自动发生，需要自己把工单正文放到任务目录里。
+
+工作目录：创建任务时可选 Now（先建 worktree 再开第一次会话）、Later（实现前再建立）或 Never（用当前检出）。配置写在 `.humanlayer/workspace.json`（可提交的团队配置）和 `.humanlayer/workspace.local.json`（本机覆盖，不进 git）。这和本蓝图第 6 步是同一件事。
+
+#### 和蓝图已有步骤怎么对上
+
+| 蓝图里的步骤 | RPI 对上的部分 | 注意 |
+| --- | --- | --- |
+| 第 11 步：难改的决定先批计划 | 设计讨论必须等人给出明确答案；结构大纲批准后才写代码。PRD-Oriented 还要先批产品方案，再分两次批系统设计与程序设计 | 和 CircleCI「先批设计、再批工作单元」是同一类门。Dex Horthy 说的前置规划，在这里变成了可运行的 skill |
+| 第 4 步、第 12 步：独立审查和收据式验收 | 实现时先跑检查再等人；大纲每一刀都要写自动检查和需要人判断的检查；describe-pr 会拿完整 diff 对照任务文档 | 这不能替代独立审查 agent。describe-pr 是同一条工作流的收尾，不是「没看过实现过程的审查者」。RPI 文档也没有写「只信收据、不信总结」，那一条仍按第 12 步做 |
+| 第 6 步：worktree 并行 | configure-workspace 写配置，create-worktree（旧名 setup-worktree）按任务建隔离工作目录，可选 Now / Later / Never | 目标相同：每个任务一份互不覆盖的工作目录 |
+| 第 5 部分的计划和实现阶段 | RPI 把「批计划」拆成设计讨论（做选择题）和结构大纲（竖切加检查），实现阶段人可以不在场，但每一刀仍有检查和可选的停顿 | 视觉方向、真机手感仍按第 5 部分的设计和人审阶段处理，RPI 没有替代那一段 |
+| 第 7 步：任务从 issue 来 | 从 Linear、Jira 或 GitHub 工单创建任务，正文进入 ticket.md；Linear 可用 18 个阶段状态配合推进 | 自动改 Linear 状态、把文档链接回工单，依赖 HumanLayer 产品，不是单独拷贝 skill 就会发生的 |
+
+未能确认或需要分开看的地方：我没有实际运行 HumanLayer 桌面应用或云服务，结论来自仓库文档和 skill。插件根目录 README 仍写「for Linear tickets」，但 plugin.json 和文档已经写明也面向 Jira，GitHub issue 也可以开工单。ticket.md 的字段以 GitHub 集成文档写得最清楚。官方参考文档是手写的，维护者要求 skill 变更后对照注册表更新；我对照的是同一提交里的 skill，主流程一致。文档里链到的《Why Software Factories Fail》视频（https://www.youtube.com/watch?v=Ib5GBkD555M）这版没有看。
+
+出处：https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/explanation/workflow-phases.md 、https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/skills-workflows.md 、https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/reference/skills-workflows.md 、https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/linear-integration.md 、https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/jira-integration.md 、https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/github-integration.md 、https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-rpi-claude-plugin/README.md 、https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-rpi-claude-plugin/.claude-plugin/plugin.json 。同一内容的站点页：https://docs.humanlayer.com/explanation/workflow-phases 、https://docs.humanlayer.com/guide/skills-workflows 、https://docs.humanlayer.com/reference/skills-workflows
+
+#### 在你自己的仓库里搭一套最小版
+
+下面这段 prompt 不安装 HumanLayer 产品，只把「每阶段一份能审的文档、人守设计和大纲的门、按竖切实现」搬进你的仓库。先出方案，等你确认再写文件。
+
+```text
+目标：在这个仓库里搭一套最小版的 Research-Plan-Implement（先调研、再出计划、最后写代码）流程。不绑定 HumanLayer 产品，不绑定技术栈，也不安装他们的插件，除非我明确要求。先出方案，等我确认后再写任何文件。
+
+背景：人要审的是计划和工作文档，而不是每一行代码。每个阶段留下一份能审的文档；设计选择必须等我明确回答；对大纲的反馈只改大纲，不准借机开始写代码；实现按竖切（一次做完一条能跑通、能检查的结果）推进，每一切跑完检查后停下来等我看。
+
+1. 只读盘点：这个仓库现在有没有 AGENTS.md / CLAUDE.md、skill 目录、任务或计划文档约定、worktree 脚本、issue 模板。每项写路径，没有的写「没有」。不要猜。
+
+2. 设计一套最小流程（方案里写清，先不写文件）：
+   - 任务目录约定（例如 docs/tasks/任务名/ ，或你根据现有结构给出的等价位置）。如果任务来自 issue 跟踪器，把工单正文存成 ticket.md（标题、描述、评论、来源链接）；没有工单也可以从我的一句话起步。
+   - 四份文档模板，以及每份文档负责什么：调研问题（只问「现在的代码是怎么工作的」，不问该做成什么样）；调研（用代码和测试里的事实回答问题，附文件路径和行号，不选未来方案）；设计讨论（现状、目标、选项、未决问题；每个选择保持开放，直到我给出明确答案）；结构大纲（把已批准的设计拆成有序的竖切，每一切写：要交付的可测结果、改哪些文件、自动检查命令、需要人判断的检查）。可选：PR 描述模板。
+   - 人必须守的门：设计选择未经我明确回答不得视为已定；对大纲的反馈只改大纲、不开始写代码；进入写代码之前必须有一份我批准的大纲；实现一次做一竖切，跑完检查后停下来等我，除非我书面要求一次做多切。
+   - 一份「按意见修改文档」的用法说明（相当于 iterate）：我在文档里或对话里给反馈时，只改对应那一份文档，并标明改了什么。
+   - 怎么开隔离的工作目录（git worktree）：每个任务一个分支和一个工作目录；需要复制哪些被 gitignore 的小配置；不要复制生产密钥。
+   - 这些文件怎么让 coding agent 在开工时找得到（例如写进 AGENTS.md / CLAUDE.md 的短目录，或做成 skill）。保持现有说明文件精简，用引用指向新文档，不要复制两份。
+
+3. 明确不做：不安装 HumanLayer 桌面应用或云服务；不改仓库的分支保护或 CI 设置；不把 Linear / Jira 工作流状态写死进仓库，除非这个仓库已经在用这些工具，那只写「如何把已有工单存成 ticket.md」。
+4. 列出全部拟新增或修改的文件和完整 diff，等我确认。
+
+确认后再执行。验收标准：
+- 方案里每条规则都能指出它对应哪一类人审门，以及违反时 agent 应该停下来做什么。
+- 用一个很小的、已有的改动想法（或我指定的例子）在方案里演示一遍：写出调研问题、调研摘要、设计问题和结构大纲的示例各一段，全部是文档草稿，不改业务代码。
+- 贴出你实际读过的文件列表，以及执行前的 git status（工作区应当是干净的）。
+- 我回复「可以」之前，不要创建、修改或删除任何文件，不要 push。
 ```
 
 ## 4. 六个问题逐项分析 {#six}
@@ -654,7 +744,7 @@ v3 补充，成本：FrontierHarness 发现成本主要由步数决定，prompt 
 | swyx / Latent Space | 未能获取一手来源 | 只搜到第三方播客摘要（与 Warp 的 Zach Lloyd 谈「工厂即代码」），没有核实原节目内容，本版不引用。 | — |
 | Replit、Vercel agent 团队 | 找到 | 见上表。 | — |
 | Boris Cherny | 找到 | 他的配置帖说自己的设置很朴素；Anthropic 博客引用他：给 Claude 验证手段能让结果好 2 到 3 倍（他本人估计）。Armin 文中转引他「我不再 prompt Claude，我的工作是写循环」。 | X 2026-01-02；claude.dev 2026-10-15 |
-| Dex Horthy（HumanLayer） | 找到，反例 | 2025 年 7 月全面关灯，几个月后代码难维护，第三次出事时决定重写；结论是模型目前维护不了代码质量，建议把审查放回来、前置规划，「快 2 到 3 倍但安全」。 | GitHub wsff.md |
+| Dex Horthy（HumanLayer） | 找到，反例，另有参考实现 | 2025 年 7 月全面关灯，几个月后代码难维护，第三次出事时决定重写；结论是模型目前维护不了代码质量，建议把审查放回来、前置规划，「快 2 到 3 倍但安全」。他们后来把这套「先调研、再出计划、最后写代码」的流程开源成 RPI skill，见第 3 部分 v4.1。 | GitHub wsff.md；humanlayer/humanlayer fb899cd |
 
 未能获取：swyx / Latent Space 的一手内容（只搜到第三方摘要）；yetone 本人的 X 帖子（队友此前记录为仅关注者可见），所以「3 个 /loop」只有二手转述，本页只引用他仓库里的原文。
 
@@ -746,6 +836,8 @@ StrongDM 把起点叫「种子」，可以是 PRD、几句话、一张截图或�
 为什么：Boris Cherny 说他多数会话从 Plan 模式开始，跟 Claude 来回改到满意，再切到自动执行，常常一次做完（2026-01-02）；他在 Hacker News 上估计，好计划和给 Claude 验证手段，各能让难任务的结果好 2-3 倍（2025-12-13，自述）。Plan 模式下 Claude 只读代码、写计划，批准前不改源码（Claude Code 文档）。Sora 安卓团队的流程是：先让 Codex 总结这块代码怎么工作，人纠正理解，再一起写一份迷你设计文档，然后逐步执行；计划存成文件，审查时对照计划看实现，出了问题先查计划再查代码（2025-12-12）。
 
 poteto 的 pstack 刻意没有「写计划」的 skill：先用 architect 画两种形状选一个，开放问题用原型回答而不是争论，设计定下来才写计划，每个 PR 自带验证步骤，「测试套件全绿」不算证明（pstack 指南 04、architect skill）。figure-it-out 要求先写出能被证伪的完成条件、先搭验证再干活，几小时的长任务至少留一个人工检查点。
+
+v4.1：HumanLayer 的 RPI 是同一思路的一套开源实现，见第 3 部分「参考实现：HumanLayer RPI」。
 
 ```text
 目标：写代码前拿出一份我能批的计划。用只读方式工作（如 Claude Code 的 Plan 模式），批准前不改任何源码。
@@ -1047,6 +1139,19 @@ C. 我的修改意见
 - [Worktrunk](https://github.com/max-sixty/worktrunk) — GitHub · max-sixty · 2026-11-24
 - [Ray Fernando：给代码库除草的 prompt](https://x.com/RayFernando1337/status/2124222002076733869) — X · @RayFernando1337 · 2026-11-22
 
+### v4.1 新增来源
+
+- [HumanLayer README（Apache-2.0）](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/README.md) — GitHub humanlayer · 2026-11-22
+- [Riptide RPI Plugin README](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-rpi-claude-plugin/README.md) — GitHub humanlayer · 2026-11-22
+- [riptide-rpi plugin.json（Apache-2.0，说明面向 Linear 和 Jira）](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-rpi-claude-plugin/.claude-plugin/plugin.json) — GitHub humanlayer · 2026-11-22
+- [How workflow phases fit together](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/explanation/workflow-phases.md) — HumanLayer Docs（仓库固定链接） · 2026-11-22
+- [Run a workflow in HumanLayer](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/skills-workflows.md) — HumanLayer Docs（仓库固定链接） · 2026-11-22
+- [Skills and workflows reference](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/reference/skills-workflows.md) — HumanLayer Docs（仓库固定链接） · 2026-11-22
+- [Connect Linear and Run Ticket Workflows](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/linear-integration.md) — HumanLayer Docs（仓库固定链接） · 2026-11-22
+- [Connect Jira and Create Tasks from Tickets](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/jira-integration.md) — HumanLayer Docs（仓库固定链接） · 2026-11-22
+- [Connect GitHub and Create Tasks from Issues](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/github-integration.md) — HumanLayer Docs（仓库固定链接） · 2026-11-22
+- [riptide-rpi-claude-plugin/skills（用来对照文档与 skill）](https://github.com/humanlayer/humanlayer/tree/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-rpi-claude-plugin/skills) — GitHub humanlayer · 2026-11-22
+
 ## 7. 变更记录 {#changelog}
 
 | 版本 | 日期 | 内容 |
@@ -1055,3 +1160,4 @@ C. 我的修改意见
 | v2 | 2026-11-17 | 新增第 5 部分「从想法到上线」：起步、需求、计划、设计和审美、实现、UI 验证、人审、上线 8 个阶段，每段附 prompt；UI/UX 重点写了品味怎么交给 agent、怎么自动验证、人怎么高效地看、移动端工具。核实了 Cognition 和 Julius 的两句话，都不是原话。等级表 L4a、L4b 加了 UI 条件（有基线可比的 UI 改动可自动合并，新视觉方向停在 L4a）；8 步路线顺序不变，第 3、5 步标注了对应的新 prompt；新增 1 个待确认问题；新增 32 条来源；页面标题去掉 v1。原因：冻鱼要求补上新项目和新需求的流程，而 UI 是最难自动验证、最花人时间的一段，需要单独讲清。 |
 | v3 | 2026-11-23 | 新增「v3 本周新证据」：Runway（11-20）、OpenAI 性能工厂（11-19）、Cognition Devin Bots（11-17）、Anthropic 混沌循环（11-17）四条真实工厂流水线和它们的共同规律。新增第 9 步（工厂仪表盘和摩擦地图）、第 10 步（AI 批准先陪跑再按档放权）和一条「陌生仓库先审再信任」安全补丁，各附可复制 prompt；L4a → L4b 的缺口加了陪跑、风险往高打、批准绑定提交；黑灯工厂正反证据各加两条；六个问题各加一段 v3 补充（告警入口、任务状态存在 agent 之外、对抗式审查和「自信的完成声明」、沉淀的评测纪律、开跑前写好审批门、指令文件攻击面和按步数控成本）；新增 7 个术语、13 条来源。自主等级判断不变，因为本周没有拿到你仓库的新信息。原因：这周第一次有团队公开了逐站放权的数据，正好回答「升到 L4b 具体怎么放权、怎么证明放得对」，这是上一版最缺的部分。未能获取：t3code、yetone、Huntley、StrongDM 本周无新一手材料；Mihail Eric 帖子只拿到开头。 |
 | v4 | 2026-11-30 | 新增「v4 本周新证据：『通过』不等于『做对了』」：CircleCI Chunk factory（11-19）、Anthropic Claude Ship（11-23）、Anthropic Messages API 迁到 Rust（11-25）、Cloudflare 七条原则和 Anthropic《Building always-on agents》，以及四条判断（验证要防作弊、审批前移到计划、工厂按分布式系统的规矩做、批准规则写成文件先观察）和一段移动端相关的 Shopify / Netflix 做法。新增第 11 步（计划先批，按预期的疼分档）、第 12 步（收据式验收和测试保护）和一条 v4 安全补丁（六个问题自查），各附可复制 prompt；第 2 部分加了 v4 缺口补充；新增 6 个术语、16 条来源。自主等级判断不变，因为本周仍没有拿到你仓库的新信息。原因：上一版解决了「怎么一站站放权」，但放权的前提是检查可信，这周 Anthropic 和 CircleCI 都公开了「检查全绿、结果仍错」的真实案例，所以优先补验证防作弊和计划审批这两块。未能获取：「AI 前沿简报」本周产出；t3code、yetone、Huntley、StrongDM 本周无新一手材料；ZoomInfo、Dex Horthy 演讲未看视频，要点转引自队友简报。 |
+| v4.1 | 2026-11-30 | 新增「参考实现：HumanLayer RPI」：根据 humanlayer/humanlayer 提交 fb899cd（2026-11-22）的文档和 riptide-rpi-claude-plugin skill，写清四条路径、每一步留下的文档、人必须守的门、和 Linear / Jira / GitHub 工单怎么接入；并对照第 11 步、独立审查、worktree、第 5 部分计划与实现。新增一段可在自己仓库里搭最小版 RPI 的 prompt（不绑定他们的产品或技术栈）。新增 4 个术语、10 条来源。自主等级判断不变。原因：冻鱼 11-30 同意把这套流程写进蓝图。此前 agent 工程实践把 HumanLayer 并入 Factory 当成公司新闻放进「看过未收」，没有去看他们开源的工作流 skill，这是筛选上的漏洞。未能确认：未运行 HumanLayer 产品本身；Jira 没有与 Linear 相同的 18 状态机文档；未观看 workflow-phases 文中链接的 Why Software Factories Fail 视频。 |

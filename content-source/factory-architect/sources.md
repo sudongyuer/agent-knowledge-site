@@ -9,7 +9,7 @@ tags:
 
 # 工厂蓝图引用来源清单
 
-汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
+汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4、v4.1 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md、v4.1-hl-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
 
 | # | 标题 | 作者 / 站点 | 日期 | 链接 | 出现于 |
 | --- | --- | --- | --- | --- | --- |
@@ -121,3 +121,14 @@ tags:
 | 106 | T3 Code 仓库 | GitHub · pingdotgg | 2026-11-27 | <https://github.com/pingdotgg/t3code> | 蓝图 v4 新增来源 |
 | 107 | Worktrunk | GitHub · max-sixty | 2026-11-24 | <https://github.com/max-sixty/worktrunk> | 蓝图 v4 新增来源 |
 | 108 | Ray Fernando：给代码库除草的 prompt | X · @RayFernando1337 | 2026-11-22 | <https://x.com/RayFernando1337/status/2124222002076733869> | 蓝图 v4 新增来源 |
+| 109 | HumanLayer README（Apache-2.0） | GitHub humanlayer | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/README.md> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
+| 110 | Riptide RPI Plugin README | GitHub humanlayer | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-rpi-claude-plugin/README.md> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
+| 111 | riptide-rpi plugin.json（Apache-2.0，说明面向 Linear 和 Jira） | GitHub humanlayer | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-rpi-claude-plugin/.claude-plugin/plugin.json> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
+| 112 | How workflow phases fit together | HumanLayer Docs（仓库固定链接） | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/explanation/workflow-phases.md> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
+| 113 | Run a workflow in HumanLayer | HumanLayer Docs（仓库固定链接） | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/skills-workflows.md> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
+| 114 | Skills and workflows reference | HumanLayer Docs（仓库固定链接） | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/reference/skills-workflows.md> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
+| 115 | Connect Linear and Run Ticket Workflows | HumanLayer Docs（仓库固定链接） | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/linear-integration.md> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
+| 116 | Connect Jira and Create Tasks from Tickets | HumanLayer Docs（仓库固定链接） | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/jira-integration.md> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
+| 117 | Connect GitHub and Create Tasks from Issues | HumanLayer Docs（仓库固定链接） | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/github-integration.md> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
+| 118 | riptide-rpi-claude-plugin/skills（用来对照文档与 skill） | GitHub humanlayer | 2026-11-22 | <https://github.com/humanlayer/humanlayer/tree/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-rpi-claude-plugin/skills> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
+
