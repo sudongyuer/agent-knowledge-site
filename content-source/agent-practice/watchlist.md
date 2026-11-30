@@ -38,7 +38,7 @@
 | Boris Cherny | [@bcherny](https://x.com/bcherny) | Claude Code、Agent Skills、验证闭环 |
 | Andrej Karpathy | [@karpathy](https://x.com/karpathy) | agent/LLM 工程直觉（有实质帖再收） |
 | lauren (poteto) | [@poteto](https://x.com/poteto) | pstack、skill 精简、验证/ harness |
-| Matt Pocock | （X 账号当前 suspended；改跟其公开站点/课程与 skills 仓库） | TypeScript / agent skills 教学 |
+| Matt Pocock | [@mattpocockuk](https://x.com/mattpocockuk)（2026-11-30 体检：账号正常，本人 11-25 宣布停用 X 到 2027-01-01；期间跟 aihero.dev 与 mattpocock/skills） | TypeScript / agent skills 教学 |
 | Thorsten Ball | [@thorstenball](https://x.com/thorstenball) · [ampcode.com](https://ampcode.com) | harness、orbs、证据优先、多 agent |
 | Geoffrey Huntley | [@GeoffreyHuntley](https://x.com/GeoffreyHuntley) · [ghuntley.com](https://ghuntley.com) | loop engineering、verification、删脚手架 |
 
@@ -314,6 +314,7 @@
   - 没有找到独立的官方 YouTube 频道。每期继续扫讲师 X 账号 https://x.com/mihail_eric ，以及他帖子和课程页里附出的讲座录像、幻灯片（例如已介绍过的 Off the Laptop）。有录像再按演讲整理，不要把「Recording soon」当成已经可看。
 
 - 2026-11-28 追加：@aiDotEngineer（AI.Engineer 官方，1376308155626360837，冻鱼推荐，会议演讲前沿内容），列表现 44 人。
+- 2026-11-29 追加：@edwinarbus（Edwin Arbus，Anthropic，28830854，冻鱼确认），列表现 45 人。
 
 ## 2026-11-29 新增
 | 名称 | 链接 | 作者 | 备注 |
@@ -332,3 +333,21 @@
 
 - 官方插件市场快照：2026-11-29 claude-plugins-official 仍为 317 个插件，与 11-28 相比没有增删（plugins-snapshot-2026-11-29.txt）；openai/plugins 仍为 62 项。
 - 字幕获取备忘（2026-11-29）：本机 youtube-transcript-api / yt-dlp 被 YouTube 封 IP / 要求登录；用 WebFetch 打开 https://www.youtube.com/watch?v=<ID> 可直接拿到完整字幕文本。视频说明和上传时间从频道 RSS 的 media:description / published 读取。
+- 2026-11-29 追加：@lencx_（lencx，820285264819933184，主力用 Codex、写 skill，冻鱼确认），列表现 46 人。
+
+## 2026-11-30 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《When Are Parallel Subagents Effective for Coding?》 | https://arxiv.org/abs/2611.33893 · https://github.com/cogito233/subagent-study | Zhiheng Lyu、Chengyu Yin、Lingming Zhang（UIUC） | subagent 2.6–3.8 倍成本只多 1–5 分；一句「先试探参考程序」追回大部分收益；定期新会话起步更快（已介绍） |
+| Shopify《Building secure mobile apps in the agentic era》 | https://shopify.engineering/secure-agentic-apps | Michael Hughes（Shopify） | 攻击面地图 + 每面一个 skill + 一次只审一项 + 漏洞写回 skill + 每日增量审查（补课，已介绍） |
+| Gabriel Orlanski《Slop Is Moving Up the Stack》/ LibraryDesignBench | https://gabeorlanski.github.io/posts/slop-moves-up/ · https://arxiv.org/abs/2609.36730 | Gabriel Orlanski | LibraryUseBench：73%–100% 解法重写库已有功能（补课，已介绍；作者为新源候选） |
+| ratchet | https://github.com/itsthecsguy/ratchet | itsthecsguy | 把 CLAUDE.md/AGENTS.md/SKILL.md 规则编译成 hooks 确定性拦截，shadow→warn→ask→enforce（已介绍，仓库很新） |
+| 《Ontologies as Guardrails for Agents》 | https://www.youtube.com/watch?v=438fSpJ-FjE | Frank Coyle（UC Berkeley），AI Engineer Code Summit | 「格式合法 ≠ 动作被允许」，护栏放在循环步骤之间（已介绍，笔记 talks/2026-11-30-coyle-and-lance-martin.md） |
+| Anthropic knowledge-wiki | https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki | Anthropic | 文档编译成带出处 wiki、只读查询、冲突不抹平；Haiku 查 wiki ≈ Sonnet 搜原文，约 1/15 成本（补课，已介绍） |
+| 《1,000 Claude Agents Formalized Fermat's Last Theorem》 | https://www.youtube.com/watch?v=wrfbI5eyLAI | Lance Martin（Anthropic），AI Engineer | 1000 agent 只用 Git + SQL 自协调；记忆 / dreaming 修错、补 wiki（已介绍，笔记同上） |
+| 宝玉 PR / Issue 处理流程 | https://x.com/dotey/status/2127192584267395428 | 宝玉（@dotey） | 先判值不值得 → AI 先出方案再看 diff → 三选一 → 本地验证证据（已介绍） |
+| Chroma《Context Rot》 | https://research.trychroma.com/context-rot | Kelly Hong、Anton Troynikov、Jeff Huber（Chroma） | 今日概念入门原文 |
+| 待评估 | Shopify《Cyber Chaos Monkey》（https://shopify.engineering/cyber-chaos-monkey ）；Meta《How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models》（engineering.fb.com，11-18）；CodeGeek04/agent-desktop-fleet；Adjureee/mcp-bench；AI Engineer：Scott Tolinski《The True Cost of AI Coding》（6zJIyE-Wy_8）及往期未读演讲（沿用） | — | — |
+
+- 官方插件市场快照：2026-11-30 claude-plugins-official 仍为 317 个插件，与 11-29 相同（plugins-snapshot-2026-11-30.txt）；openai/plugins 最新提交仍是 11-19。
+- 2026-11-30 第一次「来源体检」：结果见 sources/health-2026-11-30.md。建议移出 / 降级（未执行）：X 列表 @OpenAI、@GoogleDeepMind、@cursor_ai、@OpenAIDevs、@thsottiaux、@hwchase17、@ericzakariasson、@amorriscode、@yetone；hamel.dev 博客改每周查（X 保留）；agentskills.io 降为参考；justjake/eslint-seatbelt 归档。建议加入（未执行）：Gabriel Orlanski、Martin Casado。
