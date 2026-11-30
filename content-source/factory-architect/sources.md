@@ -1,6 +1,6 @@
 ---
 title: "工厂蓝图引用来源清单"
-date: 2026-11-23
+date: 2026-11-30
 tags:
   - sources
   - software-factory
@@ -9,7 +9,7 @@ tags:
 
 # 工厂蓝图引用来源清单
 
-汇总自蓝图第 6 部分「来源清单」（含 v2、v3 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
+汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
 
 | # | 标题 | 作者 / 站点 | 日期 | 链接 | 出现于 |
 | --- | --- | --- | --- | --- | --- |
@@ -105,3 +105,19 @@ tags:
 | 90 | backpass（用会话记录小步修订 AGENTS.md） | GitHub kunchenguid | 未标日期 | <https://github.com/kunchenguid/backpass> | 蓝图 v3 新增来源 |
 | 91 | SkillOpt: Agent skills as trainable parameters | Microsoft Research | 2026-06-30 | <https://www.microsoft.com/en-us/research/blog/skillopt-agent-skills-as-trainable-parameters/> | 蓝图 v3 新增来源 |
 | 92 | We promoted developers into architects without informing them | Mani Doraisamy | 2026-11-20 | <https://manidoraisamy.com/developer-to-architect.html> | 蓝图 v3 新增来源 |
+| 93 | How we built a software factory that builds itself | CircleCI · Michael Webster | 2026-11-19 | <https://circleci.com/blog/chunk-factory/> | 蓝图 v4 新增来源 |
+| 94 | Introducing Claude Ship | Claude by Anthropic | 2026-11-23 | <https://claude.com/resources/articles/introducing-claude-ship> | 蓝图 v4 新增来源 |
+| 95 | Boris Cherny 介绍 Claude Ship | X · @bcherny | 2026-11-24 | <https://x.com/bcherny/status/2124961485801836573> | 蓝图 v4 新增来源 |
+| 96 | Migrating the Messages API to Rust | Anthropic | 2026-11-25 | <https://www.anthropic.com/research/migrating-api-to-rust> | 蓝图 v4 新增来源 |
+| 97 | Building always-on agents | Claude by Anthropic · William Hu | 2026-11-13 | <https://claude.com/resources/articles/building-always-on-agents> | 蓝图 v4 新增来源 |
+| 98 | Off the laptop（Cloudflare 讲座幻灯片） | Rajesh Bhatia | 2026-11-12 | <https://off-the-laptop.rajesh.workers.dev/> | 蓝图 v4 新增来源 |
+| 99 | Mihail Eric 总结 Cloudflare 讲座 | X · @mihail_eric | 2026-11-27 | <https://x.com/mihail_eric/status/2126064875474685978> | 蓝图 v4 新增来源 |
+| 100 | The enterprise guide to securing coding agents | Claude by Anthropic | 2026-11-23 | <https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents> | 蓝图 v4 新增来源 |
+| 101 | Netflix 改造研发流程（QCon SF 报道） | InfoQ | 2026-11-23 | <https://www.infoq.com/news/2026/11/netflix-sdlc-ai-coding-agents/> | 蓝图 v4 新增来源 |
+| 102 | Shopify 12 周用 agent 重写 App | Shopify Engineering | 2026-11-10 | <https://shopify.engineering/shopify-app-rebuild> | 蓝图 v4 新增来源 |
+| 103 | 12 Rules for a Software Factory That Doesn't Ship Slop | YouTube · Dex Horthy | 2026-11-24 | <https://www.youtube.com/watch?v=-NFMsM2y0Vk> | 蓝图 v4 新增来源 |
+| 104 | Brian Kennedy（ZoomInfo）：裁判先看收据再看故事 | YouTube · AI Engineer（要点转引自队友 11-29 简报） | 2026-11-28 | <https://www.youtube.com/watch?v=DQwcuXgAIA0> | 蓝图 v4 新增来源 |
+| 105 | Factory 与 Microsoft 扩大合作 | Factory | 2026-11-18 | <https://factory.com/news/microsoft-collaboration> | 蓝图 v4 新增来源 |
+| 106 | T3 Code 仓库 | GitHub · pingdotgg | 2026-11-27 | <https://github.com/pingdotgg/t3code> | 蓝图 v4 新增来源 |
+| 107 | Worktrunk | GitHub · max-sixty | 2026-11-24 | <https://github.com/max-sixty/worktrunk> | 蓝图 v4 新增来源 |
+| 108 | Ray Fernando：给代码库除草的 prompt | X · @RayFernando1337 | 2026-11-22 | <https://x.com/RayFernando1337/status/2124222002076733869> | 蓝图 v4 新增来源 |
