@@ -11,8 +11,8 @@ id: cc-prove-it-works-html
 additional_sources:
 - https://code.claude.com/docs/en/best-practices
 variants:
-- 'Anthropic 官方原则：Ask Claude for evidence: the command it ran and its output, or the
-  screenshot.'
+- '@poteto 一词版（2026-11-30 补）：在 prompt 里加 be empirical / prove empirically（实证地证明）'
+- 'Anthropic 官方原则：Ask Claude for evidence: the command it ran and its output, or the screenshot.'
 status: active
 ---
 
@@ -37,6 +37,7 @@ implement and test and proven me it works with a html under ~/Downloads/
 ```
 
 ## 已知坑 & 评论区改进
+- **变体：一个词 empirical（2026-11-30 补）。** [@poteto](https://x.com/poteto/status/2127183911050690606)：在 prompt 里撒上 “be empirical” / “prove empirically” 是个 cheat code。评论区 [@LamidaGlobal](https://x.com/LamidaGlobal/status/2127195489804443716) 的解释：它推动 agent 真去跑、贴输出，而不是推理“应该能行”；直接点名具体检查（如 “run the tests and show me the failing case first”）效果相同。[@raulnogales](https://x.com/raulnogales/status/2127194540809605533)：词本身不重要，重要的是背后对证据的要求。
 - “第 6 条我会再补半句：「写清验证的是哪个版本，没跑过的场景单列。」不然 HTML 报告很好看，代码后来又改了两轮，证据和结果可能已经不是一对了。报告最好像收据，不要像庆功海报。”—— [@sahuaja3669](https://x.com/sahuaja3669/status/2122545383859454207)
 - Anthropic 官方文档：“ask Claude for evidence: the command it ran and its output, or the screenshot. ‘All tests pass’ on its own tells you very little”。大白话：只说“测试都过了”没用，要它贴命令和输出。[来源](https://code.claude.com/docs/en/best-practices)
 - 卡兹克评论区的相关教训：“我这边AI汇报三个任务都在跑，实际一个被服务端拒了，一个已经卡死3小时。后来定了条规矩，派完活要看到进度真在动才许汇报。”—— [@Tommyshelby2608](https://x.com/Tommyshelby2608/status/2122276769076298092)

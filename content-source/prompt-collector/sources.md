@@ -687,3 +687,18 @@ from:Kubai087 (999 OR Prompt OR 提示词)
 - 为什么只放「偶尔」：绝大多数是图片/视频生成和「Act as a …」角色扮演，社区信号很弱（本次检索到的最高票只有 23 票，开发类多在 0–7 票，所读页面评论数全为 0）；站长本人近两个月批量发布大量 taste、skill、bot，格式一致，偏通用常识；有的投稿是别处内容的转贴（例如 karpathy-guidelines 就是 multica-ai 那份 CLAUDE.md 的搬运）。
 - 怎么巡查：不要逐页翻网页。用官方 MCP 接口（`POST https://prompts.chat/api/mcp`，文档页 /docs/api 公开说明可匿名用 search_prompts / search_skills / get_prompt；robots.txt 禁止爬 /api/ 下的其它路径，不要用 /api/prompts 分页）按关键词搜：claude code、codex、agent、skill、react native、expo、ios、app store、design system、ux、code review、refactor、ASO。按 votes 排序后读全文，只收结构具体、有验证步骤或明确边界的；作者写站内显示名 + @用户名；遇到转贴要找原出处。
 - 质量信号：2026-11-29 核实 GitHub 约 17.9 万 star（仓库由 f/awesome-chatgpt-prompts 改名为 f/prompts.chat）；有公开 CSV 导出 https://prompts.chat/prompts.csv（3,281 条，含 contributor 用户名，不含票数）。
+
+## 2026-11-30 巡查新增
+
+### @BHolmesDev（X）
+
+- 链接：[https://x.com/BHolmesDev](https://x.com/BHolmesDev)
+- 类型：x_account　领域：coding_agent　档位：偶尔　建议频率：ad-hoc
+- 为什么值得看：会分享自己 AGENTS.md 里实测好用的单句规则，评论区有具体改进；已收录 [bholmes-agents-md-one-focused-question](entries/bholmes-agents-md-one-focused-question.md)。2026-11-30 核实。
+
+### 本周巡查备注（2026-11-30）
+
+- 卡兹克 @Khazix0918 本周最活跃：UX/动效两条 prompt、GEMINI.md 边做边说规则已收录；长文《如何让 Claude、GPT 和 Gemini 完美协同》（https://x.com/Khazix0918/status/2124680457623425334）是多模型分工思路，没有成段可复制 prompt，未入库（属 agent 工程实践范畴）。
+- 枯白 @Kubai087 第 026 期「浮层避让」附完整 prompt，已收录；继续跟这个系列。
+- @poteto 的 “be empirical” 只是一词技巧，作为变体并入 cc-prove-it-works-html，未单独建条。
+- 英文 X 搜「Claude Code prompt」本周大量是营销号转述（"GOLDMINE"、"Anthropic just shared…"），没有原文出处，一律不收。

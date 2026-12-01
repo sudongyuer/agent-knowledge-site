@@ -37,6 +37,7 @@ id 前缀：`kz-` 卡兹克原帖；`cc-` 陈成（@chenchengpro）；`anthropic
 设计板块新增前缀（2026-11-21）：`figma-` Figma 官方博客（同条合并 v0 / Lovable / Claude Design / Stitch 的官方提示指南）；`uupm-` nextlevelbuilder 的 ui-ux-pro-max-skill；`uiskills-` ibelick/ui-skills（Julien Thibeaut）；`hallmark-` Nutlope/hallmark；`kubai-` 枯白 Kubai（@Kubai087）的《999 个小技巧》系列。
 新增前缀（2026-11-23）：`multica-` multica-ai/andrej-karpathy-skills（依据 Karpathy 观察整理的 CLAUDE.md，非 Karpathy 本人所写）；`poteto-` lauren（@poteto）的文章与帖子。`anthropic-` 前缀沿用，本周新增 REVIEW.md 条目。
 新增前缀（2026-11-29）：`pchat-` prompts.chat（原 f/awesome-chatgpt-prompts）社区投稿；作者写站内显示名 + @用户名，站内票数和评论很少，收录前逐条核读。
+新增前缀（2026-11-30）：`bholmes-` @BHolmesDev 的 X 帖。
 
 ## 去重规则
 1. 新条目先查 `index.jsonl` 的 title/tags 和 entries 正文，看是否已有同一思路。
