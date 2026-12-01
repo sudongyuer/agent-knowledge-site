@@ -33,7 +33,7 @@
 
 | 名字 | 句柄 / 站点 | 关注主题 |
 | --- | --- | --- |
-| Hamel Husain | [@HamelHusain](https://x.com/HamelHusain) · [hamel.dev](https://hamel.dev) | evals、error analysis、LLM/decision judge、prompt 迭代 |
+| Hamel Husain | [@HamelHusain](https://x.com/HamelHusain)（每天扫）· [hamel.dev](https://hamel.dev)（每周查一次） | evals、error analysis、LLM/decision judge、prompt 迭代 |
 | Simon Willison | [@simonw](https://x.com/simonw) · [simonwillison.net](https://simonwillison.net) | Claude Code / Codex 实验、skills、agent 工作流 |
 | Boris Cherny | [@bcherny](https://x.com/bcherny) | Claude Code、Agent Skills、验证闭环 |
 | Andrej Karpathy | [@karpathy](https://x.com/karpathy) | agent/LLM 工程直觉（有实质帖再收） |
@@ -41,6 +41,8 @@
 | Matt Pocock | [@mattpocockuk](https://x.com/mattpocockuk)（2026-11-30 体检：账号正常，本人 11-25 宣布停用 X 到 2027-01-01；期间跟 aihero.dev 与 mattpocock/skills） | TypeScript / agent skills 教学 |
 | Thorsten Ball | [@thorstenball](https://x.com/thorstenball) · [ampcode.com](https://ampcode.com) | harness、orbs、证据优先、多 agent |
 | Geoffrey Huntley | [@GeoffreyHuntley](https://x.com/GeoffreyHuntley) · [ghuntley.com](https://ghuntley.com) | loop engineering、verification、删脚手架 |
+| Gabriel Orlanski | [@GOrlanski](https://x.com/GOrlanski) · [gabeorlanski.github.io/posts](https://gabeorlanski.github.io/posts/) | agent 代码质量、LibraryUseBench / SlopCodeBench |
+| Martin Casado | [@martin_casado](https://x.com/martin_casado) | 长程 agent 难题 |
 
 ## 机构 / 文档
 
@@ -50,8 +52,9 @@
 | Anthropic News | https://www.anthropic.com/news | Skills / MCP / 产品工程公告 |
 | Claude Code Docs | https://code.claude.com/docs | CLAUDE.md、subagent、hooks、worktree、workflows |
 | Claude Help · power tips | https://support.claude.com/en/articles/14554000-claude-code-power-user-tips | 团队日常工作流 |
-| Agent Skills 规范 | https://agentskills.io | SKILL.md 开放标准（已捐赠 AAIF） |
+| Agent Skills 规范 | https://agentskills.io | SKILL.md 开放标准（已捐赠 AAIF）；只在查规范时参考，不再每天扫 |
 | AAIF | https://aaif.io | Agent Skills / MCP 治理 |
+| Chroma Research | https://research.trychroma.com/ | context rot 等检索 / 上下文研究（观察中） |
 
 ## GitHub 热门形态（按需扫 stars/近期 commit）
 
@@ -89,7 +92,7 @@
 补充文档源（课内常引）：
 
 - MCP 规范：https://modelcontextprotocol.io/
-- Agent Skills：https://agentskills.io
+- Agent Skills：https://agentskills.io（只在查规范时参考，不再每天扫）
 - AGENTS.md：https://agents.md/
 - Factory Agent Readiness：https://factory.ai/news/agent-readiness
 - Claude Code docs：https://code.claude.com/docs
@@ -177,7 +180,7 @@
 | plugin-eval | https://github.com/openai/plugins/tree/main/plugins/plugin-eval | OpenAI | skill/插件体检：三档 token 预算（trigger / invoke / deferred）、codex exec 基准、改前改后 compare |
 | learn-claude-code | https://github.com/shareAI-lab/learn-claude-code | shareAI-lab | 17 节递进 harness 课（s01 循环 → s17 目标循环）；已从「待评估」转为已介绍 |
 | Chaos loop（claude.dev） | https://claude.dev/blog/chaos-loop-claude-docs-launch/ | Vivek Nair（Anthropic） | 预发环境长时间压测循环、不变量、难撤销改动的审批门、对 agent 可读的监控 |
-| eslint-seatbelt / Notion 棘轮 | https://github.com/justjake/eslint-seatbelt · https://www.notion.com/blog/how-we-evolved-our-code-notions-ratcheting-system-using-custom-eslint-rules | Jake Teton-Landis、Ankit Sardesai（Notion） | lint 违规基线只降不升 |
+| eslint-seatbelt / Notion 棘轮（已归档） | https://github.com/justjake/eslint-seatbelt · https://www.notion.com/blog/how-we-evolved-our-code-notions-ratcheting-system-using-custom-eslint-rules | Jake Teton-Landis、Ankit Sardesai（Notion） | lint 违规基线只降不升；2026-11-30 归档（2026-05 后无提交，不再每期扫） |
 | pstack /no-comments | https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md | poteto | 子 agent 审注释，约束型注释改成类型、测试或 lint |
 | Ankit Gupta 博客 | https://ankitg.me/ | Ankit Gupta | 长时间 autoresearch 循环、验证阶梯、agent 自我复盘 |
 | 待评估 | affaan-m/ECC、rtk-ai/rtk（CLI 输出压缩代理）、headroomlabs-ai/headroom（压缩工具输出）、harbor-framework/harbor（agent 评测框架）、erkamyaman/rust-anything、jmanico/grim-prompter（威胁建模 skill）、Leonxlnx/cook、kyy-logs/code-review-gate-skill、openai/plugins 的 codex-security / test-android-apps、Hamel《"It's Hard to Eval" Is a Product Smell》https://hamel.dev/blog/posts/eval-smell/ 与《Claude's new auto eval tool》https://hamel.dev/blog/posts/claude-auto-evals/ | — | 高星或高相关，但还没介绍 |
@@ -350,4 +353,26 @@
 | 待评估 | Shopify《Cyber Chaos Monkey》（https://shopify.engineering/cyber-chaos-monkey ）；Meta《How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models》（engineering.fb.com，11-18）；CodeGeek04/agent-desktop-fleet；Adjureee/mcp-bench；AI Engineer：Scott Tolinski《The True Cost of AI Coding》（6zJIyE-Wy_8）及往期未读演讲（沿用） | — | — |
 
 - 官方插件市场快照：2026-11-30 claude-plugins-official 仍为 317 个插件，与 11-29 相同（plugins-snapshot-2026-11-30.txt）；openai/plugins 最新提交仍是 11-19。
-- 2026-11-30 第一次「来源体检」：结果见 sources/health-2026-11-30.md。建议移出 / 降级（未执行）：X 列表 @OpenAI、@GoogleDeepMind、@cursor_ai、@OpenAIDevs、@thsottiaux、@hwchase17、@ericzakariasson、@amorriscode、@yetone；hamel.dev 博客改每周查（X 保留）；agentskills.io 降为参考；justjake/eslint-seatbelt 归档。建议加入（未执行）：Gabriel Orlanski、Martin Casado。
+- 2026-11-30 冻鱼确认按来源体检调整。结果见 sources/health-2026-11-30.md。
+  - X 列表「Agent 工程」移出：@OpenAI、@GoogleDeepMind、@cursor_ai、@OpenAIDevs、@thsottiaux、@hwchase17、@ericzakariasson、@amorriscode、@yetone。
+  - 加入：@GOrlanski（Gabriel Orlanski，1345121312017100802）、@martin_casado（Martin Casado，16591288）。用 `get_lists_members` 核实，列表现 39 人。未改「独立开发」列表。
+  - hamel.dev 博客改为每周查一次（X 账号 @HamelHusain 保持每天扫）。
+  - agentskills.io 降为只在查规范时参考，不再每天扫。
+  - justjake/eslint-seatbelt 归档（2026-05 后无提交）。
+  - Matt Pocock 备注：账号正常，但本人 11-25 说要停用 X 到 2027-01-01，期间跟 mattpocock/skills 和 aihero.dev。
+  - watchlist 新加入：Gabriel Orlanski（博客 + X）、Martin Casado（X）、Chroma Research（观察中）。Hugo Bowne-Anderson 继续观察。
+
+## 2026-12-01 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Philipp Schmid《What Are Agent Swarms?》 | https://www.philschmid.de/what-are-agent-swarms | Philipp Schmid | 今日概念入门原文：蜂群 4 部分（协调员、隔离工人、共享留言板、独立验证者） |
+| Toby Ord《Swarm Scaling》 | https://www.tobyord.com/writing/swarm-scaling | Toby Ord | 踩脚系数 λ≈0.48–0.68：4 个 agent 约快一倍、贵一倍（今日概念配套；作者为新源候选） |
+| 《Building a Harness That Keeps Up With the Latest Models》 | https://www.youtube.com/watch?v=IiAvs9hiQZ0 | Nick Carmont（Anthropic），AI Native DevCon | unharnessing 循环；重复的验证指令让成本涨约 30%；讲者称 Claude Code system prompt 砍掉 80% 以上（已介绍，笔记 talks/2026-12-01-carmont-unharnessing-and-netflix.md） |
+| poteto「be empirical」 | https://x.com/poteto/status/2127183911050690606 | @poteto | 约 5500 收藏的 prompt 窍门，简报建议用 eval 验证后再加（已介绍） |
+| Claude Code Projects | https://code.claude.com/docs/en/claude-projects | Anthropic | 协调员 + 并行云端线程；云端线程不跑 hooks、不套用权限规则、不加载 .mcp.json（已介绍） |
+| Claude Security 插件：GitHub Actions / Triage / 攻击面分析 | https://code.claude.com/docs/en/claude-security | Anthropic | PR 扫描可拦合并；SARIF 复核；攻击面分析。v2.1.333 本地 /code-review 读默认分支 REVIEW.md（已介绍） |
+| anthropics/claude-quickstarts · sentry-autofix | https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/sentry-autofix | Anthropic | 「PR 就是检查点」四道边界 + 花费上限 + 并发上限（补课，已介绍） |
+| Isaac Flath《What Machine-Washed Documents Taught Me About OCR Evals》/ LaundryBench | https://isaac-flath.kit.com/posts/what-machine-washed-documents-taught-me-about-ocr-evals · https://github.com/Isaac-Flath/LaundryBench | Isaac Flath | eval 设计判断：泄露、null 含义、比对严格度、下游连带（已介绍） |
+| 待评估 | Netflix Utkarsh Shrivastava《Scaling Enterprise AI: Platform Challenges Beyond MCP》（CPFzXqnxIfk，字幕已读，偏企业平台）；AI Engineer：Sydney Runkle《Proactive Agent Engineering》（cjiIvQqN5eI）；AI Native Dev《Agentic Code Review: Beyond the AI Reviewer》（RrLFfrhFtXs，视频页 404）；InfoQ《Your Agents Lack Context…》（rANywUG4Yhg）、《Do Functional Programming and Agents Play Well Together…》（l7w1J2mltMo）；Dex Horthy × vaibcode AI That Works 节目（三层层级、重写 skill 文件，https://x.com/dexhorthy/status/2127507969290195366 ）；mocasus/unprompted（约 460 星，反 AI 味网页设计 skill + UI linter）；Kun Chen Infinitary（https://github.com/infinitary-labs/infinitary-apps ）；往期未读演讲（沿用） | — | — |
+
+- 官方插件市场快照：2026-12-01 claude-plugins-official 从 317 个变为 316 个，移除 convex（#7238，12-01 09:16），无新增（plugins-snapshot-2026-12-01.txt）；openai/plugins 最新提交仍是 11-19。

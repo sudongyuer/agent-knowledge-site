@@ -36,3 +36,4 @@
 | 2026-11-28 | Mutation testing（变异测试）· 故意埋小 bug 看测试能不能抓到；杀死 / 存活变异体、变异分数 | https://testing.googleblog.com/2021/04/mutation-testing.html ；https://stryker-mutator.io/docs/ |
 | 2026-11-29 | Error bars（误差线）/ 95% 置信区间 · 差距小于抖动不算数；配对差值、bootstrap、基础设施噪声 | https://www.anthropic.com/research/statistical-approach-to-model-evals ；https://www.anthropic.com/research/infrastructure-noise |
 | 2026-11-30 | Context rot（上下文腐烂）· 输入越长模型越容易看漏记混；少放、整理、定期开新会话（区别于 11-09 的「配置文件过期」） | https://research.trychroma.com/context-rot ；https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
+| 2026-12-01 | Agent swarm（Agent 蜂群）· 协调员 / 隔离工人 / 共享留言板 / 独立验证者；踩脚系数 λ≈0.5–0.7，买速度不省钱（区别于 subagent 树和 11-11 黑板架构） | https://www.philschmid.de/what-are-agent-swarms ；https://www.tobyord.com/writing/swarm-scaling |
