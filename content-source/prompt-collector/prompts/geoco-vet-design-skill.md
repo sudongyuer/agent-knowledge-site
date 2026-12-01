@@ -12,6 +12,7 @@ id: geoco-vet-design-skill
 status: active
 ---
 
+
 ## 解决什么问题
 现在 X 上每周都有新的「去 AI 味设计 skill」刷屏（Impeccable、taste-skill、Hallmark……），想装又不确定靠不靠谱时用。Tommy Geoco 的帖子（约 340 收藏）给了一份装之前的检查清单和一句可以直接粘贴的 prompt：先让 agent 读 SKILL.md，说清它做什么、会跑哪些命令、借用了谁、和你的设计系统哪里冲突，**先别装**。对正在研究怎么写移动端设计 skill 的人，这也是拆解别人 skill 的好方法。
 

@@ -11,6 +11,7 @@ id: kz-cross-domain-solutions
 status: active
 ---
 
+
 ## 解决什么问题
 方案卡住、想不出更好解法时用：让 agent 借鉴其他行业/领域里成熟的做法。
 

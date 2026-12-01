@@ -19,6 +19,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 agent 写的按钮、报错、空状态、确认弹窗文案常常是「OK」「Oops! Something went wrong」「Are you sure?」「暂无数据」，或者同一个东西一处叫「归档」一处叫「移到存储」时用。Jakub Krehel 的 better-writing 规定先盘点项目已有的用词和语气，再按规则写或审文案，并附了可 grep 的检测清单。
 

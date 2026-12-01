@@ -20,6 +20,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 agent 做出来的界面「一眼 AI」时用：白底紫渐变、Inter 字体、千篇一律的卡片布局。Anthropic 官方的判断是：模型不是不懂设计，而是不加引导时会落到最常见、最保险的选择（官方原话叫 "on distribution" outputs，大白话：训练数据里出现最多的那种样子）。这段约 400 token（token 大白话：模型计字的单位，400 token 大约几百个英文单词）的审美块可以直接贴进 CLAUDE.md（Claude Code 每次都会读的项目说明文件）或系统提示里。
 

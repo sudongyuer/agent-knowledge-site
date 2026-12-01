@@ -14,6 +14,7 @@ id: emil-apple-fluid-interfaces
 status: active
 ---
 
+
 ## 解决什么问题
 做底部弹层（sheet）、可拖拽卡片、滑动删除、轮播这类手势交互，agent 写出来「能拖但不跟手」——松手后突然换速度、动画中途抓不住、甩一下停在奇怪位置——时用。Emil 把苹果 WWDC 2018《Designing Fluid Interfaces》的原则和苹果样例代码里的具体参数整理成了 skill，可以直接当实现约束。
 

@@ -19,6 +19,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 需求还模糊、你自己也没想清楚时用：让 agent 先反问你、对齐偏好，再给几版方案让你挑，少返工。评论区公认最实用的一条。
 设计稿已经出来、要把看中的几版揉在一起再迭代，用另一条：[anthropic-remix-liked-options](anthropic-remix-liked-options.md)。

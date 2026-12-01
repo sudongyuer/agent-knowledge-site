@@ -12,6 +12,7 @@ id: jakub-build-design-match
 status: active
 ---
 
+
 ## 解决什么问题
 手上有 Figma 设计稿或设计截图，要 agent 做得和稿子一模一样时用。常见毛病：agent 按自己的审美「优化」、随手写 `w-[343px]` 这种魔法数字、顺便改了旁边的文案。Jakub 的 build-design skill 立了一条总原则：**设计说了算**，数值只从设计文件来，然后映射到项目现有的 token 和组件，做完逐元素对比，最后交一张「设计值 / 实际值 / 状态」表。
 

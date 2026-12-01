@@ -10,6 +10,7 @@ id: shopify-return-policy-fallback
 status: active
 ---
 
+
 ## 解决什么问题
 让 AI 代写客服回复、尤其是退换货政策相关问题时用：只允许它引用你附上的政策原文，没写到的情况用一句固定兜底，避免随口保证、编造政策。
 

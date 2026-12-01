@@ -12,6 +12,7 @@ id: hallmark-fresh-eyes-finish-review
 status: active
 ---
 
+
 ## 解决什么问题
 自己（或同一个 agent）做完界面后自查，总会替自己的设计找理由。Hallmark（Nutlope 发起的网页设计 skill）的收尾审查让审查者处在「没做过、也不会被告知原因」的位置，只看截图和源码，对照固定清单给出结论。适合开一个新的子 agent（subagent，大白话：另开一个没看过之前对话的干净助手）来做。
 

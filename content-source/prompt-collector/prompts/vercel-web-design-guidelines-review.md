@@ -19,6 +19,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 界面写完了，想让 agent 按一套成熟的细节规范挑错时用：焦点状态、表单、动画、排版标点、长内容处理、触控等。Vercel 把自家设计团队的几百条界面细节规范公开成了《Web Interface Guidelines》，并做成一个审查命令：读文件 → 对照规则 → 只按「文件:行号」输出问题。和 [anthropic-review-against-spec](anthropic-review-against-spec.md) 一样是「对照标准审」，但那条对照需求规格查正确性，这条对照界面规范查体验细节。
 

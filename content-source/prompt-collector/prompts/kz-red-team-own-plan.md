@@ -16,6 +16,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 方案基本定了、要拍板前用：让 agent 当“红队”（大白话：专门来挑刺、攻击你方案的一方），找能推翻方案的证据、反例和边界情况，然后重新评估。
 产品方案/PRD/GTM 的盲点和过度乐观检查是另一条：[lenny-prd-critique](lenny-prd-critique.md)。

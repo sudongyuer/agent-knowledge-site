@@ -648,3 +648,42 @@ from:Kubai087 (999 OR Prompt OR 提示词)
 ## 维护
 
 更新来源时同时改 `sources.md` 和 `sources.jsonl`（一行一个来源）。`last_verified` 用 America/Los_Angeles 日期。不要改同目录下其它任务正在写的 `README.md`、`entries/`、`pushes/`，除非只在 README 末尾追加指向本文件的一行。
+
+## 2026-11-23 巡查新增
+
+### multica-ai/andrej-karpathy-skills
+
+- 链接：[https://github.com/multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills)
+- 类型：github_repo　领域：coding_agent　建议频率：monthly
+- 为什么值得看：单文件 CLAUDE.md，四条行为准则；已收录 [multica-karpathy-claude-md](entries/multica-karpathy-claude-md.md)。注意：依据 Karpathy 观察整理，不是他本人所写。
+- 质量信号：2026-11-23 核实约 23.5 万 star，最后 push 2026-04-20，内容稳定，无需每周查。
+
+### Customize Code Review（REVIEW.md）
+
+- 链接：[https://code.claude.com/docs/en/code-review-customize](https://code.claude.com/docs/en/code-review-customize)
+- 类型：official_docs　领域：coding_agent、code_review　建议频率：monthly
+- 为什么值得看：官方示例 REVIEW.md，校准审查严重度与噪音；已收录 [anthropic-review-md-calibration](entries/anthropic-review-md-calibration.md)。2026-11-23 核实可访问。
+
+### lauren（@poteto）的自动化文章
+
+- 链接：[https://x.com/poteto/status/2123159537016533493](https://x.com/poteto/status/2123159537016533493)
+- 类型：x_article　领域：operations、general_prompt_eng　建议频率：ad-hoc
+- 为什么值得看：给出可复制的“定目标—口述流程—复述确认—补漏”一套话；已收录 [poteto-goal-process-interview](entries/poteto-goal-process-interview.md)。2026-11-23 核实。
+- 更正：上方清单曾写“@poteto 未找到可供巡查的公开 prompt/skill 库”，现在发现她的 X 长文本身含可用 prompt，建议偶尔扫 from:poteto 的长文。
+
+### OpenAI《Prompting GPT-6.2 in Codex》
+
+- 链接：[https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
+- 类型：official_docs　领域：coding_agent　建议频率：每次大模型更新
+- 说明：2026-11-23 核实，主要是原则（按调查深度选推理强度、用 subagent 并行、给视觉参考、AGENTS.md 保持精简），没有成段可复制 prompt，故未入库；官方 Best practices（learn.chatgpt.com/guides/best-practices）列了 Goal / Context / Constraints / Done when 四要素，可日后看是否有原文模板。
+
+## 2026-11-29 巡查新增
+
+### prompts.chat（原 f/awesome-chatgpt-prompts）
+
+- 链接：[https://prompts.chat/](https://prompts.chat/)　GitHub：[https://github.com/f/prompts.chat](https://github.com/f/prompts.chat)
+- 类型：community_prompt_library　领域：coding_agent、design、marketing、general_prompt_eng　档位：偶尔　建议频率：quarterly
+- 为什么值得看：体量最大的开放 prompt 社区（站内约 3,200 条公开 prompt、207 个 skill、143 个 taste 文件，CC0 授权），偶尔有具体、可复用的 coding agent / 设计 / 移动端 prompt。2026-11-29 扫了约 1,600 条，入库 10 条、挂变体 2 条，命中率不到 1%。
+- 为什么只放「偶尔」：绝大多数是图片/视频生成和「Act as a …」角色扮演，社区信号很弱（本次检索到的最高票只有 23 票，开发类多在 0–7 票，所读页面评论数全为 0）；站长本人近两个月批量发布大量 taste、skill、bot，格式一致，偏通用常识；有的投稿是别处内容的转贴（例如 karpathy-guidelines 就是 multica-ai 那份 CLAUDE.md 的搬运）。
+- 怎么巡查：不要逐页翻网页。用官方 MCP 接口（`POST https://prompts.chat/api/mcp`，文档页 /docs/api 公开说明可匿名用 search_prompts / search_skills / get_prompt；robots.txt 禁止爬 /api/ 下的其它路径，不要用 /api/prompts 分页）按关键词搜：claude code、codex、agent、skill、react native、expo、ios、app store、design system、ux、code review、refactor、ASO。按 votes 排序后读全文，只收结构具体、有验证步骤或明确边界的；作者写站内显示名 + @用户名；遇到转贴要找原出处。
+- 质量信号：2026-11-29 核实 GitHub 约 17.9 万 star（仓库由 f/awesome-chatgpt-prompts 改名为 f/prompts.chat）；有公开 CSV 导出 https://prompts.chat/prompts.csv（3,281 条，含 contributor 用户名，不含票数）。

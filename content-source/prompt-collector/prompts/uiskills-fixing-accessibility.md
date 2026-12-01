@@ -16,6 +16,7 @@ additional_sources:
 status: active
 ---
 
+
 ## 解决什么问题
 加了按钮、表单、弹窗之后，想让 agent 查一遍无障碍（accessibility，简称 a11y，大白话：读屏软件、键盘、低视力用户也能用）问题，但又怕它借机大改界面时用。ibelick 的 ui-skills 把规则按优先级排好，并规定了报告格式和「最小修复」边界。原文针对网页 HTML，下方给了本库整理的 React Native 版。
 

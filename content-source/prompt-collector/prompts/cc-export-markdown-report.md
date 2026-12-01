@@ -11,6 +11,7 @@ id: cc-export-markdown-report
 status: active
 ---
 
+
 ## 解决什么问题
 分析、调研、方案讨论完，想留一份能读能存的文档时用，接在别的 prompt 后面当“收尾”。
 > 大白话：mermaid = 用文字写出流程图/时序图的格式，很多 Markdown 阅读器能直接画出来。

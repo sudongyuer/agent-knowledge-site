@@ -12,6 +12,7 @@ id: kubai-concentric-radius
 status: active
 ---
 
+
 ## 解决什么问题
 卡片里套面板、面板里套按钮，圆角各写各的，看起来「不规整」时用。枯白 Kubai《999 个小技巧》第 004 期讲递进式圆角（concentric radius，大白话：内外两层圆角共用一个圆心）和连续曲率圆角（超椭圆 superellipse，iOS 图标那种直边和圆弧之间没有折痕的圆角），帖子里直接附了 prompt。
 

@@ -12,6 +12,7 @@ id: jakub-interface-review-diff
 status: active
 ---
 
+
 ## 解决什么问题
 提 PR 前想让 agent 查「我这次改动有没有把界面弄坏」，而不是把整个页面的老问题全翻出来时用。Jakub Krehel 的 interface-review 审的是改动（branch / PR / 未提交），并把改动的文件扩展到真正受影响的页面（比如改了一个 token，所有用它的组件都受影响），还专门读 diff 里被删掉的行找「退化」。
 

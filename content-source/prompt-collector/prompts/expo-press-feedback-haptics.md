@@ -15,6 +15,7 @@ additional_sources:
 status: active
 ---
 
+
 ## 解决什么问题
 RN / Expo App 的按钮「点下去没感觉」或者到处乱震时用。Expo 官方把移动端按压反馈和 haptics（触感反馈，大白话：手机的轻微震动）写成了具体数值和三条绝对规则，可以直接当 prompt 约束或审查清单。
 

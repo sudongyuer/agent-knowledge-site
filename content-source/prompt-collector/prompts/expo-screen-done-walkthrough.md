@@ -20,6 +20,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 agent 说「这个页面做好了」，但空状态、加载失败、键盘挡住按钮、大字号下文字被截断这些情况都没处理时用。这是 Expo 官方 skill 里的一段收尾检查，原文就是一段可以直接复制的指令。和 [anthropic-be-ambitious-scope](anthropic-be-ambitious-scope.md) 的区别：那条是**开工时**说清要覆盖哪些状态；这条是**交付前**逐项走一遍并报告实际测了什么。
 

@@ -13,6 +13,7 @@ id: uupm-app-predelivery-checklist
 status: active
 ---
 
+
 ## 解决什么问题
 agent 说「界面做完了」之前，让它对照一张专门针对 iOS/Android/React Native/Flutter 的检查单自查。来自 GitHub 上很火的 ui-ux-pro-max 设计 skill，这份 pro-rules.md 开头就声明只针对原生/移动端，覆盖了最容易被忽略、让界面显得「不专业」的细节。
 

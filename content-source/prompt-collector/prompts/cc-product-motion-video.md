@@ -10,6 +10,7 @@ id: cc-product-motion-video
 status: niche
 ---
 
+
 ## 解决什么问题
 功能做完想要一段炫一点的演示视频（发推、放 README）时用。不是写代码的核心场景，所以标为 niche（小众）。
 > 大白话：motion graphics = 动态图形，文字、图形带动画的那种宣传短片。

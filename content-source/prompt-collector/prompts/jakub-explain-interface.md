@@ -13,6 +13,7 @@ id: jakub-explain-interface
 status: niche
 ---
 
+
 ## 解决什么问题
 看到一个网站的渐变、动画或整体风格很喜欢，想让 agent 弄清楚「它是怎么做出来的」再借鉴时用。Jakub Krehel 的 explain-interface 要求每个结论标明可信度，按绘制顺序拆出效果的图层，最后用文字总结可迁移的配方，而不是直接贴一段仿制代码。原文针对网页（URL 或截图）。
 

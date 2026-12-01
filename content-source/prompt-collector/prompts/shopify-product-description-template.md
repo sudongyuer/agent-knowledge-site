@@ -10,6 +10,7 @@ id: shopify-product-description-template
 status: active
 ---
 
+
 ## 解决什么问题
 要写或批量改商品描述时用：把可复用的空填进模板（你是谁、卖什么、写给谁、关键细节、语气、输出格式），而不是每次从「写一篇商品文案」重新起头。
 

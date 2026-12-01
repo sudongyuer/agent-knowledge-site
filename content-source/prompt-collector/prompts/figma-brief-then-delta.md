@@ -8,7 +8,8 @@ tags:
 - 范围控制
 author: Alexia Danton（Figma 博客）; Greg Huntoon（Figma 博客，Cooking with constraints）;
   Esteban Suárez（Vercel 博客，How to prompt v0）; Lovable 官方文档; Anthropic（Claude Design
-  帮助中心）; Google Labs（stitch-skills：enhance-prompt）
+  帮助中心）; Google Labs（stitch-skills：enhance-prompt）; Nureddin Gökbey İnaç（prompts.chat
+  @gokbeyinac）
 source_url: https://www.figma.com/blog/7-tips-for-using-figma-make-credits-more-efficiently/
 date: '2026-11-21'
 id: figma-brief-then-delta
@@ -18,6 +19,7 @@ additional_sources:
 - https://docs.lovable.dev/prompting/prompting-one
 - https://support.claude.com/en/articles/14604416-get-started-with-claude-design
 - https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-utilities/skills/enhance-prompt/SKILL.md
+- https://prompts.chat/prompts/cmmnb9dxg0001l8047jcrujr5_kickstart-prompt-for-web-ux-ui-design
 variants:
 - Figma（Greg Huntoon）TC-EBC 五段式：Task / Context / Elements / Behavior / Constraints；改稿时把「不准动的东西」写进
   Constraints
@@ -26,8 +28,11 @@ variants:
 - Claude Design：好 prompt 含目标、布局、内容、受众；反馈要具体、点名设计系统组件、要 2–3 个变体
 - Stitch enhance-prompt：模糊需求→「DESIGN SYSTEM (REQUIRED)」+ 编号页面结构；局部改动注明 This is a targeted
   edit
+- prompts.chat（Nureddin Gökbey İnaç）Kickstart Prompt：简报里加 Positioning、Tone（3–5 个形容词）、Anti-references（不要什么）、References，先交「大创意
+  + 版式 + 字体配色 + 一个招牌交互 + 技术选型」，不写代码
 status: active
 ---
+
 
 ## 解决什么问题
 让 agent 从零做一个新界面（或在 Figma Make / v0 / Lovable / Claude Design 这类出图工具里迭代）时用：第一条消息把目标、使用场景、元素、交互行为和约束一次讲全；之后每条修改只描述「差量」（delta，大白话：这一轮相对上一版的变化），并明确写出哪些地方不许动，避免每改一处就把别处也改坏。
@@ -91,6 +96,33 @@ Context: This is a targeted edit. Make only this change while preserving all exi
 改完列出改动的文件，并截图对比改前改后。
 ```
 
+原文 6（prompts.chat，Nureddin Gökbey İnaç《Kickstart Prompt for Web UX & UI Design》，全文，英文）：
+```text
+You're a senior creative director at a design studio known for bold, 
+opinion-driven web experiences. I'm briefing you on a new project.
+
+**Client:** ${company_name}
+**Industry:** ${industry}
+**Existing site:** ${if_there_is_one_or_delete_this_line}
+**Positioning:** [Example: "The most expensive interior design studio in Istanbul that only works with 5 clients/year"]
+**Target audience:** [Who are they? What are they looking for? What are the motivations?]
+**Tone:** [3-5 adjective: eg. "confident, minimal, slow-paced, editorial"]
+**Anti-references:** [Example: "No generic SaaS layouts, 
+no stock photography feel, no Dribbble-bait"]
+**References:** [2-3 site URL or style direction]
+**Key pages:** [Homepage, About, Services, Contact — or others]
+
+Before writing any code, propose:
+1. A design concept in 2-3 sentences (the "big idea")
+2. Layout strategy per page (scroll behavior, grid approach)
+3. Typography and color direction
+4. One signature interaction that defines the site's personality
+5. Tech stack decisions (animations, libraries) with reasoning
+
+Do NOT code yet. Present the concept for my review.
+```
+中文大意：你是以大胆、有主见的网页体验著称的设计工作室创意总监，我来给你下项目简报：客户、行业、现有网站、定位、目标受众、调性（3–5 个形容词）、反面参考（例如不要通用 SaaS 布局、不要图库照片感、不要 Dribbble 炫技风）、参考（2–3 个网址或风格方向）、关键页面。写代码之前先提出：1）用 2–3 句话讲清设计概念（「大创意」）；2）每页的版式策略（滚动方式、网格）；3）字体和配色方向；4）一个定义网站个性的「招牌交互」；5）技术选型（动画、库）及理由。先别写代码，把概念交给我审。本库提醒：「Anti-references」这一栏很值得加进上面的通用版简报；只要一个「招牌交互」也能防止动效到处都是。原文针对网页，App 把「Key pages」换成关键屏幕即可。（站内 6 票）
+
 ## 已知坑 & 评论区改进
 - **一条消息只做一类改动。** Figma（Alexia Danton）原文建议先结构、再行为、最后内容和打磨，不要把不相关的改动打包进一条。
 - **反馈越具体越好，点名组件。** Claude Design 帮助中心建议反馈时具体指出元素、提到设计系统里的组件名，并可以要 2–3 个变体对比；也可以直接让它做可访问性/对比度检查。
@@ -104,6 +136,7 @@ Context: This is a targeted edit. Make only this change while preserving all exi
 - [Lovable：Prompting one](https://docs.lovable.dev/prompting/prompting-one) — Lovable 官方文档
 - [Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) — Anthropic 帮助中心
 - [stitch-skills：enhance-prompt/SKILL.md](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-utilities/skills/enhance-prompt/SKILL.md) — Google Labs
+- [Kickstart Prompt for Web UX & UI Design（prompts.chat）](https://prompts.chat/prompts/cmmnb9dxg0001l8047jcrujr5_kickstart-prompt-for-web-ux-ui-design) — Nureddin Gökbey İnaç（@gokbeyinac）
 
 ## 标签
 设计、UI、需求对齐、范围控制

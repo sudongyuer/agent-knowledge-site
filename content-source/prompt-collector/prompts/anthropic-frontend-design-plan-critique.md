@@ -16,6 +16,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 让 agent 从零做一个新界面、又不想要「AI 模板脸」时用。和 [anthropic-frontend-aesthetics-prompt](anthropic-frontend-aesthetics-prompt.md) 的区别：那条是「别用这些字体和颜色」的黑名单；这条是 Anthropic 官方 skill 里的**流程**：先写一份很短的设计计划（配色、字体、布局、原则），拿它和「同类需求下你默认会做的样子」比，雷同的部分改掉并说明原因，然后才写代码，写的过程中截图自评。
 

@@ -12,6 +12,7 @@ id: cc-review-prs-one-by-one
 status: active
 ---
 
+
 ## 解决什么问题
 积压了一堆 PR（包括别的 agent 开的）要处理时用：让 agent 在 worktree 里一个个拉下来审，看包体积、边界情况、UI 和交互，能合就改进后合，不能合就留评论拒绝。
 > 大白话：bundle size = 打包后的代码体积，App/网页越大加载越慢；edge case = 边界情况（空数据、超长文本、断网等）。

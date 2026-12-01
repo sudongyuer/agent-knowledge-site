@@ -22,6 +22,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 项目已经有组件和 token，但 agent 还是常常自己写一个新按钮、写死一个颜色时用。Emil Kowalski（前 Vercel / Linear 设计工程师，Sonner、Vaul 作者）的观点是：要靠规则强制——lint、严格类型的 props、CI 检查、按「角色」命名的 token，让 agent 一写错就被工具拦下，自己改到对为止。
 

@@ -11,6 +11,7 @@ id: anthropic-review-against-spec
 status: active
 ---
 
+
 ## 解决什么问题
 回答评论区“有没有好的指令让AI审核自己写的代码”（[@thirdview95](https://x.com/thirdview95/status/2122602096252055808)）：写完后，让一个没看过你们对话的子 agent（subagent，大白话：另开的一个干净助手）拿着规格书逐条核对改动，只报真正影响正确性的问题。
 

@@ -15,6 +15,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 已经让模型出了一批设计稿、你看中其中几版、想把优点合在一起再迭代时用。和 [kz-clarify-then-three-options](kz-clarify-then-three-options.md) 都涉及「出多版再挑」，但那条是开工前先问清偏好、再出 3 版方案；本条是选项已经在眼前之后，指定喜欢的几版并要求 remix（把它们揉在一起再出几份）。按去重规则第 3 条，用法明显不同，所以单独成条。
 

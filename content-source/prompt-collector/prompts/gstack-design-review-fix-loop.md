@@ -12,6 +12,7 @@ id: gstack-design-review-fix-loop
 status: active
 ---
 
+
 ## 解决什么问题
 页面已经能跑，想让 agent 像设计师一样做一轮视觉 QA（走查）并**直接修**时用。Garry Tan 公开的 gstack（他自己的 Claude Code 配置，2026-11-18 约 14 万 star）里的 /design-review 把流程定死：先打分，按影响排序，每个问题只做最小修改、单独 commit（提交），修完重新截图和修之前对比，改出新问题就 revert（回滚），每修 5 个算一次风险，超了就停下来问你。这解决了「让 agent 美化页面，结果它顺手重构了一堆组件」的问题。
 

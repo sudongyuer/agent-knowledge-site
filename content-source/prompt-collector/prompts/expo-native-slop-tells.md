@@ -13,6 +13,7 @@ id: expo-native-slop-tells
 status: active
 ---
 
+
 ## 解决什么问题
 agent 生成的 React Native / Expo 界面「一眼 AI 做的」但说不出哪里不对时用。Expo 官方把反复出现的 20 种破绽起了名字（比如 The Web Modal 网页式弹窗、The Floating Pill Tab Bar 悬浮胶囊标签栏、Dark-Mode Amnesia 深色模式失忆），每种都给了「能看到的症状」和「原生的替代做法」，还附了能直接跑的 grep 命令找候选位置。
 

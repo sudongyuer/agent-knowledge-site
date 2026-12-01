@@ -10,6 +10,7 @@ id: cc-worktree-implement-commit-merge
 status: active
 ---
 
+
 ## 解决什么问题
 计划已经确认后用：让 agent 在独立的 worktree 里把所有步骤做完，最后一次提交，然后合到 main 推送，或开 PR。
 > 大白话：worktree = 同一个仓库在另一个文件夹里再检出一份，agent 在里面改不会弄乱你手上正在用的那份。commit = 存一次档。PR = 合并申请，别人（或你）审过再合。

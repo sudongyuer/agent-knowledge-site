@@ -10,6 +10,7 @@ id: cmt-search-before-building
 status: active
 ---
 
+
 ## 解决什么问题
 防止 agent 闷头重复造轮子：先搜现成的库、方案、skill，再决定要不要自己写。
 

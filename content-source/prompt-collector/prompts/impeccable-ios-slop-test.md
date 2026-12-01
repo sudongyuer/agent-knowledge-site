@@ -21,6 +21,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 用 agent 写 iOS / React Native / Expo 界面，做出来「能用但不像原生 App」时用。Impeccable（X 和 GitHub 上很火的设计 skill，2026-11-18 约 11 万 star）专门有一份 iOS 平台规则，开头一句话就是检查标准：一个熟练的 iPhone 用户会信任这个 App，还是会在不合规范的控件前愣一下？破绽通常是「从网页搬过来的」：自己造的导航栏、自定义返回手势、网页样式的按钮、依赖 hover 的交互。
 

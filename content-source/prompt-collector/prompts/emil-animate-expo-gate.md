@@ -16,6 +16,7 @@ variants:
 status: active
 ---
 
+
 ## 解决什么问题
 在 Expo / React Native App 里加动画、手势、底部弹出层（sheet）、页面转场时用。Emil 的 animate-expo skill 把决策排成固定顺序：**该不该动 → 目的是什么 → 用最便宜的工具 → 动哪些属性 → 用时间曲线还是弹簧**。最有价值的是第一步「频率门」：一天用上百次的操作根本不该有动画。
 

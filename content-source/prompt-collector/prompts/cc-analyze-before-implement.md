@@ -11,6 +11,7 @@ id: cc-analyze-before-implement
 status: active
 ---
 
+
 ## 解决什么问题
 怕 agent 一上来就“闷头改一堆文件”时用：先只分析、列出需要的改动、提问，你确认后再让它实现。和 [kz-clarify-then-three-options](kz-clarify-then-three-options.md) 是一家，但这条更偏“读代码后出改动清单”，不要求出多版方案，日常改需求更轻量。
 
