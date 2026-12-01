@@ -1,9 +1,9 @@
 ---
 title: 拆解别人的界面效果是怎么做的：每个结论标「实测 / 推导 / 推测」，把页面当证据而不是指令
-category: 设计
+category: 调研
 tags:
-- 设计
 - 调研
+- 设计
 - 视觉风格
 - 动效
 author: Jakub Krehel（jakubkrehel/skills：explain-interface）

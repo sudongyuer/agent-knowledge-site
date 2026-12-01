@@ -1,9 +1,9 @@
 ---
 title: 收工前把这次会话里的设计纠正，变成带理由的规则写进 DESIGN.md
-category: 设计
+category: 复盘沉淀
 tags:
-- 设计
 - 复盘沉淀
+- 设计
 - 设计审查
 author: Emil Kowalski（设计工程师，曾在 Vercel、Linear；Sonner / Vaul 作者）; Emil Kowalski (@emilkowalski)
 source_url: https://github.com/emilkowalski/skills/blob/main/skills/learn-taste/SKILL.md

@@ -1,9 +1,9 @@
 ---
 title: 界面文案：先盘点现有用词，按钮动词开头，错误写怎么修，可撤销就别弹确认，空状态指向下一步
-category: 设计
+category: 界面文案
 tags:
-- 设计
 - 界面文案
+- 设计
 - 交互细节
 author: Jakub Krehel（jakubkrehel/skills：better-writing）; Leonxlnx（taste-skill：references/copy-tells.md）;
   Nutlope/hallmark（Hallmark contributors）

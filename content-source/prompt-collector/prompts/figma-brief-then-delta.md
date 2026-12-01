@@ -1,10 +1,10 @@
 ---
 title: 第一条 prompt 当设计简报写全，后面每条只写「改什么、怎么改、什么不能动」
-category: 设计
+category: 需求对齐
 tags:
+- 需求对齐
 - 设计
 - UI
-- 需求对齐
 - 范围控制
 author: Alexia Danton（Figma 博客）; Greg Huntoon（Figma 博客，Cooking with constraints）;
   Esteban Suárez（Vercel 博客，How to prompt v0）; Lovable 官方文档; Anthropic（Claude Design

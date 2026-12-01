@@ -1,9 +1,9 @@
 ---
 title: 装设计 skill 之前，先让 agent 读一遍：它做什么、跑什么命令、和我的设计系统哪里冲突
-category: 设计
+category: 调研
 tags:
-- 设计
 - 调研
+- 设计
 - 设计审查
 author: Tommy Geoco (@designertom)
 source_url: https://x.com/designertom/status/2114786186250379759

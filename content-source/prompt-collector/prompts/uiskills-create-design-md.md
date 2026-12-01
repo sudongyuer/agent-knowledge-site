@@ -1,11 +1,11 @@
 ---
 title: 从现有代码反推一份 DESIGN.md：只记有依据的设计决定，不把偶然的写法升格成规范
-category: 设计
+category: 文档输出
 tags:
+- 文档输出
 - 设计
 - 视觉风格
 - 复盘沉淀
-- 文档输出
 author: Julien Thibeaut（ibelick/ui-skills：create-design-md）; Google Labs（stitch-skills：design-md）;
   Alvaro Cintas（@dr_cintas）; Nureddin Gökbey İnaç（prompts.chat @gokbeyinac）
 source_url: https://github.com/ibelick/ui-skills/blob/main/skills/create-design-md/SKILL.md

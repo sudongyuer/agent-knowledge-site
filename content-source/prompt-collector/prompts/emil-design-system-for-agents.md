@@ -1,10 +1,10 @@
 ---
 title: 让 agent 真正用你的设计系统：靠 lint、类型和 CI 拦，而不是靠提示词劝
-category: 设计
+category: 复盘沉淀
 tags:
+- 复盘沉淀
 - 设计
 - 视觉风格
-- 复盘沉淀
 - 验证/自审
 author: Emil Kowalski（@emilkowalski）; Emil Kowalski（@emilkowalski）; Tony Dinh（@tdinh_me）;
   枯白 Kubai（@Kubai087）

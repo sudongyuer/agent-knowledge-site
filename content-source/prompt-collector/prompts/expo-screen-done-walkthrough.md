@@ -1,11 +1,11 @@
 ---
 title: 移动端一个屏幕算「做完」之前：走一遍主任务、一次失败恢复、键盘、返回和极端内容
-category: 设计
+category: 验证/自审
 tags:
+- 验证/自审
 - 设计
 - 移动端
 - 交互细节
-- 验证/自审
 author: Expo 官方 skills（expo-native-ui）; Anthropic（How Anthropic teams use Claude Code，产品设计团队部分）;
   Expo 官方 skills（expo-data-fetching）
 source_url: https://github.com/expo/skills/blob/main/plugins/expo/skills/expo-native-ui/SKILL.md
