@@ -55,6 +55,7 @@
 | Agent Skills 规范 | https://agentskills.io | SKILL.md 开放标准（已捐赠 AAIF）；只在查规范时参考，不再每天扫 |
 | AAIF | https://aaif.io | Agent Skills / MCP 治理 |
 | Chroma Research | https://research.trychroma.com/ | context rot 等检索 / 上下文研究（观察中） |
+| Toby Ord（博客） | https://www.tobyord.com/writing | AI 推理扩展、agent 蜂群成本账（Swarm Scaling）；每周查一次，不加入 X 列表 |
 
 ## GitHub 热门形态（按需扫 stars/近期 commit）
 
@@ -376,3 +377,20 @@
 | 待评估 | Netflix Utkarsh Shrivastava《Scaling Enterprise AI: Platform Challenges Beyond MCP》（CPFzXqnxIfk，字幕已读，偏企业平台）；AI Engineer：Sydney Runkle《Proactive Agent Engineering》（cjiIvQqN5eI）；AI Native Dev《Agentic Code Review: Beyond the AI Reviewer》（RrLFfrhFtXs，视频页 404）；InfoQ《Your Agents Lack Context…》（rANywUG4Yhg）、《Do Functional Programming and Agents Play Well Together…》（l7w1J2mltMo）；Dex Horthy × vaibcode AI That Works 节目（三层层级、重写 skill 文件，https://x.com/dexhorthy/status/2127507969290195366 ）；mocasus/unprompted（约 460 星，反 AI 味网页设计 skill + UI linter）；Kun Chen Infinitary（https://github.com/infinitary-labs/infinitary-apps ）；往期未读演讲（沿用） | — | — |
 
 - 官方插件市场快照：2026-12-01 claude-plugins-official 从 317 个变为 316 个，移除 convex（#7238，12-01 09:16），无新增（plugins-snapshot-2026-12-01.txt）；openai/plugins 最新提交仍是 11-19。
+- 2026-12-01 冻鱼确认加入 Toby Ord 博客（https://www.tobyord.com/writing），每周查一次，不加入 X 列表。
+
+## 2026-12-02 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Martin Kleppmann《How to do distributed locking》 | https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html | Martin Kleppmann | 今日概念入门原文：fencing token（栅栏令牌） |
+| Erwin《How to Build a Multi-Agent Orchestrator from Scratch》 | https://x.com/ErwinWu000/status/2127418399672463751 | Erwin（@ErwinWu000） | T3 Code / Orca 四层取舍：MCP vs CLI+Skill、RPC 树 vs 持久信箱、事务性发件箱 / 派单号、双层线程差量同步（约 4850 收藏；宝玉中文讲解 https://x.com/dotey/status/2127694846206861746 ；作者为新源候选；已介绍） |
+| Thorsten Ball「先定义免看代码合并的证据」 | https://x.com/thorstenball/status/2127762675665113136 | @thorstenball（引用 @mbvlabs） | 已介绍 |
+| relai-ai/agent-eval-loop | https://github.com/relai-ai/agent-eval-loop | RELAI（Soheil Feizi 等） | 用已合并 PR 构建 eval；Solved / Merge-ready / Codebase fit / Trustworthy / 成本；作者称测试通过的修复 57% 不可合并（作者自报，技术报告待发；新源候选；已介绍） |
+| Thariq「AGENTS.md 写理念不写指令」 | https://x.com/trq212/status/2127804892097994848 | @trq212（Anthropic） | 已介绍 |
+| Reshabh K Sharma《The Exponential Rise of Agent Instruction Files》/ InstructGuard | https://homes.cs.washington.edu/~reshabh/posts/exponential-rise-of-agent-instruction-files.html · https://github.com/reSHARMA/InstructGuard | Reshabh K Sharma（UW） | AGENTS.md 约 140 万个文件；规则无约束力；可检查规则变运行时检查（已介绍） |
+| Requesty《Claude's 5-minute timer is 23% of your coding bill》 | https://www.requesty.ai/blog/claude-5-minute-prompt-cache | Daniel Van den Berghe（Requesty） | 5 分钟缓存 TTL 与停顿成本、保活 ping、1h 缓存陷阱（厂商数据；已介绍） |
+| 宝玉 / 工业聚「大任务 + 反馈闭环更能自纠」 | https://x.com/dotey/status/2127850035110912220 · https://x.com/guyingjie129/status/2127784797519139119 | @dotey、@guyingjie129 | 第 2 条相邻观点（已提及） |
+| 待评估 | Maarten Grootendorst《A Visual Guide to Agent Harnesses》（https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses ，HN 约 440 分）；RJ Corwin《From one Claude Code session to a team of agents》（https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html ）；AI Native Dev《How OpenAI's VB Actually Works With Codex and Dots》（2p-d0EFx55A）；AI Engineer Mihail Eric《Building World-Class GTM into an Agent》（TI9MiZJnFSg）；George Fraser（Fivetran）演讲（sMkeP2FQWbc，字幕已读，偏数据团队，笔记 talks/2026-12-02-fivetran-data-context.md）；往期未读演讲（沿用） | — | — |
+
+- 官方插件市场快照：2026-12-02 claude-plugins-official 仍为 316 个，与 12-01 相同（仅 modern-web-guidance、aws-startup-advisor 版本更新与 scan-plugins 流水线改动），见 plugins-snapshot-2026-12-02.txt；openai/plugins 最新提交仍是 11-19。
+- Claude Code v2.1.334（12-02 06:12）：/code-review 支持目录级 REVIEW.md；/config 可调 Auto-compact 窗口；modelPricing 新增 cacheWrite5m / cacheWrite1h。
