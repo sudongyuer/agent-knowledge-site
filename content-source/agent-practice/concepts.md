@@ -38,3 +38,4 @@
 | 2026-11-30 | Context rot（上下文腐烂）· 输入越长模型越容易看漏记混；少放、整理、定期开新会话（区别于 11-09 的「配置文件过期」） | https://research.trychroma.com/context-rot ；https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 2026-12-01 | Agent swarm（Agent 蜂群）· 协调员 / 隔离工人 / 共享留言板 / 独立验证者；踩脚系数 λ≈0.5–0.7，买速度不省钱（区别于 subagent 树和 11-11 黑板架构） | https://www.philschmid.de/what-are-agent-swarms ；https://www.tobyord.com/writing/swarm-scaling |
 | 2026-12-02 | Fencing token（栅栏令牌）/ 派单号 · 每次改派发更大的号码，过期工人交回的旧号结果一律拒收；相邻概念：事务性发件箱（Transactional outbox） | https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html ；https://x.com/ErwinWu000/status/2127418399672463751 |
+| 2026-12-03 | Design by Contract（契约式设计）/ 契约优先（Contract first）· 前置条件 / 后置条件 / 不变量；并行 agent 前先锁定共享接口并设只读；Truss 用 requires / ensures / effects + proof | https://www.eiffel.com/values/design-by-contract/introduction/ ；https://x.com/ErwinWu000/status/2128133510900883789 ；https://github.com/finiteloop/truss |

@@ -28,6 +28,7 @@
 | Shreya Shankar | [@sh_reya](https://x.com/sh_reya) | 2286218053 | 组 2：模型 / 评测 / 课程 |
 | Jason Wei | [@_jasonwei](https://x.com/_jasonwei) | 1319101874532978690 | 组 2：模型 / 评测 / 课程 |
 | Uber Engineering | [@UberEng](https://x.com/UberEng) | 2573880420 | 可选：大厂工程号 |
+| Erwin | [@ErwinWu000](https://x.com/ErwinWu000) | 1679059779216633856 | 组 1：做工具 / 实战 |
 
 ## 人（X / 博客）
 
@@ -378,6 +379,7 @@
 
 - 官方插件市场快照：2026-12-01 claude-plugins-official 从 317 个变为 316 个，移除 convex（#7238，12-01 09:16），无新增（plugins-snapshot-2026-12-01.txt）；openai/plugins 最新提交仍是 11-19。
 - 2026-12-01 冻鱼确认加入 Toby Ord 博客（https://www.tobyord.com/writing），每周查一次，不加入 X 列表。
+- 2026-12-02 冻鱼确认把 Erwin（@ErwinWu000）加入 X 列表「Agent 工程」；RELAI / Soheil Feizi 继续观察，等技术报告。
 
 ## 2026-12-02 新增
 | 名称 | 链接 | 作者 | 备注 |
@@ -394,3 +396,19 @@
 
 - 官方插件市场快照：2026-12-02 claude-plugins-official 仍为 316 个，与 12-01 相同（仅 modern-web-guidance、aws-startup-advisor 版本更新与 scan-plugins 流水线改动），见 plugins-snapshot-2026-12-02.txt；openai/plugins 最新提交仍是 11-19。
 - Claude Code v2.1.334（12-02 06:12）：/code-review 支持目录级 REVIEW.md；/config 可调 Auto-compact 窗口；modelPricing 新增 cacheWrite5m / cacheWrite1h。
+
+## 2026-12-03 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Eiffel《Design by Contract 入门》 | https://www.eiffel.com/values/design-by-contract/introduction/ | Eiffel Software | 今日概念入门原文：契约式设计 |
+| Truss | https://github.com/finiteloop/truss | Bret Taylor | 为 agent 写代码设计的原型语言：contract（requires / ensures / effects）+ proof；HN 约 96 分（今日概念配套） |
+| Erwin《How to Build a Multi-Agent Orchestrator from Scratch (Part 2)》 | https://x.com/ErwinWu000/status/2128133510900883789 | Erwin（@ErwinWu000） | 无头 CLI → SDK → ACP；三档隔离；契约优先 / 目录所有权 / 合并队列；混合流程；外层沙箱（约 565 收藏；已介绍） |
+| 《Evals for AI Agents: How to Get the Most Out of Every New Model》 | https://anthropic.ondemand.goldcast.io/on-demand/097d2ea4-05cc-4e8b-b41d-5041a744307f · https://x.com/anmoltukrel/status/2127533657036366246 | Anmol Tukrel（Anthropic） | 按结果打分、每步一个断言、能力集 / 回归集、换模型流程（约 2900 收藏；字幕已读；已介绍） |
+| Langfuse《How to evaluate an agent skill》 | https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill | Lotte Verheyden（Langfuse） | skill eval = 路由（skill 间 / skill 内）+ 质量（强制用 vs 基线）；效率指标（约 675 收藏；已介绍；作者为新源候选） |
+| Addy Osmani《Your Ambition is your Agent's Bottleneck.》 | https://x.com/addyosmani/status/2128026328871952420 | Addy Osmani | 10x validated production；除以 30 练习；回滚率 = slop meter；IMPOSSIBLE.md（约 1.15 万收藏；已介绍） |
+| 宝玉「不再用 AI 审查代码」 | https://x.com/dotey/status/2128204210994925990 | @dotey | 设计审查 + 新会话运行验收并交证据；评论区 @lilinqi2 补充硬约束（已介绍） |
+| 《Closing the Agentic Loop》 | https://www.youtube.com/watch?v=Zo4hSRXD1Ww | Kent C. Dodds，AI Engineer Code Summit | Ship PR「下一步」脚本、风险分级合并、合并后确认上线、primitives 地图（字幕已读；已介绍） |
+| Claude Code v2.1.335 | https://github.com/anthropics/claude-code/releases/tag/v2.1.335 | Anthropic | /claude-api harness-audit；Interrupt hook；云端会话加载 .claude/skills（已介绍） |
+| 待评估 | Jayesh Sharma《A Practical Guide to Evaluating Agent Traces》（https://x.com/wjayesh/status/2127801451254845826 ，约 760 收藏，原文未读）；musbabaff/rulebench（规则 A/B，1 星）；AI Engineer：Joe Zein《From Filesystems to Databases》（EQHbmhPT4oY）、UiPath（L7hEflQAQeg）；InfoQ《APIs in the Age of AI》（rqXapc6ZfIs） | | |
+
+- 官方插件市场快照：2026-12-03 claude-plugins-official 仍为 316 个，与 12-02 相同（code-modernization 1.2.0、neon、slack 版本更新），见 plugins-snapshot-2026-12-03.txt；openai/plugins 最新提交仍是 11-19。
