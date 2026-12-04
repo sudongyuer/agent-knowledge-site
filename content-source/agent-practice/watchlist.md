@@ -412,3 +412,18 @@
 | 待评估 | Jayesh Sharma《A Practical Guide to Evaluating Agent Traces》（https://x.com/wjayesh/status/2127801451254845826 ，约 760 收藏，原文未读）；musbabaff/rulebench（规则 A/B，1 星）；AI Engineer：Joe Zein《From Filesystems to Databases》（EQHbmhPT4oY）、UiPath（L7hEflQAQeg）；InfoQ《APIs in the Age of AI》（rqXapc6ZfIs） | | |
 
 - 官方插件市场快照：2026-12-03 claude-plugins-official 仍为 316 个，与 12-02 相同（code-modernization 1.2.0、neon、slack 版本更新），见 plugins-snapshot-2026-12-03.txt；openai/plugins 最新提交仍是 11-19。
+
+## 2026-12-04 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 维基百科「Ablation (artificial intelligence)」 | https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence) | Wikipedia | 今日概念入门原文：消融实验 |
+| poteto「unstructured text is a liability」+ 审计 prompt | https://x.com/poteto/status/2128593148456898836 · https://x.com/poteto/status/2128595523787431957 | lauren（@poteto） | 说明文字三分类（复述 / 可强制 / 需判断）→ 改成 lint/类型/测试 → 预注册 + 盲测消融（约 8500 收藏；已介绍） |
+| Dan Fein《Claude is starting to match my taste》 | https://x.com/dfeinition/status/2127793511445533031 | Dan Fein（Anthropic） | Van Dyck 循环：宽批注（neighbor fixing）→ 归纳重复意见为原则 → 有/无原则盲测 → 写进 skill，每周一次；rounds to approval / nits per round（约 1370 收藏；已介绍；作者为新源候选） |
+| Hatchery《The bitter lesson for agent memory》 | https://hatchery.build/blog/the-bitter-lesson-for-agent-memory | Arjun Kumar（@arjunkmrm） | 原始事件日志 + SQL/FTS5 自查达到记忆 benchmark SOTA；强模型上做梦整理无明显增益；L0/L1/L2 派生视图（约 7800 收藏；Mario Zechner 推荐；已介绍；作者为新源候选） |
+| 《Agent Harnesses Need Their eBPF》 | https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/ | Ron Yifeng Wang、Aditya Akella（UT Austin） | ext：agent 自写执行策略（如压缩时机），Z3 验证后加载；压缩抖动数据（HN 约 280 分；代码未开源；已提及） |
+| 《Should This Merge?》 | https://www.youtube.com/watch?v=u97zh6Rx8to | Itamar Friedman（Qodo），AI Engineer Code Summit | 合并风险 = 潜在损失 / 影响范围 / 行为复杂度 + 单向门；三条道；未知按高风险；不让 agent 自评（字幕已读；已介绍） |
+| Philipp Schmid 优化循环 prompt | https://x.com/_philschmid/status/2128516609539231818 | Philipp Schmid | 先量基线、每改必测、只留可测进步（已介绍） |
+| Hamel Husain 转述 xeophon benchmark 常见错误 | https://x.com/HamelHusain/status/2128552523883852268 | Hamel Husain / xeophon | 评分器未隔离、harness 不当、联网限制失效（已介绍） |
+| 待评估 | AI Engineer：Tejas Kumar《Build a Coding Agent Harness From an Empty Loop》（hUCn9ZnXujQ）、Natalie Serrino《What Will You Build When AI Is 10x Faster?》（5cLSqc4i3WY）；AI Native Dev：Landon Cox《Security in GitHub Agentic Workflows》（hM-xZk3Wv0I）、《The naming tweak that made people care about their agents》（eadtUVvKYRs）；InfoQ《APIs in the Age of AI》（VUj46D0Y5Yk）；往期未读演讲（沿用） | | |
+
+- 官方插件市场快照：2026-12-04 claude-plugins-official 仍为 316 个，与 12-03 相同（slack、neon 版本更新），见 plugins-snapshot-2026-12-04.txt；openai/plugins 最新提交仍是 11-19。

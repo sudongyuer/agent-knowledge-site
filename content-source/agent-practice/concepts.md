@@ -39,3 +39,4 @@
 | 2026-12-01 | Agent swarm（Agent 蜂群）· 协调员 / 隔离工人 / 共享留言板 / 独立验证者；踩脚系数 λ≈0.5–0.7，买速度不省钱（区别于 subagent 树和 11-11 黑板架构） | https://www.philschmid.de/what-are-agent-swarms ；https://www.tobyord.com/writing/swarm-scaling |
 | 2026-12-02 | Fencing token（栅栏令牌）/ 派单号 · 每次改派发更大的号码，过期工人交回的旧号结果一律拒收；相邻概念：事务性发件箱（Transactional outbox） | https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html ；https://x.com/ErwinWu000/status/2127418399672463751 |
 | 2026-12-03 | Design by Contract（契约式设计）/ 契约优先（Contract first）· 前置条件 / 后置条件 / 不变量；并行 agent 前先锁定共享接口并设只读；Truss 用 requires / ensures / effects + proof | https://www.eiffel.com/values/design-by-contract/introduction/ ；https://x.com/ErwinWu000/status/2128133510900883789 ；https://github.com/finiteloop/truss |
+| 2026-12-04 | Ablation（消融实验）· 拿掉一个部件、其他不动，看分数掉多少；预注册删减规则 + 盲评；用来检验 AGENTS.md / skills / 记忆系统是否值得占上下文 | https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence) ；https://x.com/poteto/status/2128595523787431957 |
