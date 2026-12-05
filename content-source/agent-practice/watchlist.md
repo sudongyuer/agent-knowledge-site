@@ -427,3 +427,16 @@
 | 待评估 | AI Engineer：Tejas Kumar《Build a Coding Agent Harness From an Empty Loop》（hUCn9ZnXujQ）、Natalie Serrino《What Will You Build When AI Is 10x Faster?》（5cLSqc4i3WY）；AI Native Dev：Landon Cox《Security in GitHub Agentic Workflows》（hM-xZk3Wv0I）、《The naming tweak that made people care about their agents》（eadtUVvKYRs）；InfoQ《APIs in the Age of AI》（VUj46D0Y5Yk）；往期未读演讲（沿用） | | |
 
 - 官方插件市场快照：2026-12-04 claude-plugins-official 仍为 316 个，与 12-03 相同（slack、neon 版本更新），见 plugins-snapshot-2026-12-04.txt；openai/plugins 最新提交仍是 11-19。
+
+## 2026-12-05 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Dan North《Introducing BDD》 | https://dannorth.net/introducing-bdd/ | Dan North | 今日概念入门原文：BDD |
+| Martin Fowler《GivenWhenThen》 | https://martinfowler.com/bliki/GivenWhenThen.html | Martin Fowler | 今日概念入门原文：Given / When / Then |
+| 《HarnessTax: How Much Does the Harness Matter for Coding Agents?》 | https://arxiv.org/abs/2612.05657 | Melissa Z. Pan、Shuo Yang、Negar Arabzadeh、Wei-Lin Chiang、Ion Stoica、Matei Zaharia | 同模型换外壳成功率相近、成本最多差 5.1×；闲置工具说明占 Claude Code 成本 9–31%；Codex 开 subagent 成本 3.0× 无增益；subagent 交接漏规矩（elvis 转发约 150 收藏；已介绍） |
+| 《Fighting Slop》 | https://www.youtube.com/watch?v=Hs6nyeN5-bw | Ankit Jain（Aviator），AI Engineer Code Summit | 挖评审意见 → 64 条规则（五要素含负责人）→ 影子模式 → 19 条确定性检查；PR 交意图 / 验收 / 决定 / 证据（字幕已读；已介绍） |
+| 《Stop Prompting, Start Delegating》 | https://www.youtube.com/watch?v=OU0iA4Xo3Xw | Ross Cefalu、Dex Horthy（Factory），AI Engineer Code Summit | PR 按 db→API→UI 讲解、界面改动录屏、最多 2 个开放 PR、重复意见变 Oxlint 规则（字幕已读；已介绍） |
+| 待评估 | AI Native Dev《Chad Fowler: Throw Away the Code, Keep the System》（bDeg7BJWVFU）；AI Engineer：Tejas Kumar 工作坊（hUCn9ZnXujQ，仍未读）；@asad0801 转述的「900 次尝试 172 次可合并」研究（原论文未找到） | | |
+
+- 官方插件市场快照：2026-12-05 claude-plugins-official 仍为 316 个，与 12-04 相同（security-guidance 一批修复与版本更新），见 plugins-snapshot-2026-12-05.txt；openai/plugins 最新提交仍是 11-19。
+- 来源变动：无（今日无来源达到加入标准）。
