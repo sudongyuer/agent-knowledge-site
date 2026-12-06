@@ -41,3 +41,4 @@
 | 2026-12-03 | Design by Contract（契约式设计）/ 契约优先（Contract first）· 前置条件 / 后置条件 / 不变量；并行 agent 前先锁定共享接口并设只读；Truss 用 requires / ensures / effects + proof | https://www.eiffel.com/values/design-by-contract/introduction/ ；https://x.com/ErwinWu000/status/2128133510900883789 ；https://github.com/finiteloop/truss |
 | 2026-12-04 | Ablation（消融实验）· 拿掉一个部件、其他不动，看分数掉多少；预注册删减规则 + 盲评；用来检验 AGENTS.md / skills / 记忆系统是否值得占上下文 | https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence) ；https://x.com/poteto/status/2128595523787431957 |
 | 2026-12-05 | BDD（行为驱动开发）/ Given–When–Then 验收标准 · 前提 / 动作 / 结果三段写清一个行为，每条场景变成一个测试；Aviator 用「意图 + 验收标准」替代大份规格（与 12-03 契约式设计、11-05 SDD 相关） | https://dannorth.net/introducing-bdd/ ；https://martinfowler.com/bliki/GivenWhenThen.html |
+| 2026-12-06 | Bitter Lesson（苦涩教训）· 往系统里塞人的经验短期管用，长期被「通用方法 + 算力」超过；外壳预设从拐杖变笼子 | http://www.incompleteideas.net/IncIdeas/BitterLesson.html ；https://microsoft.github.io/FreeHand/ |

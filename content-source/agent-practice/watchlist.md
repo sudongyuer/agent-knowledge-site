@@ -440,3 +440,17 @@
 
 - 官方插件市场快照：2026-12-05 claude-plugins-official 仍为 316 个，与 12-04 相同（security-guidance 一批修复与版本更新），见 plugins-snapshot-2026-12-05.txt；openai/plugins 最新提交仍是 11-19。
 - 来源变动：无（今日无来源达到加入标准）。
+
+## 2026-12-06 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Rich Sutton《The Bitter Lesson》 | http://www.incompleteideas.net/IncIdeas/BitterLesson.html | Rich Sutton | 今日概念入门原文：苦涩教训 |
+| 《Freehand: The Bitter Lesson Comes to Agent Harnesses》 | https://microsoft.github.io/FreeHand/ · https://x.com/badlogicgames/status/2129298900251263188 | Zezi Zeng、Yuke Zhao 等（微软研究院等，arXiv:2612.02442） | 只给 shell + 自管记忆 + 计量表；11/11 设置胜自家外壳（+5.1 分、-49% 成本）；低一档模型自家外壳仍赢（已介绍） |
+| 《Build a Coding Agent Harness From an Empty Loop》 | https://www.youtube.com/watch?v=hUCn9ZnXujQ | Tejas Kumar（IBM），AI Engineer Code Summit 工作坊 | 外壳 = 工具 + 上下文管理 + 护栏；护栏两道：用量上限（25 步 / 30 万 token）+ 危险工具审批（字幕相关段落已读；已介绍） |
+| 《How I built and evaluated one of OpenAI's Codex skills》 | https://x.com/HennersBro98/status/2128815744976670825 · https://x.com/shao__meng/status/2129200262896034110 | Henry Broomfield（OpenAI）；meng shao 中文整理 | 8 个真实仓库、过程 / 结果二值标准、worktree 隔离 + 独立打分 agent、MECE 改动爬坡 4 轮 64%→94%、模型怪癖改动隔离（正文未直接读到，据整理；已介绍） |
+| Anthropic《The AI-native SDLC playbook》 | https://claude.com/resources/articles/the-ai-native-sdlc-playbook | Anthropic Applied AI | intent→spec→plan 工件链；配置改动触发 CI eval；失败测试先行 + hook 锁测试；REVIEW.md；hook 审批闸门（已介绍） |
+| Anthropic《How Anthropic secures its AI-native SDLC》 | https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle | Jason Clinton（Anthropic 副 CISO） | 80% 代码由 Claude 写；风险分级、AI 审查员影子模式 + 红队、自动批准抽样、agent 行为进 SIEM（已介绍） |
+| 待评估 | poteto Grok Bot「samwise」（https://x.com/poteto/status/2129302748898484386 ，约 3400 收藏，只读到一句介绍）；AI Engineer：Yacine Mahdid《Agent Shapes》（QMtY2ZVLyUY，字幕已下载未读完）；AI Native Dev《Chad Fowler: Throw Away the Code, Keep the System》（bDeg7BJWVFU）；Shreya Shankar 推荐 Quail（廉价 LLM judge） | | |
+
+- 官方插件市场快照：2026-12-06 claude-plugins-official 仍为 316 个，与 12-05 相同，见 plugins-snapshot-2026-12-06.txt；openai/plugins 12-04 以来无新提交。
+- 来源变动：无（今日无来源达到加入标准）。
