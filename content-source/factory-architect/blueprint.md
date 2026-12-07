@@ -1,6 +1,6 @@
 ---
 title: "agent 软件工厂蓝图"
-date: 2026-11-30
+date: 2026-12-07
 tags:
   - agent-engineering
   - software-factory
@@ -26,6 +26,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 - [领先团队实际怎么做](#teams)
   - [v3 本周新证据：四条真实的工厂流水线](#v3)
   - [v4 本周新证据：「通过」不等于「做对了」](#v4)
+  - [v5 本周新证据：配置也是要测、要减的东西](#v5)
 - [3. 落地步骤和可复制 prompt](#steps)
   - [参考实现：HumanLayer RPI（v4.1）](#rpi)
 - [4. 六个问题逐项分析](#six)
@@ -48,7 +49,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 
 > **一句话结论**
 >
-> 能把人解放出来的不是更聪明的模型，而是更硬的验证：agent 能把应用真跑起来并交出证据，写代码的不给自己验收，判断规则放在改动碰不到的地方，出错能一步撤回。你现在大概在 L2（推测，待确认）。建议先用 8 步走到 L4b：默认 human-on-the-loop，低风险改动自动合并。黑灯工厂只在满足条件的窄车道上试，不作为整仓目标。UI 方面（v2）：把品味写成规则和检查，让 agent 在模拟器里自己操作并交截图录屏，人只挑方向、看 5 分钟审查包、在真机上摸手感。v3：本周 Runway、OpenAI、Cognition 公开了真实的工厂流水线，共同点是「量出最慢的一站再交出去，新权力先陪跑、有数据再放」，所以路线新增第 9 步（仪表盘和摩擦地图）、第 10 步（AI 批准先陪跑）和一条陌生仓库安全检查。v4：Anthropic 和 CircleCI 公开了「测试全绿、结果仍错」的真实案例，所以新增第 11 步（难改的决定先批计划）、第 12 步（验收只信收据、测试不许被悄悄改弱）和一条本机安全自查。v4.1：把 HumanLayer 开源的 RPI 流程写进蓝图，作为第 11 步「先批计划再动手」的参考实现，并附了一段可在你自己仓库里搭最小版流程的 prompt。
+> 能把人解放出来的不是更聪明的模型，而是更硬的验证：agent 能把应用真跑起来并交出证据，写代码的不给自己验收，判断规则放在改动碰不到的地方，出错能一步撤回。你现在大概在 L2（推测，待确认）。建议先用 8 步走到 L4b：默认 human-on-the-loop，低风险改动自动合并。黑灯工厂只在满足条件的窄车道上试，不作为整仓目标。UI 方面（v2）：把品味写成规则和检查，让 agent 在模拟器里自己操作并交截图录屏，人只挑方向、看 5 分钟审查包、在真机上摸手感。v3：本周 Runway、OpenAI、Cognition 公开了真实的工厂流水线，共同点是「量出最慢的一站再交出去，新权力先陪跑、有数据再放」，所以路线新增第 9 步（仪表盘和摩擦地图）、第 10 步（AI 批准先陪跑）和一条陌生仓库安全检查。v4：Anthropic 和 CircleCI 公开了「测试全绿、结果仍错」的真实案例，所以新增第 11 步（难改的决定先批计划）、第 12 步（验收只信收据、测试不许被悄悄改弱）和一条本机安全自查。v4.1：把 HumanLayer 开源的 RPI 流程写进蓝图，作为第 11 步「先批计划再动手」的参考实现，并附了一段可在你自己仓库里搭最小版流程的 prompt。v5（2026-12-07）：本周没有新的团队工厂流水线公开，但有两类新证据：外壳和说明文字本身有成本，不能只加不减（HarnessTax、Freehand）；agent 的配置改动也要像代码一样跑回归测试（Anthropic SDLC 手册、Langfuse）。所以新增第 13 步（配置审计和消融）、第 14 步（配置改动的回归 eval 和评审意见转自动检查）。自主等级判断不变，仍是 L2（推测，待确认）。
 
 ## 目标和读法 {#goal}
 
@@ -91,6 +92,10 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 | 制品 / 工作文档（artifact，v4.1） | 每个阶段留下的一份能审的文档，比如调研报告、设计讨论、结构大纲。 | 下一阶段只读已批准的文档接着做；人改的是文档，不是一大片代码。 |
 | 竖切（vertical slice，v4.1） | 一次做完一条能跑通、能检查的结果，而不是先把数据库、服务、界面各做一层。 | 每一刀结束时人都看得到、测得到，错了不用拆掉整层。 |
 | 检查点（checkpoint，v4.1） | 流程里规定 agent 不能替人做产品和设计决定的关口。 | agent 可以提出选项，决定权留在人手里。 |
+| harness（外壳） | 包在模型外面、让它能读文件、跑命令、循环干活的那套程序和说明，比如 Claude Code、Codex。 | 同一个模型放进不同外壳，花的钱可能差很多（见 v5）。 |
+| 消融实验（ablation） | 把系统里的一个部件拿掉，其他不动，再跑同一套测试，看分数掉多少。 | 用来证明一段说明、一个 skill 到底有没有用，不靠感觉。 |
+| eval（评测） | 一组固定的任务加「怎样算做对」的检查，改完配置就跑一遍看通过率。 | 给 agent 的配置做回归测试，防止「改了一句话，别处变差」。 |
+| 回归（regression） | 以前做对的事，因为这次改动又做错了。 | 配置和代码一样会发生回归。 |
 
 ## 1. 自主等级：从每步审批到黑灯工厂 {#levels}
 
@@ -148,6 +153,8 @@ v4（2026-11-30）：本周仍没有拿到关于你的仓库和工作习惯的�
 | L4b → L5 | 连证据都不用人看：agent 看不到的留出场景集；依赖服务的数字孪生；不可逆环节为零或有自动回滚；几个月的数据证明质量不降；能承受高额 token | 第 8 步的留出场景集是起点 |
 
 v4 补充（2026-11-30）：L3 → L4a 再加两条：验收只信收据、测试不能被写代码的 agent 悄悄改弱（第 12 步）；难改的决定在开工前由人批计划（第 11 步）。L4a → L4b 再加两条：批准规则写成策略文件并先只观察（Claude Ship、CircleCI 的 pass / fail / warn / skip 判定）；触发和任务状态放在 agent 之外，能去重、能安全重试（CircleCI 调度员、Anthropic 收件箱）。出处见 v4 小节。
+
+v5 补充（2026-12-07）：每一级都多一条「配置要证明自己」：L3 → L4a 之前，CLAUDE.md、skill、hook 的每一段要能说出它防的是哪类错、拿掉会不会变差（第 13 步）；L4a → L4b 之前，配置改动要有回归 eval 把关，反复出现的评审意见优先变成脚本检查（第 14 步）。
 
 ### 黑灯工厂值不值得做 {#dark}
 
@@ -255,6 +262,35 @@ v4 补充（2026-11-30）：L3 → L4a 再加两条：验收只信收据、测�
 本周未能获取：「AI 前沿简报」本周产出（盒子上没有可读副本，队友对话也不能直接读）；t3code、yetone、Geoffrey Huntley、StrongDM 本周没有找到新的一手材料（StrongDM 搜到的 Attractor 是旧内容）；ZoomInfo、Dex Horthy 两场演讲我没看视频，要点转引自队友 11-29 简报；Cloudflare 的数字转引自队友 11-27 简报。
 
 出处：circleci.com/blog/chunk-factory、claude.com/resources/articles/introducing-claude-ship、anthropic.com/research/migrating-api-to-rust、claude.com/resources/articles/building-always-on-agents、off-the-laptop.rajesh.workers.dev、youtube.com/watch?v=DQwcuXgAIA0、youtube.com/watch?v=-NFMsM2y0Vk、shopify.engineering/shopify-app-rebuild、infoq.com/news/2026/11/netflix-sdlc-ai-coding-agents
+
+### v5 本周新证据：配置也是要测、要减的东西 {#v5}
+
+先说结论：2026-11-30 到 12-07 这周，我没有找到 Anthropic 工程博客、OpenAI 工程博客、Factory、Cognition、StrongDM 新公开的工厂流水线。具体查到的是：OpenAI 工程博客最新一篇是 11-19（Performance Factory，v3 已收录）；Anthropic 工程博客最新是 11-25（迁到 Rust，v4 已收录）；Factory 新闻页最新是 11-12；Cognition 博客本周只有 12-03 的融资公告和 11-24 的 SWE-2.1 模型发布，不涉及工厂做法；Geoffrey Huntley 最近的相关文章是 11-12，已出窗口。HumanLayer 仓库本周（到 12-06）的提交是 CI、依赖升级、文档，没有改 RPI 流程（我只看了提交标题，没有逐个读 diff）。StrongDM、t3code、yetone 本周没有查到新的一手材料。所以本周的新内容主要来自队友简报指出的几份材料，我逐一回到原文核对了其中五份。
+
+**注意**：下面两份 Anthropic 文章不是本周发布的。页面上写的日期是 2026-07-21（SDLC 手册）和 2026-08-21（安全文章），队友在 12-05、12-06 才发现。它们是「本周新看到的老材料」，并且是 Anthropic 官方给出的可照做的做法。
+
+**判断一：给 agent 的外壳和说明是有成本的，不能只加不减。**
+
+- HarnessTax（伯克利和 Arena，arXiv，2026-12-03）摘要原文：固定一个模型，外壳对成功率影响很小，对成本影响大，作者叫它「harness tax（外壳税）」。例：用 Claude Fable 5 在 Terminal-Bench 4.0 上，Claude Code 的成本是 Pi 的 2.1 倍，成功率没有统计上能检测到的差别；Pi 只有四个工具，在每个测试集上都处在「成本—成功率」最优边界上。多出来的成本大部分来自每次调用都重发的系统提示、工具说明和累积上下文，包括模型从没调用过的工具。另一个单变量实验：在 Codex 里打开 subagent，Terminal-Bench 2.0 上成本升到 3.0 倍，成功率没有提升。原文：[https://arxiv.org/abs/2612.05657](https://arxiv.org/abs/2612.05657)。
+- Freehand（微软研究院等，项目页，2026-12）：只给模型约 200 字说明、一个 bash、可自己编辑的对话历史和一块「计量表」，在 11 组设置里分数全部高于 Codex、Claude Code、Gemini CLI 的自家外壳，平均高 5.1 分、成本低 49%。但作者同样写明：换成低一档的模型，自家外壳又赢回来。这是作者自己的实验，我没有看到独立复现，所以只当方向，不当定论。原文：[https://microsoft.github.io/FreeHand/](https://microsoft.github.io/FreeHand/)。
+- poteto（lauren）12-04 的两条帖子（队友简报转述，原帖我没有逐条读）：代码库里给 agent 看的大段说明文字是负债，能写成代码、类型、lint、测试的就改写掉，剩下的用盲测消融证明有用才留。原帖：[https://x.com/poteto/status/2128593148456898836](https://x.com/poteto/status/2128593148456898836)、[https://x.com/poteto/status/2128595523787431957](https://x.com/poteto/status/2128595523787431957)。
+- Claude Code v2.1.335 的 release notes（页面时间 2026-12-03，Asia/Kuala_Lumpur 为 08:17）新增 `/claude-api harness-audit`，用来找为旧模型写的 harness 代码（循环上限、子 agent、上下文管理、注入的提醒、会话开始代码）并给出修改 diff。这说明官方也认为旧规矩会过期。原文：[https://github.com/anthropics/claude-code/releases/tag/v2.1.335](https://github.com/anthropics/claude-code/releases/tag/v2.1.335)。
+
+对蓝图的含义：v1 到 v4 一直是「加护栏」。v5 补上反方向的一半：护栏、skill、说明文字和并行 subagent 都要证明自己值得留。但不能因此全删：Freehand 自己也保留了「用量上限」；而你的仓库在用什么模型、什么外壳，我拿不到，所以只能让 agent 在你的仓库里实测（第 13 步）。
+
+**判断二：agent 的配置改动要像代码改动一样做回归测试。**
+
+- Anthropic《The AI-native SDLC playbook》（Jason Clinton，页面日期 2026-07-21）：持续 eval 是新的「阶段门禁 QA」。每个任务写成「提示加检查」，在 CI 里非交互地跑；CLAUDE.md、skill、hook 一改就跑；「一个 skill 改动让通过率下降，要先评审才能合并」；每次线上事故变成一条永久 eval。同一篇还写：修 bug 先写会失败的测试并提交，再让 agent 在不改测试的前提下让它通过，用 hook 禁止改测试文件；「完成」的证据要来自工具链（make test 的真实输出、构建日志、截图对比）；等护栏成熟后，工程师批准计划，agent 按计划逐项改、不再每次弹确认，人的审查对象从「看 agent 改每一行」变成「长时间自主运行后审产物」；生产环境的放行仍由具体的人通过 hook 授权，开发环境可以自由部署；不能被关掉的 hook 放进由平台管理员控制的 managed settings。原文：[https://claude.com/resources/articles/the-ai-native-sdlc-playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)。这和蓝图第 2、8、12 步一致，新增的是「配置变更也要过 eval」这一条。
+- Langfuse 的《How to evaluate an agent skill》（URL 日期 2026-12-01）：测 skill 要拆成两件事，一是「路由」（agent 自己该用时有没有加载这个 skill），二是「质量」（强制用上以后，比没有 skill 或旧版本好多少）。每次改 skill 都要测这两项。原文：[https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill](https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill)。
+- OpenAI 的 Henry Broomfield 给 Codex skill 做评测（X 长文，队友转述：8 个真实代码库、每任务一组是/否标准、四轮后成功率约 64% 到约 94%）：长文正文我拿不到，数字来自队友简报引用的中文整理，我没有核实，所以不用于支撑蓝图结论，只记在笔记里。入口帖：[https://x.com/HennersBro98/status/2128815744976670825](https://x.com/HennersBro98/status/2128815744976670825)。
+
+**判断三：影子模式和抽样复查是放权的标准动作，第 10 步方向被再次印证，不用改。**
+
+Anthropic 安全文章（页面日期 2026-08-21）原文：对所有新的 AI 审查员用影子模式（先只发评论等人批，直到有信任）；抽样复查一定比例的自动批准；按风险给代码库分档并决定自动化范围；每个自动批准都记录依据；还写了「agents aren't merging code to production unchecked」，整个代码库里有些部分仍有严格的人工批准。它也写了数字：有实质性评审意见的 PR 比例从 16% 升到 54%（前提是要求 agent 为每条发现写出证明）；并转述 Intercom 公开自动批准 19% 的 PR（这是 Anthropic 文章里的转述，我没去核 Intercom 原文）。原文：[https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle](https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle)。这印证第 10 步和第 8 步，不新增步骤。
+
+**判断四：反复出现的评审意见，写成确定性检查。**（队友简报转述，我没有读原文）Aviator 的 Ankit Jain 在 AI Engineer 的演讲：把一年的评审意见归纳成 64 条规则，其中 19 条改成脚本检查；Factory 的 Ross Cefalu 与 Dex Horthy 另一场演讲提到给 agent 定「同一时间最多 2 个 PR」的规矩。演讲：[https://www.youtube.com/watch?v=Hs6nyeN5-bw](https://www.youtube.com/watch?v=Hs6nyeN5-bw)、[https://www.youtube.com/watch?v=OU0iA4Xo3Xw](https://www.youtube.com/watch?v=OU0iA4Xo3Xw)。蓝图第 5 步「错题本」已有「同一条出现在 3 个不同日期就升级成 lint、测试或 hook」的规则，v5 不改这条规则，只是在第 14 步加一份「评审意见统计，能写成脚本的先回测」。
+
+**不改的部分**：自主等级表和你当前的等级判断不变，因为本周我仍然没有拿到你仓库的新信息（需要你确认的事项见第 1 部分「你现在在哪一级」）。「并行 subagent 花 2.6 到 3.8 倍的钱却只多过 1 到 5 个百分点」那条（UIUC 研究，队友 11-30 简报转述）我没有读原论文，只作为 HarnessTax 里 Codex subagent 3.0 倍成本实验的旁证，不单独引用数字。
 
 ## 3. 落地步骤和可复制 prompt {#steps}
 
@@ -567,6 +603,52 @@ v4.1 没有新增编号步骤。HumanLayer 的 RPI 是第 11 步「先批计划�
 
 证据要求：贴出所有读过的文件路径和执行过的命令及输出。
 改任何配置之前，先把方案和 diff 给我看，等我回复「可以」再动手。
+```
+
+### 第 13 步（v5）· 配置审计和消融：证明每段说明都值得留
+
+为什么：HarnessTax 说外壳的多余部分主要多花钱而不是多成功；Freehand 说强模型上外壳越少替模型做决定越好（但低一档的模型相反）；poteto 把大段说明看成负债。出处见「v5 本周新证据」判断一。先只读测量，再做小范围对照，没有数据不删任何东西。
+
+```text
+目标：盘点本仓库里给 agent 看的所有常驻内容，找出可能是「过期的拐杖」或「每次都重发却从不用到」的部分，并用对照实验证明哪些该留、哪些可以删。先只读、出报告，等我确认后再动文件。
+
+1. 盘点：列出所有常驻给 agent 的内容（项目说明文件如 CLAUDE.md / AGENTS.md、skill、hook 脚本、已启用的工具服务及其工具说明）。每项给出文件路径、字数或估算 token、最近 3 个月被修改的次数。如果你无法拿到 token 数，就明确写「估算」并说明估算方法。
+2. 分类：每条具体规定归为 A（能改成代码、类型、lint、测试或 hook 强制）、B（只有人或 agent 才知道的知识：命令、坑、约定）、C（为旧模型写的流程性指示，如「先做 A 再做 B」「每次先验证」）。每条附出处（git blame 或提交信息）；查不到来源的写「来源不明」。
+3. 找证据：从最近的 agent 会话记录或提交里，找哪些工具、skill 从来没被调用过，哪些规定被忽略或造成了绕路。每条附会话位置或提交；找不到证据就写「无证据」，不要猜。
+4. 设计消融（只设计，先不跑）：对 C 类里最长的 3 段规定，各设计一个对照：同一批 5 到 8 个以前做过的真实任务，分别在「有这段」和「没有这段」下重跑，在隔离的 worktree 里，由没参与写代码的 agent 或脚本按事先写好的是/否标准打分，成功率和花费都记录。写明每组跑几次；差距小于两次运行之间的自然波动时，必须写「不能下结论」。
+5. 经我确认后再跑第 4 步，输出对照结果。
+
+验收标准：
+(a) 第 1 步的清单有路径和数字，估算的明确标「估算」；
+(b) 第 2、3 步每条结论带出处或证据，没有证据的写「无证据」；
+(c) 第 4 步的对照设计里，评分标准在跑之前写死，评分者看不到是哪一组；
+(d) 最终建议只有保留 / 删除 / 继续观察三种，每条都能指到对照数据。
+
+证据要求：贴出盘点命令和输出、每个对照的原始结果文件、拟修改文件的 diff。
+写任何文件、删任何规定之前，先把方案给我看，等我回复「可以」再动手。
+```
+
+### 第 14 步（v5）· 配置改动的回归 eval，和评审意见转自动检查
+
+为什么：Anthropic SDLC 手册要求配置一改就在 CI 里跑 eval；Langfuse 要求把「有没有被选中」和「用了有没有用」分开测；Aviator 把一年的评审意见变成了脚本检查。出处见「v5 本周新证据」判断二和判断四。注意：和第 5 步（错题本和 skill 评测）有重叠，已做过第 5 步的人只补「配置改动门禁」和「评审意见统计」两部分。
+
+```text
+目标：给本仓库的 agent 配置（项目说明文件、skill、hook）建立「改了就跑回归」的门禁，并把反复出现的评审意见变成确定性检查。先只读、出方案，等我确认再改文件。
+
+1. 先确认现状：仓库有没有已有的 eval 或回归集？CI 能不能非交互地运行你所用的 agent？需要什么凭证和预算？不确定的列出来问我，不要假设。
+2. 造回归集：从最近 3 个月已合并的 PR 和已关闭的 bug 里挑 10 到 20 个，每个写成「任务提示 + 可自动判定的检查（测试通过、lint 干净、行为不变、规定被遵守）」。每个线上事故对应一条。检查必须由脚本或没参与写代码的评分者给出，不能让被测的 agent 自己打分。
+3. 拆开测 skill：对每个 skill 写两组测试：路由（所有 skill 都开着，agent 在该用时有没有加载这个 skill）和质量（强制用上它，对比没有它或上一版）。分开报告通过率。
+4. 评审意见统计：统计最近 3 个月评审意见（PR 评论），归类，找出出现 3 次以上的意见。对每一类判断能否写成确定性检查（lint 规则、测试、脚本）；能的写出草稿并在历史 PR 上回测，给出命中数和误报数；不能的写进错题本并说明原因。
+5. 门禁方案（只给草稿）：配置文件改动的 PR 要跑回归集，通过率下降超过我设定的阈值就要求人批。先「只观察」两周：只出报告不拦合并，记录会被拦的案例，再由我决定是否强制。
+
+验收标准：
+(a) 回归集每条都有出处（PR 或 bug 编号）和自动判定的检查；
+(b) 路由和质量的通过率分开列出，质量有对照基线；
+(c) 评审意见表有次数、是否可自动化、草稿检查的回测命中和误报；
+(d) 门禁方案写明阈值、观察期和谁来批。
+
+证据要求：贴出运行回归集的完整输出、每个草稿检查的回测结果、拟新增文件的 diff 或内容。
+写任何文件之前，先把方案给我看，等我回复「可以」再动手。
 ```
 
 ### 参考实现：HumanLayer RPI（v4.1） {#rpi}
@@ -1152,6 +1234,20 @@ C. 我的修改意见
 - [Connect GitHub and Create Tasks from Issues](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/github-integration.md) — HumanLayer Docs（仓库固定链接） · 2026-11-22
 - [riptide-rpi-claude-plugin/skills（用来对照文档与 skill）](https://github.com/humanlayer/humanlayer/tree/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-rpi-claude-plugin/skills) — GitHub humanlayer · 2026-11-22
 
+
+**v5 新增来源（2026-12-07）**
+
+- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) — Claude by Anthropic · Jason Clinton · 页面日期 2026-07-21（队友 12-05 简报发现）
+- [How Anthropic secures its AI-native software development lifecycle](https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle) — Claude by Anthropic · 页面日期 2026-08-21
+- [Freehand: The Bitter Lesson Comes to Agent Harnesses](https://microsoft.github.io/FreeHand/) — 微软研究院等 · 2026-12
+- [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657) — Pan 等 · arXiv · 2026-12-03
+- [How to evaluate an agent skill](https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill) — Langfuse · URL 日期 2026-12-01
+- [Claude Code v2.1.335 release notes](https://github.com/anthropics/claude-code/releases/tag/v2.1.335) — Anthropic · 2026-12-03
+- [poteto 帖子 1](https://x.com/poteto/status/2128593148456898836)、[poteto 帖子 2](https://x.com/poteto/status/2128595523787431957) — lauren · 2026-12-04（队友简报转述）
+- [Fighting Slop](https://www.youtube.com/watch?v=Hs6nyeN5-bw) — Ankit Jain，Aviator · AI Engineer（队友简报转述，未读字幕）
+- [Stop Prompting, Start Delegating](https://www.youtube.com/watch?v=OU0iA4Xo3Xw) — Ross Cefalu、Dex Horthy，Factory · AI Engineer（队友简报转述，未读字幕）
+- [Henry Broomfield 长文入口帖](https://x.com/HennersBro98/status/2128815744976670825) — X · 正文拿不到
+
 ## 7. 变更记录 {#changelog}
 
 | 版本 | 日期 | 内容 |
@@ -1161,3 +1257,4 @@ C. 我的修改意见
 | v3 | 2026-11-23 | 新增「v3 本周新证据」：Runway（11-20）、OpenAI 性能工厂（11-19）、Cognition Devin Bots（11-17）、Anthropic 混沌循环（11-17）四条真实工厂流水线和它们的共同规律。新增第 9 步（工厂仪表盘和摩擦地图）、第 10 步（AI 批准先陪跑再按档放权）和一条「陌生仓库先审再信任」安全补丁，各附可复制 prompt；L4a → L4b 的缺口加了陪跑、风险往高打、批准绑定提交；黑灯工厂正反证据各加两条；六个问题各加一段 v3 补充（告警入口、任务状态存在 agent 之外、对抗式审查和「自信的完成声明」、沉淀的评测纪律、开跑前写好审批门、指令文件攻击面和按步数控成本）；新增 7 个术语、13 条来源。自主等级判断不变，因为本周没有拿到你仓库的新信息。原因：这周第一次有团队公开了逐站放权的数据，正好回答「升到 L4b 具体怎么放权、怎么证明放得对」，这是上一版最缺的部分。未能获取：t3code、yetone、Huntley、StrongDM 本周无新一手材料；Mihail Eric 帖子只拿到开头。 |
 | v4 | 2026-11-30 | 新增「v4 本周新证据：『通过』不等于『做对了』」：CircleCI Chunk factory（11-19）、Anthropic Claude Ship（11-23）、Anthropic Messages API 迁到 Rust（11-25）、Cloudflare 七条原则和 Anthropic《Building always-on agents》，以及四条判断（验证要防作弊、审批前移到计划、工厂按分布式系统的规矩做、批准规则写成文件先观察）和一段移动端相关的 Shopify / Netflix 做法。新增第 11 步（计划先批，按预期的疼分档）、第 12 步（收据式验收和测试保护）和一条 v4 安全补丁（六个问题自查），各附可复制 prompt；第 2 部分加了 v4 缺口补充；新增 6 个术语、16 条来源。自主等级判断不变，因为本周仍没有拿到你仓库的新信息。原因：上一版解决了「怎么一站站放权」，但放权的前提是检查可信，这周 Anthropic 和 CircleCI 都公开了「检查全绿、结果仍错」的真实案例，所以优先补验证防作弊和计划审批这两块。未能获取：「AI 前沿简报」本周产出；t3code、yetone、Huntley、StrongDM 本周无新一手材料；ZoomInfo、Dex Horthy 演讲未看视频，要点转引自队友简报。 |
 | v4.1 | 2026-11-30 | 新增「参考实现：HumanLayer RPI」：根据 humanlayer/humanlayer 提交 fb899cd（2026-11-22）的文档和 riptide-rpi-claude-plugin skill，写清四条路径、每一步留下的文档、人必须守的门、和 Linear / Jira / GitHub 工单怎么接入；并对照第 11 步、独立审查、worktree、第 5 部分计划与实现。新增一段可在自己仓库里搭最小版 RPI 的 prompt（不绑定他们的产品或技术栈）。新增 4 个术语、10 条来源。自主等级判断不变。原因：冻鱼 11-30 同意把这套流程写进蓝图。此前 agent 工程实践把 HumanLayer 并入 Factory 当成公司新闻放进「看过未收」，没有去看他们开源的工作流 skill，这是筛选上的漏洞。未能确认：未运行 HumanLayer 产品本身；Jira 没有与 Linear 相同的 18 状态机文档；未观看 workflow-phases 文中链接的 Why Software Factories Fail 视频。 |
+| v5 | 2026-12-07 | 新增「v5 本周新证据：配置也是要测、要减的东西」和第 13 步（配置审计和消融）、第 14 步（配置改动的回归 eval 和评审意见转自动检查），各附可复制 prompt；新增 4 个术语、第 2 部分 v5 补充、10 条来源。依据：HarnessTax（arXiv 摘要）和 Freehand（项目页）说明外壳和说明文字有成本；Anthropic SDLC 手册、Langfuse 说明配置改动要跑回归 eval；其余几条为队友简报转述，已逐条标明。原因：v1 到 v4 一直在加护栏，缺少「护栏本身是否有用、是否过期」的检查。自主等级判断不变（L2，推测），因为本周仍没有拿到你仓库的新信息。重要说明：Anthropic 两篇文章页面日期是 7 月和 8 月，不是本周发布；本周没有查到 OpenAI、Anthropic 工程博客、Factory、Cognition、StrongDM、Huntley、t3code、yetone 新公开的工厂做法（Cognition 本周只有融资和模型发布）。未能获取：「AI 前沿简报」仓库里仍没有可读副本；canvas 工具本次不可用，Page（b3de5cb1…）没有同步更新，以仓库 blueprint.md 为准；Henry Broomfield 长文正文拿不到。 |

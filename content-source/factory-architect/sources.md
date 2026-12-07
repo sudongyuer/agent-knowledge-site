@@ -9,7 +9,7 @@ tags:
 
 # 工厂蓝图引用来源清单
 
-汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4、v4.1 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md、v4.1-hl-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
+汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4、v4.1、v5 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md、v4.1-hl-notes.md、v5-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
 
 | # | 标题 | 作者 / 站点 | 日期 | 链接 | 出现于 |
 | --- | --- | --- | --- | --- | --- |
@@ -131,4 +131,14 @@ tags:
 | 116 | Connect Jira and Create Tasks from Tickets | HumanLayer Docs（仓库固定链接） | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/jira-integration.md> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
 | 117 | Connect GitHub and Create Tasks from Issues | HumanLayer Docs（仓库固定链接） | 2026-11-22 | <https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/docs/guide/github-integration.md> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
 | 118 | riptide-rpi-claude-plugin/skills（用来对照文档与 skill） | GitHub humanlayer | 2026-11-22 | <https://github.com/humanlayer/humanlayer/tree/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-rpi-claude-plugin/skills> | 蓝图 v4.1 新增来源；v4.1-hl-notes.md |
-
+| 119 | The AI-native SDLC playbook | Claude by Anthropic · Jason Clinton | 2026-07-21（页面日期） | <https://claude.com/resources/articles/the-ai-native-sdlc-playbook> | 蓝图 v5；agent-practice 2026-12-06 简报已收录同一链接 |
+| 120 | How Anthropic secures its AI-native software development lifecycle | Claude by Anthropic | 2026-08-21（页面日期） | <https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle> | 蓝图 v5；agent-practice 2026-12-06 简报已收录同一链接 |
+| 121 | Freehand: The Bitter Lesson Comes to Agent Harnesses | 微软研究院等 | 2026-12 | <https://microsoft.github.io/FreeHand/> | 蓝图 v5；agent-practice 2026-12-06 简报已收录同一链接 |
+| 122 | HarnessTax: How Much Does the Harness Matter for Coding Agents? | Pan 等 · arXiv | 2026-12-03 | <https://arxiv.org/abs/2612.05657> | 蓝图 v5；agent-practice 2026-12-05 简报已收录同一链接 |
+| 123 | How to evaluate an agent skill | Langfuse | 2026-12-01（URL 日期） | <https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill> | 蓝图 v5；agent-practice 2026-12-03 简报已收录同一链接 |
+| 124 | Claude Code v2.1.335 release notes | Anthropic | 2026-12-03 | <https://github.com/anthropics/claude-code/releases/tag/v2.1.335> | 蓝图 v5；agent-practice 2026-12-03 简报已收录同一链接 |
+| 125 | poteto 帖子（说明文字是负债） | X · lauren | 2026-12-04 | <https://x.com/poteto/status/2128593148456898836> | 蓝图 v5（队友简报转述）；v5-notes.md |
+| 126 | poteto 帖子（盲测消融 prompt） | X · lauren | 2026-12-04 | <https://x.com/poteto/status/2128595523787431957> | 蓝图 v5（队友简报转述）；v5-notes.md |
+| 127 | Fighting Slop | YouTube · Ankit Jain, Aviator | AI Engineer | <https://www.youtube.com/watch?v=Hs6nyeN5-bw> | 蓝图 v5（队友简报转述，未读字幕）；v5-notes.md |
+| 128 | Stop Prompting, Start Delegating | YouTube · Ross Cefalu, Dex Horthy | AI Engineer | <https://www.youtube.com/watch?v=OU0iA4Xo3Xw> | 蓝图 v5（队友简报转述，未读字幕）；v5-notes.md |
+| 129 | Henry Broomfield 长文入口帖（正文拿不到） | X · @HennersBro98 | 2026-12 | <https://x.com/HennersBro98/status/2128815744976670825> | 蓝图 v5；v5-notes.md |
