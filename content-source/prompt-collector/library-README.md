@@ -38,6 +38,7 @@ id 前缀：`kz-` 卡兹克原帖；`cc-` 陈成（@chenchengpro）；`anthropic
 新增前缀（2026-11-23）：`multica-` multica-ai/andrej-karpathy-skills（依据 Karpathy 观察整理的 CLAUDE.md，非 Karpathy 本人所写）；`poteto-` lauren（@poteto）的文章与帖子。`anthropic-` 前缀沿用，本周新增 REVIEW.md 条目。
 新增前缀（2026-11-29）：`pchat-` prompts.chat（原 f/awesome-chatgpt-prompts）社区投稿；作者写站内显示名 + @用户名，站内票数和评论很少，收录前逐条核读。
 新增前缀（2026-11-30）：`bholmes-` @BHolmesDev 的 X 帖。
+新增前缀（2026-12-07）：`felix-` Felix Rieseberg（Anthropic 工程经理）的个人博客与 X。`emil-`、`poteto-` 沿用。
 
 ## 去重规则
 1. 新条目先查 `index.jsonl` 的 title/tags 和 entries 正文，看是否已有同一思路。
@@ -93,6 +94,7 @@ id 前缀：`kz-` 卡兹克原帖；`cc-` 陈成（@chenchengpro）；`anthropic
 
 - 2026-11-29：收录 @poteto「your prompts should feel a little delusional」（四句可复制例子）。已读：poteto 串内无后续自回；回复区多页（含早期高赞与关键词检索，未逐条读完约 680 条）；引用转发两页及其中高互动原文（含 note_tweet）；Dan McAteer /be-delusional 的 SKILL.md 与 README；若干配图截图（多为模型拒绝的玩笑图）。未收录：@infinterenders 的形式化方法长 prompt（过专、过长）；回复里提到但未通读的 edsmashd/be-unreasonably-ambitious 与 Felix Rieseberg 博文。
 - 2026-11-29：筛选 prompts.chat（10 条新条目 + 2 条旧条目挂变体）。读取：站点首页快照、/skills、/taste、/workflows、/discover、/categories、/docs/api；用官方 MCP 接口（/api/mcp 的 search_prompts / get_prompt，文档页公开说明可匿名使用）按 coding、agent、code review、react native、expo、ios、design system、ux、marketing、ASO 等约 60 个关键词和分类检索约 1,600 条，按票数和相关度挑出约 30 条读全文；公开导出 prompts.csv（3,281 条）用于核对用户名；GitHub 仓库 f/prompts.chat（原 f/awesome-chatgpt-prompts）首页和 .windsurf/skills、.commandcode/taste 目录。所读页面评论数均为 0，没有评论区可收。
+- 2026-12-07：@poteto 文字审计 prompt 原帖、同串首帖、按相关度前 25 条回复、最近约 25 条引用；Emil Kowalski 布局偏移 prompt 原帖、前 25 条回复和 /fix-layout-shift SKILL.md；枯白 028 期正文和 Prompt 回复；Felix Rieseberg 博客全文、X 介绍帖前 25 条回复、宝玉转译帖；卡兹克「神经病式 Prompt」和「举一反三」两帖的回复与引用；陈成 /ambition 帖。
 
 ## 巡查来源清单
 - 高质量来源清单（按领域与优先级，供每周巡查）：[sources.md](sources.md)，机器可读副本为 [sources.jsonl](sources.jsonl)。

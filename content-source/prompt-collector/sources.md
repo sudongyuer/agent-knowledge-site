@@ -702,3 +702,35 @@ from:Kubai087 (999 OR Prompt OR 提示词)
 - 枯白 @Kubai087 第 026 期「浮层避让」附完整 prompt，已收录；继续跟这个系列。
 - @poteto 的 “be empirical” 只是一词技巧，作为变体并入 cc-prove-it-works-html，未单独建条。
 - 英文 X 搜「Claude Code prompt」本周大量是营销号转述（"GOLDMINE"、"Anthropic just shared…"），没有原文出处，一律不收。
+
+## 2026-12-07 巡查新增
+
+### Felix Rieseberg：felixrieseberg.com / @felixrieseberg
+
+- 链接：[https://felixrieseberg.com/](https://felixrieseberg.com/)；其它链接：[https://x.com/felixrieseberg](https://x.com/felixrieseberg)
+- 类型：blog　领域：writing、coding_agent　档位：偶尔　建议频率：monthly
+- 为什么值得看：Anthropic 工程经理（带过 Claude.ai、Cowork、Claude Code Desktop 的工程团队，Electron 共同维护者），文章里会给可直接复制的 prompt，并讲清楚为什么这样问。2026-12-04 的《The slop machine is a great editor》给了 4 段写作 prompt，已收录 [felix-editor-not-author](entries/felix-editor-not-author.md)；站内还有《How to be more ambitious: A tutorial for humans with models》（2026-10-13），下次巡查可读。
+- 质量信号：2026-12-07 核实博客可访问；X 介绍帖约 1,700 赞、1,900 收藏；宝玉（@dotey）转译帖约 730 赞、1,250 收藏。
+
+### 陈成的 skills 仓库：sorrycc/skills
+
+- 链接：[https://github.com/sorrycc/skills](https://github.com/sorrycc/skills)
+- 类型：github_repo　领域：coding_agent、chinese_community　档位：常看　建议频率：weekly（随 @chenchengpro 一起看）
+- 为什么值得看：陈成把自己常用的 prompt 做成 skill（目前有 ambition、create-skill、eval-skill、frontend-rails、go-better）。/ambition 已作为变体并入 [poteto-delusional-prompts](entries/poteto-delusional-prompts.md)。
+- 质量信号：2026-12-07 用 GitHub API 核实目录；/ambition 发布帖约 300 赞、445 收藏。
+
+### Microsoft Freehand（研究参考，非 prompt 来源）
+
+- 链接：[https://microsoft.github.io/FreeHand/](https://microsoft.github.io/FreeHand/)；其它链接：[https://github.com/microsoft/FreeHand](https://github.com/microsoft/FreeHand)
+- 类型：research　领域：coding_agent　档位：偶尔　建议频率：ad-hoc
+- 为什么值得看：微软的 agent harness（套在模型外面的运行框架）研究：只给前沿模型约 200 词的运行环境描述、一个 bash 工具、让模型自己管上下文；作者报告在 11 组设置里都比 Codex、Claude Code、Gemini CLI 分高、成本低（作者自报，未经独立复现；弱一些的模型反而是官方 harness 更好）。和 @poteto「代码库里的文字是负债」一条可以互相印证：模型越强，写死的规则越可能是笼子。不收进 entries，因为它的 prompt 是 harness 的系统提示，不是用户能直接复制使用的 prompt。
+- 质量信号：2026-12-07 核实项目页、GitHub 仓库和 Hugging Face 论文页（2612.02442）。
+
+### 本周巡查备注（2026-12-07）
+
+- 本周最好的一条是 @poteto 12-04 的「把 agent 文字换成代码 + 消融实验」prompt（约 2 万赞、5.1 万收藏），已收录 [poteto-agent-text-to-code-audit](entries/poteto-agent-text-to-code-audit.md)；中文区大量营销号转译（「年度最佳提示词」「token 省 43%」），一律以原帖为准。
+- Emil Kowalski 12-02 的布局偏移 prompt 和第二天的 /fix-layout-shift skill、枯白 028 期同主题长版 prompt，合并成 [emil-fix-layout-shift](entries/emil-fix-layout-shift.md)。Emil 12-03 还发了 aiforui.dev/polish 工作流页（一个 prompt 串起移动端体验、布局偏移、动效），本次没逐条核读，下周看。
+- 卡兹克 12-01「神经病式 Prompt」（提速/缩内存/缩包 100 倍）和「举一反三」追问，作为中文实战变体并入 [poteto-delusional-prompts](entries/poteto-delusional-prompts.md)，没有单独建条。卡兹克 12-02 长文《Prompt和Skill之后，我们可能都得学一点「AI管理学」》是观点文，只有一句转述的规则（「根据风险决定审查深度，限定审查轮次，只有真正严重的问题才阻止上线」），不是原文 prompt，未入库。
+- 枯白 Vibe design 上线了 Prompt 集合页（https://x.com/Kubai087/status/2128682384568754193），之后巡查可以直接看集合页。
+- 英文 X 搜「Claude Code prompt」本周仍以营销号为主（"GOD MODE"、"f*cking insane"），没有原文出处的不收。
+

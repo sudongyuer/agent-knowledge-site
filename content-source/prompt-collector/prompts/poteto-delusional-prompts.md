@@ -6,16 +6,21 @@ tags:
 - 性能
 - 重构/降复杂度
 - 验证/自审
-author: lauren (@poteto)，2026-11-28; Dan McAteer (@daniel_mac8)，/be-delusional skill（受该帖启发）
+author: lauren (@poteto)，2026-11-28; Dan McAteer (@daniel_mac8)，/be-delusional skill（受该帖启发）; 数字生命卡兹克（@Khazix0918），「神经病式 Prompt」中文实战，2026-12-01; 数字生命卡兹克（@Khazix0918），追问「举一反三，继续从本质出发」，2026-12-01; 陈成（@chenchengpro），/ambition skill（sorrycc/skills）
 source_url: https://x.com/poteto/status/2126754224843473374
 date: '2026-11-29'
 id: poteto-delusional-prompts
 additional_sources:
 - https://github.com/DannyMac180/skills/tree/main/be-delusional
+- https://x.com/Khazix0918/status/2127599413153730643
+- https://x.com/Khazix0918/status/2127636586569588762
+- https://x.com/chenchengpro/status/2129104650121134435
 variants:
 - Cred (@CryptoCred)：别管人类团队要多久、别先做成缩水的 v1，直接给出完整大胆的终态和一次做成它要什么
 - David K. Piano (@DavidKPiano)：把所有隐式状态机变成显式状态机，以便看懂代码并堵住整类 bug
 - kaito (@cu30rry_)：几句「别客气、做 120/200 分、像一流专家一样再好 100 倍」的日文提示
+- 卡兹克（@Khazix0918）：中文实战版「客户端提速 100 倍、内存缩小 100 倍、安装包小 100 倍」，再追问「举一反三，继续从本质出发，遍历项目里可以极限优化和节省的地方」
+- 陈成（@chenchengpro）：/ambition skill，把一句小需求改写成「全覆盖、标准拔高 100 倍、用最强方法、写明验证方式」的大需求
 status: active
 ---
 
@@ -50,6 +55,28 @@ If 100x is physically or architecturally impossible, measure and prove the true 
 
 改写后的提示词必须包含：数量级目标、用来对照的基线、不能违反的硬约束、验证标准（以及目标达不到时要证明真实天花板）。skill 原文还强调：Push the same axis by an order of magnitude; don't add scope.（沿同一根轴拔高一个数量级，不要加无关功能。）[skill 全文](https://github.com/DannyMac180/skills/blob/main/be-delusional/SKILL.md)
 
+### 变体（2026-12-07 补充）
+**卡兹克的中文实战版（两步）。** 卡兹克说这是「很好用的『神经病式 Prompt』」，并说「就像土豆姐说的，要有想象力」（土豆姐即 @poteto）。第一句来自他贴的截图（原样）：
+```text
+帮我看看，我们这个客户端，还有没有提速100倍，占用内存缩小100倍，安装包小100倍的办法
+```
+第一轮做完后，他接着用「我最爱用的大杀器」追问（原样）：
+```text
+举一反三，继续从本质出发，遍历项目里可以极限优化和节省的地方
+```
+他报告的结果：「应用包体积降了50%到了8M，安装包从6M缩小了50%到了2.6M，启动速度找到了一个了BUG快了93倍只需要22毫秒了」。截图里 agent 的汇报写的是：应用包 17.3 兆 → 8.3 兆，安装包 6.2 兆 → 2.6 兆，后台服务冷启动 2 秒多 → 22 毫秒，常驻内存 15 兆 → 9.4 兆（agent 自称「都在你这台电脑上实测过」，本库未核实）。第一张截图里，模型的思考过程一开始也在说 100 倍在标准架构下「physically impossible」（物理上不可能），但后面还是去找了能做的优化。
+本库提醒：第二句追问可以单独用，适合在第一轮优化之后让 agent 把同类问题在整个项目里扫一遍；对移动端尤其适合包体积、冷启动、常驻内存这三项能直接量的指标。
+
+**陈成的 /ambition skill。** [陈成（@chenchengpro）](https://x.com/chenchengpro/status/2129104650121134435)把这个思路做成了 skill（[sorrycc/skills](https://github.com/sorrycc/skills)）：把一句小 prompt 改大——覆盖全部、标准拔高 100 倍、用最强的方法、写明用什么检查来证明结果。他给的前后对比（原样）：
+```text
+Before:
+"find bugs in our state handling"
+
+After:
+"Find every hidden state machine in the project. Model them in TLA+ and let the model checker go through every state. Fix every bug it finds."
+```
+中文大意：之前「找找状态处理里的 bug」；之后「找出项目里每一个隐藏的状态机，用 TLA+（一种形式化建模语言，模型检查器能遍历所有状态）建模，让模型检查器跑遍每个状态，修掉它找到的每个 bug」。
+
 ## 已知坑 & 评论区改进
 - 评论区最一致的提醒：这四句能用，是因为每句都自带裁判。[@misselvexu](https://x.com/misselvexu/status/2126994972692086908) 原话：Every prompt on this list comes with its own referee: a benchmark, the existing tests, property tests, a proof or a counterexample. That's why "delusional" works here. Point the same ambition at a goal nobody can check, and you mostly get a bigger diff to review.（这张清单上的每句都自带裁判：基准测试、现有测试、属性测试、证明或反例。所以这里的「妄想」才有效。同样的野心如果对准一个没人能检查的目标，你多半只得到一份更大、等你审的 diff。）[@XgXg47735](https://x.com/XgXg47735/status/2126992011907518698)、[@jacklin_1202](https://x.com/jacklin_1202/status/2126760126581469689) 也是同一判断：缺的不是野心，是终点线。
 - 先有能自动判定对错的机制，再提妄想目标。[@tekitoo_T_cher](https://x.com/tekitoo_T_cher/status/2127001685910257844) 验证：对一个慢实现说「测试不能坏，再快 10 倍」，测试全过，速度约 3600 倍；他的结论是，合否能自动判定，比指示本身有多大更重要。[@foyonaczy](https://x.com/foyonaczy/status/2126946349497135377) 原话：ambition goes in the prompt, safety lives in the oracle（野心写在提示词里，安全放在判定标准里）；测试不可信时，「删一半代码还不坏」是很吓人的指令。
@@ -62,12 +89,15 @@ If 100x is physically or architecturally impossible, measure and prove the true 
   ```
   中文大意：别管人类团队要花多久，也别先做成缩水的第一版；直接给我完整、大胆的终态，以及一次性做成它需要什么。他还说，模型经常预估要几天几周，结果一小时就做完，说明它们并不清楚自己有多强。
 - 同方向的其它可复制句子：[@DavidKPiano](https://x.com/DavidKPiano/status/2126778120820982070) 的 turn all implicit state machines into explicit state machines so I can actually understand what the code is doing & prevent entire classes of bugs（把所有隐式状态机变成显式的，好真正看懂代码在干什么，并堵住整类 bug）；[@meln1k](https://x.com/meln1k/status/2126999694543077763) 把第 4 句改成再写一个 DST oracle（确定性模拟测试里的判定器）来检查这些不变量；[@cu30rry_](https://x.com/cu30rry_/status/2126999613815353773) 另给三句日文：遠慮せずに本気を出してください / 100点でなく120点・200点の仕事をしてください / 一流のスペシャリストのように考え、今の100倍よくしてください（别客气，拿出真本事；别做 100 分，做 120、200 分；像一流专家那样思考，再好 100 倍）。
+- **砍功能换来的倍数不算数（卡兹克评论区）。** [@eviljer](https://x.com/eviljer/status/2127635909667705249) 玩笑：「把当前核心 feature 移除之后，实测带来了 800 倍的增益，现在落盘吗？」[@Jiajun1845333](https://x.com/Jiajun1845333/status/2127818486965506197) 的回复正好是该补的验收口径：「800 倍的增益并不等同于用户实际可感知的性能提升，更不意味着整体架构得到了优化；如果这一增益是通过移除核心功能获得的，那么我们需要重新审视测试口径」。和上面「每句都要自带裁判」是同一个坑。
 - 本库提醒：和已有的 [poteto-goal-process-interview](poteto-goal-process-interview.md) 不是同一条——那条是先采访你、对齐长期流程再执行；本条是把单次技术目标拔高并配上验证。
 - 热度：原帖约 2.0 万赞、1.5 万收藏、约 680 条回复、333 条引用（2026-11-29 上午快照，美国西部时间）。本库未逐条读完全部回复和引用。
 
 ## 来源
 - [lauren (@poteto)：your prompts should feel a little delusional](https://x.com/poteto/status/2126754224843473374)
 - [Dan McAteer (@daniel_mac8)：/be-delusional skill](https://github.com/DannyMac180/skills/tree/main/be-delusional)（介绍帖：[X](https://x.com/daniel_mac8/status/2126853908005876195)）
+- [卡兹克：很好用的「神经病式 Prompt」](https://x.com/Khazix0918/status/2127599413153730643)、[追问「举一反三，继续从本质出发」](https://x.com/Khazix0918/status/2127636586569588762)，2026-12-01 吉隆坡时间
+- [陈成：New skill: /ambition](https://x.com/chenchengpro/status/2129104650121134435)（[sorrycc/skills](https://github.com/sorrycc/skills)）
 
 ## 标签
 需求对齐, 性能, 重构/降复杂度, 验证/自审
