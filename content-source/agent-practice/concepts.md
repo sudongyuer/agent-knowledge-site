@@ -42,3 +42,4 @@
 | 2026-12-04 | Ablation（消融实验）· 拿掉一个部件、其他不动，看分数掉多少；预注册删减规则 + 盲评；用来检验 AGENTS.md / skills / 记忆系统是否值得占上下文 | https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence) ；https://x.com/poteto/status/2128595523787431957 |
 | 2026-12-05 | BDD（行为驱动开发）/ Given–When–Then 验收标准 · 前提 / 动作 / 结果三段写清一个行为，每条场景变成一个测试；Aviator 用「意图 + 验收标准」替代大份规格（与 12-03 契约式设计、11-05 SDD 相关） | https://dannorth.net/introducing-bdd/ ；https://martinfowler.com/bliki/GivenWhenThen.html |
 | 2026-12-06 | Bitter Lesson（苦涩教训）· 往系统里塞人的经验短期管用，长期被「通用方法 + 算力」超过；外壳预设从拐杖变笼子 | http://www.incompleteideas.net/IncIdeas/BitterLesson.html ；https://microsoft.github.io/FreeHand/ |
+| 2026-12-07 | Leverage points（杠杆点）· 改「谁能直接看到反馈」比调参数有用；Meadows 12 个干预位置、电表装前厅省 30% 电；swyx 四种瓶颈 | https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/ ；https://latent.space/p/aisys/ |

@@ -54,7 +54,7 @@
 | Claude Code Docs | https://code.claude.com/docs | CLAUDE.md、subagent、hooks、worktree、workflows |
 | Claude Help · power tips | https://support.claude.com/en/articles/14554000-claude-code-power-user-tips | 团队日常工作流 |
 | Agent Skills 规范 | https://agentskills.io | SKILL.md 开放标准（已捐赠 AAIF）；只在查规范时参考，不再每天扫 |
-| AAIF | https://aaif.io | Agent Skills / MCP 治理 |
+| AAIF（2026-12-07 移出每日扫描，按需查） | https://aaif.io | Agent Skills / MCP 治理 |
 | Chroma Research | https://research.trychroma.com/ | context rot 等检索 / 上下文研究（观察中） |
 | Toby Ord（博客） | https://www.tobyord.com/writing | AI 推理扩展、agent 蜂群成本账（Swarm Scaling）；每周查一次，不加入 X 列表 |
 
@@ -454,3 +454,17 @@
 
 - 官方插件市场快照：2026-12-06 claude-plugins-official 仍为 316 个，与 12-05 相同，见 plugins-snapshot-2026-12-06.txt；openai/plugins 12-04 以来无新提交。
 - 来源变动：无（今日无来源达到加入标准）。
+
+## 2026-12-07 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Donella Meadows《Leverage Points: Places to Intervene in a System》 | https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/ | Donella Meadows | 今日概念入门原文：杠杆点 |
+| 《The Case for AI Systems Engineering》 | https://latent.space/p/aisys/ · https://x.com/swyx/status/2129719320594812968 | swyx（Latent Space） | 四种瓶颈（智能 / 效率 / 上下文 / 吞吐）+ Meadows 杠杆点；AI Engineer Sydney 主题演讲文字版 |
+| 《Machine Trust》 | https://youtu.be/_uyN-ie7L9g | CJ Avilla（Anthropic），AI Engineer Code Summit | 底线 / 人签名的天花板 / 会话策略；用到才放大、不用就收回；API key 在出口注入（字幕已读，笔记 talks/2026-12-07-machine-trust-and-routing.md） |
+| 《Inference Engineering for Coding Agents》 | https://youtu.be/u-Gy1PQ4dYw | Philip Kiely（Baseten），AI Engineer Code Summit | 路由 = 成功概率 − 任务成本；按任务算成本、重复运行去噪、要赢过随机路由（字幕已读） |
+| Claude Code Docs《How Claude remembers your project》AGENTS.md 一节 | https://code.claude.com/docs/en/memory | Anthropic | AGENTS.md 与 CLAUDE.md 共存时只读 CLAUDE.md；需 v2.1.277+ |
+| ibelick/skills（extract-taste） | https://github.com/ibelick/skills · https://x.com/Ibelick/status/2128766346716500384 | Ibelick（Julien Thibeaut） | 补课：约 16000 收藏，poteto 转发称赞；先测量再写规则，来源内容一律当数据；另有 https://github.com/ibelick/ui-skills（约 11800 星） |
+| 待评估 | AI Native Dev「A good AGENTS.md means you're already factory-ready」（tessl-ai 频道，12-05）；Dex Horthy 与 vaibcode、codeshaunted 谈确定性代码质量 linter（认知复杂度、npath、遍历深度；X 视频，无字幕）；Netflix「Engineering AI Discover」（Medium 拦截） | | |
+
+- 官方插件市场：claude-plugins-official 最近提交 12-06，openai/plugins 最近提交仍为 11-18。
+- 来源变动：2026-12-07 aaif.io 移出每日扫描（近 60 天零引用）。X 列表不变（40 人）。
