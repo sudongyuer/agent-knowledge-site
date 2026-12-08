@@ -468,3 +468,18 @@
 
 - 官方插件市场：claude-plugins-official 最近提交 12-06，openai/plugins 最近提交仍为 11-18。
 - 来源变动：2026-12-07 aaif.io 移出每日扫描（近 60 天零引用）。X 列表不变（40 人）。
+
+## 2026-12-08 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《What is ast-grep?》 | https://ast-grep.github.io/guide/introduction.html | Herrington Darkholme（ast-grep） | 今日概念入门原文：Codemod / 语法树规则 |
+| 《Refactoring with Codemods to Automate API Changes》 | https://martinfowler.com/articles/codemods-api-refactoring.html | Juntao Qiu（martinfowler.com） | 今日概念进阶原文 |
+| 《One Rule, One Throwaway Skill: Agent Migrations with ast-grep》 | https://youtu.be/BLXKd0IUqM8 | Justin Poehnelt（Helen's Foundry），AI Engineer Code Summit | 规则 + 只减不增的忽略清单 + 一次性迁移 skill；只给规则会走捷径、只给 skill 会漏改（字幕已读，笔记 talks/2026-12-08-poehnelt-and-schmid.md） |
+| 《I deleted 90% of my harness (And It Got Better)》 | https://youtu.be/AnUH-wLTizU | Philipp Schmid（Google DeepMind），AI Engineer | 约 350 任务 × 4 外壳分数相近，只给 Bash 每任务便宜近 2 倍；强模型每次 Bash 串 2.2–3.7 条命令；每任务只跑 1 次（字幕已读） |
+| poteto 7 层确定性清单帖 | https://x.com/poteto/status/2130046873268334977 | poteto（Lauren Tan） | 代码库形状 / 静态分析 / 测试 / 形式化 / 运行时 / 反馈回路 / agent 判断；规则和 skill 只留给工具判断不了的事并需评测 |
+| google/elephant-goldfish-model（EGM） | https://github.com/google/elephant-goldfish-model · https://x.com/shao__meng/status/2130110455905648913 | Google（Jim Quinn、Elise Ewing、Dave Rensin） | 补课：约 2.6 万星，Apache-2.0；全新上下文子 agent 评审规格、drift report；宿主不能开新子 agent 就停 |
+| 《LLM UI Smells & How to Avoid Them》 | https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb · https://simonwillison.net/2026/Dec/7/llm-ui-smells/ | Taylor Finley；Simon Willison 推荐 | 界面「AI 味」清单，可贴给 agent 做审查 |
+| 待评估 | AI Native Dev 频道 12-07：Steve Yegge《The Future of AI-Powered Factories》（uw44gm-LCzU）、Bartosz Ocytko《Scaling Agentic Engineering at Zalando》（niMX5QHChlA）、Cornelia Davis《Code Mode Agents Need More Than a Sandbox》（1jUcunPKFh4），字幕未读；Google 博客「Gemini API 会话中途更新 system instructions」（HN 99 分，https://news.ycombinator.com/item?id=50785466）；Eugene Yan 帖：常用公开基准约 20 个里有不可能任务、裁判出错等问题（https://x.com/eugeneyan/status/2129691693238874302）；RinDig/icm-architect（约 8860 星，未读） | | |
+
+- 官方插件市场快照：2026-12-08 claude-plugins-official 仍为 316 个，与 12-06 相同（最近提交 12-08 只改 README），见 plugins-snapshot-2026-12-08.txt；openai/plugins 最近提交仍为 11-18。
+- 来源变动：无（今日无来源达到加入标准；Ibelick 未再被高信号来源提到）。X 列表不变。
