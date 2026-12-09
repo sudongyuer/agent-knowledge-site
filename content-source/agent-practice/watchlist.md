@@ -320,6 +320,7 @@
 
 - 2026-11-28 追加：@aiDotEngineer（AI.Engineer 官方，1376308155626360837，冻鱼推荐，会议演讲前沿内容），列表现 44 人。
 - 2026-11-29 追加：@edwinarbus（Edwin Arbus，Anthropic，28830854，冻鱼确认），列表现 45 人。
+- 2026-12-09 加入：@RLanceMartin（Lance Martin，Anthropic，user_id 39202644）。理由：近 30 天持续产出，≥2 篇高质量内容（FLT 演讲 wrfbI5eyLAI、Messages API 迁 Rust、Unhobbling agent harnesses）。add_lists_member 返回 is_member=true，get_lists_by_id 显示列表现 41 人。
 
 ## 2026-11-29 新增
 | 名称 | 链接 | 作者 | 备注 |
@@ -483,3 +484,17 @@
 
 - 官方插件市场快照：2026-12-08 claude-plugins-official 仍为 316 个，与 12-06 相同（最近提交 12-08 只改 README），见 plugins-snapshot-2026-12-08.txt；openai/plugins 最近提交仍为 11-18。
 - 来源变动：无（今日无来源达到加入标准；Ibelick 未再被高信号来源提到）。X 列表不变。
+
+## 2026-12-09 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《I. From GPT-4 to AGI: Counting the OOMs》（Unhobbling 一节） | https://situational-awareness.ai/from-gpt-4-to-agi/ | Leopold Aschenbrenner | 今日概念入门原文：Unhobbling（松绑） |
+| 《Unhobbling agent harnesses》 | https://claude.dev/blog/unhobbling-agent-harnesses/ · https://x.com/ClaudeDevs/status/2130377920824877172 | Lance Martin（Anthropic） | 9 个外壳反模式（检查仪式、逐步审查、规定推理、固定流程、窄工具、强制委派、过小预算、看不到时间、加重语气）；/doctor prompt-audit、/claude-api harness-audit；收益为自植入示意 |
+| 《How Anthropic's engineers turn ideas into AI agents》 | https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents | Abby Sticha 与 Anthropic FDE 团队 | Notes from the Field：5 阶段 13 步；验收标准开工前约定；黄金数据集来自生产快照；影子模式；换模型跑回归 |
+| 《Scaling Agentic Engineering at Zalando》 | https://www.youtube.com/watch?v=niMX5QHChlA | Bartosz Ocytko（Zalando），AI DevCon New York 2026 | 按事故复盘规则给 PR 打风险分，低风险自动批准，交付时间 -20–40%（字幕已读，笔记 talks/2026-12-09-zalando-ocytko.md） |
+| Langfuse 5 条评测入门建议 | https://x.com/annabellschfr/status/2129953756930269520 · https://langfuse.com/guides/user-feedback-loop | Annabell（Langfuse） | trace 结构、agent skill / MCP、先看数据、对话信号、失败回流数据集 |
+| Kun Chen「software factory crash course」 | https://x.com/kunchenguid/status/2130221564482535474 | Kun Chen | agent 外壳 / 人用外壳 / 仓库外壳；多数人对仓库外壳投入不足 |
+| 待评估 | AI Engineer 12-08/09：Owen Kephart《Build Your Own Agent Harness with eve and Vercel》（8ySD9XA19_Y）、Ankit Mathur《The Rise of the Agent Workforce》（1KedACPCONk）；AI Native Dev：Cornelia Davis（1jUcunPKFh4）、Steve Yegge（uw44gm-LCzU）；InfoQ《Object Capabilities for AI Agents》（vJNrnBdIqfg）；Jason Wei 转发 CoworkerBench（https://x.com/_jasonwei/status/2130444025102827615）；Addy Osmani《Good writing, with or without an agent》（https://x.com/addyosmani/status/2130198795678015606）；HN「They are vibecoding in the field」（679 分，https://news.ycombinator.com/item?id=50797510）、「Claude now burns your own tokens preparing bug reports」（600 分，https://news.ycombinator.com/item?id=50788769） | | |
+
+- 官方插件市场快照：2026-12-09 claude-plugins-official 仍为 316 个，与 12-08 相同（最近提交 2026-12-09 07:11 吉隆坡时间：security-guidance 加审批策略），见 plugins-snapshot-2026-12-09.txt；openai/plugins 最近提交仍为 11-18（UTC）。
+- 来源变动：2026-12-09 加入 X 列表 @RLanceMartin（理由见上方 X 列表小节），列表现 41 人。
