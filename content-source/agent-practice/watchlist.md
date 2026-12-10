@@ -498,3 +498,17 @@
 
 - 官方插件市场快照：2026-12-09 claude-plugins-official 仍为 316 个，与 12-08 相同（最近提交 2026-12-09 07:11 吉隆坡时间：security-guidance 加审批策略），见 plugins-snapshot-2026-12-09.txt；openai/plugins 最近提交仍为 11-18（UTC）。
 - 来源变动：2026-12-09 加入 X 列表 @RLanceMartin（理由见上方 X 列表小节），列表现 41 人。
+
+## 2026-12-10 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《Classification: Accuracy, recall, precision, and related metrics》 | https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall | Google Machine Learning Crash Course | 今日概念入门原文：精确率与召回率 |
+| 《Our PRs doubled every 45 days. Here's how code review kept up.》 | https://claude.dev/blog/our-prs-doubled-every-45-days/ · https://x.com/ClaudeDevs/status/2130803209757458886 | Mohamed Hegazy（Anthropic） | 用一年的事故 / revert / fix-forward / 金丝雀失败做评测集；Code Review 抓到约 80%；简单「描述系统 + 模型判断」胜过复杂决策树；96% 改动 ≤1 人；revert 4.9→1.6 / 千次 |
+| Claude Approvals 策略文件 `.claude/approvals.yml` | https://code.claude.com/docs/en/approvals-policy · https://github.com/anthropics/claude-plugins-official/pull/7333 | Anthropic | `mode: observe` 先观察；审查通过 1 人、否则 2 人；改规则永远 2 人；子目录可覆盖 |
+| 《AFK Engineering (Part 1): From Terminal to Remote Agents》 | https://www.youtube.com/watch?v=GURwzKssTnk | Ivan Leo（Google DeepMind），AI Engineer | 「好标准」对齐；用自己发出的消息做写作 skill；每天审计纠正记录；纠正变 lint；先探索后固化脚本（字幕全文已读） |
+| 《AFK Engineering (Part 2): Gemini Managed Agents》 | https://www.youtube.com/watch?v=8y9S9nh60zQ · https://github.com/google-gemini/gemini-managed-agents-workshop | Philipp Schmid（Google DeepMind），AI Engineer | 令牌不进沙箱：占位令牌 + 出网代理按域名白名单替换；PR 审查清单写成 skill（字幕全文已读） |
+| Claude API async tools / Managed Agents 自定义工具 auto 权限 | https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools · https://platform.claude.com/docs/en/managed-agents/permission-policies#custom-tools | Anthropic | `status: "running"` + wait 工具；auto 对自定义工具靠名字和描述判断，描述要写清会改什么 |
+| 待评估 | InfoQ《Building a Safe Software Factory》（n-oer5Cg184，Sonar，四个循环，已读，多与已收内容重合）；Erik Meijer《The AI Chop Shop》（JCUUAS0cEDc，未细读）；Kieran Klaassen「skills vs packs」视频（56 分钟，未看） | — | — |
+
+- 官方插件市场：2026-12-09 claude-plugins-official 以 security-guidance 修复为主，并新增 `plugins/security-guidance/.claude/approvals.yml`；openai/plugins 12-09 只新增 Daybreak Red Team 目录条目。
+- 来源变动：无（今日无来源达到加入标准；Ivan Leo、Mohamed Hegazy、@hammer_mt 记入候选）。X 列表不变。

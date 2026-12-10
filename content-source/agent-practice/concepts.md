@@ -45,3 +45,4 @@
 | 2026-12-07 | Leverage points（杠杆点）· 改「谁能直接看到反馈」比调参数有用；Meadows 12 个干预位置、电表装前厅省 30% 电；swyx 四种瓶颈 | https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/ ；https://latent.space/p/aisys/ |
 | 2026-12-08 | Codemod（代码改造脚本）/ AST 语法树 · 按代码结构批量改，不是查找替换；规则可只报错也可带 fix，配只减不增的忽略清单（与 11-21 棘轮相关） | https://ast-grep.github.io/guide/introduction.html ；https://martinfowler.com/articles/codemods-api-refactoring.html |
 | 2026-12-09 | Unhobbling（松绑）· 拿掉拖住模型的限制；外壳的「刚刚好」结构区间随模型换代移动，过时的检查仪式 / 强制委派 / 加重语气 / 过小预算要删，守边界的留下（与 12-06 苦涩教训、12-04 消融实验相关） | https://situational-awareness.ai/from-gpt-4-to-agi/ ；https://claude.dev/blog/unhobbling-agent-harnesses/ |
+| 2026-12-10 | Precision / Recall（精确率与召回率）· 检查器「抓得准」和「抓得全」分开看；误报多没人信、漏报多给假安全感；Anthropic PR 风险判定第一版召回够但精确率太低（与 11-01 留出集、12-04 消融实验相关） | https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall ；https://claude.dev/blog/our-prs-doubled-every-45-days/ |
