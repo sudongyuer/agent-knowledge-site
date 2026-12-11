@@ -512,3 +512,19 @@
 
 - 官方插件市场：2026-12-09 claude-plugins-official 以 security-guidance 修复为主，并新增 `plugins/security-guidance/.claude/approvals.yml`；openai/plugins 12-09 只新增 Daybreak Red Team 目录条目。
 - 来源变动：无（今日无来源达到加入标准；Ivan Leo、Mohamed Hegazy、@hammer_mt 记入候选）。X 列表不变。
+
+## 2026-12-11 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《What's the big deal about Deterministic Simulation Testing?》 | https://notes.eatonphil.com/2024-08-20-deterministic-simulation-testing.html | Phil Eaton | 今日概念入门原文：确定性模拟测试 |
+| anomalyco/tear | https://github.com/anomalyco/tear · https://x.com/anomalyco/status/2131079724319506701 | Anomaly（OpenCode 团队） | 确定性模拟 + 基于模型的测试；真代码、可控并发、缩短、重放令牌；自带 agent skill，先 --plant-bug 证明能抓 bug |
+| 《The political economy of multi-agent governance》 | https://www.anthropic.com/research/multi-agent-governance · https://github.com/anthropics/multi-agent-political-economy | Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain、Deep Ganguli（Anthropic） | 公地悲剧 / 规则膨胀 / 撞车 / 信息瀑布；书面规则 > 分额度 ≈ 自治 > 收费；加规则有成本最能抑制膨胀；认领加过期；共享板只贴证据 |
+| Sahil：OpenAI IT agent 评测长帖 | https://x.com/sahkho/status/2131060501841113418 | Sahil（@sahkho，OpenAI） | 过早升级；亲自读 trace；先修外壳（提示太长、工具不可靠、固定计时器）；LLM 裁判 + 确定性指标；人工标注校准、20–50 条留出 |
+| 《The Infinite Improbability of Factory Engineering at Uber》 | https://x.com/hudaman/status/2130787630245969995 · https://www.youtube.com/watch?v=EBh4TtQi7Qs · https://eng.uber.com/slides/portcon/deck.html | Adam Huda、Ty Smith（Uber），PortCon | 内循环 / PR / 审查（按严重度排序、只读外壳）/ 审批绿色通道 / 合并后主干自愈；小毛病 / 审查规则 / 私有基准三个自我改进循环（字幕已读） |
+| 《From Prompt to Solution: The Platform Behind 30,000 AI-Built Apps at Uber》 | https://x.com/UberEng/status/2131092922678608292 | Uber Engineering | MCP + skills 平台；预发布位 + 无头浏览器端到端；spec.md；可恢复所以无需审查，毕业后走 git；按使用者身份调用；危险操作需人点确认 |
+| 《GitLab Pushes a Prompt Injection to Every Instance》 | https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/ · https://news.ycombinator.com/item?id=50843712 | Mubelotix | 工单页 display:none 隐藏指令，指向未固定版本的第三方文件；自托管工具页面也是不可信输入 |
+| 《Version Your Software Factory, Not Just Your Code》 | https://www.youtube.com/watch?v=MrjV4uyuBgI · https://github.com/microsoft/apm | Daniel Meppiel（Microsoft），AI Native Dev | agent 合约（markdown + YAML 头）、依赖清单 + lock；签名回执（来源证明、检查及其本身、agent 物料清单）；门禁按策略放行（字幕全文已读） |
+| 待评估 | Han Lee agent 评测概览视频（https://x.com/HanchungLee/status/2130868295981322472，未看）；Shreya Shankar 新评测工具讲座（https://luma.com/ai-sql，12-11 举办） | — | — |
+
+- 官方插件市场：2026-12-10 claude-plugins-official 以 security-guidance 加密警告调整为主；openai/plugins 12-10 只新增 Stack Overflow for Agents 目录条目。
+- 来源变动：无（今日无来源达到加入标准；Sahil、Adam Huda、Han Lee、Daniel Meppiel、Andrew Hall 记入候选；@hammer_mt 累计 2 次，均来自 Kieran）。X 列表不变。
