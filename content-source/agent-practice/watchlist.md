@@ -528,3 +528,20 @@
 
 - 官方插件市场：2026-12-10 claude-plugins-official 以 security-guidance 加密警告调整为主；openai/plugins 12-10 只新增 Stack Overflow for Agents 目录条目。
 - 来源变动：无（今日无来源达到加入标准；Sahil、Adam Huda、Han Lee、Daniel Meppiel、Andrew Hall 记入候选；@hammer_mt 累计 2 次，均来自 Kieran）。X 列表不变。
+
+## 2026-12-12 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| C4 model | https://c4model.com/ | Simon Brown | 今日概念入门原文：四层架构地图 |
+| 《Visualizing code helps a lot》+ atlas 插件 | https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot · https://github.com/papapitufo/atlas | Robi Möller | HN 约 360 分；Claude Code 插件，用容器和关系画仓库并标出会话提交 |
+| 《Forget AGI. You're Surrounded by Low-Hanging Fruit》 | https://www.youtube.com/watch?v=-ZQHi-OiED0 | Lucas Meijer，AI Engineer Code Summit | 收尾精简提示、改动行数分桶、审查发现附可达证明、L-plan「3B」、agent 摆验收现场、远程 iOS 模拟器（字幕全文已读） |
+| 《Ship More as a Team of One with Kiro Crew》+ kirodotdev/KiroCrew | https://www.youtube.com/watch?v=dhlpFrzDyoU · https://github.com/kirodotdev/KiroCrew | Doug Clauson（Kiro） | 6 审查员各一票、挡 / 不挡合并、做减法角色、发版门（字幕全文已读；厂商自报数据） |
+| Philipp Schmid：盲评并排比较小页面 | https://x.com/_philschmid/status/2131239567093305809 | Philipp Schmid（Google DeepMind） | 「个人版 RLHF」：N 个版本去标签并排投票 + 评论 |
+| poteto：software factories as code（讽刺图） | https://x.com/poteto/status/2131281895103385616 | poteto | 二维码解码为 Mermaid 讽刺图：工厂自我膨胀、产品被冰封 |
+| Mihail Eric：软件品味 / 单向门 | https://x.com/mihail_eric/status/2131476921632629134 | Mihail Eric（CS146S） | ID 格式、数据表示、公共 API 形状是单向门；追问 LLM 计划里每个选择的理由 |
+| 《Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents》（补课） | https://arxiv.org/abs/2609.00006 | Paul Barbaste、Tristan Darrigol、Germain Vu、Tom Wiltberger（Inclusive Brains、Wavestone AI Lab） | 11 个编程 agent 源码；7 个部件、29 种模式、18 条建议；无框架、无向量检索；skills 9/11 > MCP 8/11 |
+| 《Evals for AI Engineers》（补课） | https://ai-evals.com/ | Shreya Shankar、Hamel Husain（O'Reilly，2026-11） | 评测入门书；错误分析为核心章节（正文未读，只据作者目录） |
+| 待评估 | Shannon Shen《Lessons from designing the collaboration layer for human-agent teams》（https://agentsand.app/blog/collaboration-layer ，未读原文）；Shreya Shankar Quail 讲座录像（未找到）；Paul Stack 值班 agent 演讲（K_SJX3J5u_I，只读开头） | — | — |
+
+- 官方插件市场：2026-12-11 claude-plugins-official 仍以 security-guidance（升至 2.0.25）和 champion-kit 0.5.1 为主；openai/plugins 无新增。
+- 来源变动：无（今日无来源达到加入标准）。新记入候选：Lucas Meijer、Doug Clauson（Kiro）、Shannon Shen、Robi Möller、Wavestone AI Lab 论文作者组、Paul Bakaus（Impeccable Loop）；Sahil（@sahkho）第二个独立高信号来源提到（meng shao），但仍只有 1 篇高质量内容，继续观察。X 列表不变。
