@@ -29,6 +29,7 @@
 | Jason Wei | [@_jasonwei](https://x.com/_jasonwei) | 1319101874532978690 | 组 2：模型 / 评测 / 课程 |
 | Uber Engineering | [@UberEng](https://x.com/UberEng) | 2573880420 | 可选：大厂工程号 |
 | Erwin | [@ErwinWu000](https://x.com/ErwinWu000) | 1679059779216633856 | 组 1：做工具 / 实战 |
+| Han Lee | [@HanchungLee](https://x.com/HanchungLee) | 15291497 | 组 2：模型 / 评测 / 课程（2026-12-13 加入） |
 
 ## 人（X / 博客）
 
@@ -321,6 +322,7 @@
 - 2026-11-28 追加：@aiDotEngineer（AI.Engineer 官方，1376308155626360837，冻鱼推荐，会议演讲前沿内容），列表现 44 人。
 - 2026-11-29 追加：@edwinarbus（Edwin Arbus，Anthropic，28830854，冻鱼确认），列表现 45 人。
 - 2026-12-09 加入：@RLanceMartin（Lance Martin，Anthropic，user_id 39202644）。理由：近 30 天持续产出，≥2 篇高质量内容（FLT 演讲 wrfbI5eyLAI、Messages API 迁 Rust、Unhobbling agent harnesses）。add_lists_member 返回 is_member=true，get_lists_by_id 显示列表现 41 人。
+- 2026-12-13 加入：@HanchungLee（Han Lee，user_id 15291497）。理由：两个不同高信号来源提到（12-11 Hamel Husain 推荐、12-13 Shreya Shankar 转发评论），博客持续产出 agent 评测 / skills / MCP 设计长文（最新 2026-12-05《Designing MCP Servers for Agent Analytics》已读全文）。add_lists_member 返回 is_member=true，get_lists_members 显示列表现 42 人。
 
 ## 2026-11-29 新增
 | 名称 | 链接 | 作者 | 备注 |
@@ -545,3 +547,20 @@
 
 - 官方插件市场：2026-12-11 claude-plugins-official 仍以 security-guidance（升至 2.0.25）和 champion-kit 0.5.1 为主；openai/plugins 无新增。
 - 来源变动：无（今日无来源达到加入标准）。新记入候选：Lucas Meijer、Doug Clauson（Kiro）、Shannon Shen、Robi Möller、Wavestone AI Lab 论文作者组、Paul Bakaus（Impeccable Loop）；Sahil（@sahkho）第二个独立高信号来源提到（meng shao），但仍只有 1 篇高质量内容，继续观察。X 列表不变。
+
+## 2026-12-13 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《Ironies of Automation》 | https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf · https://blog.acolyer.org/2020/01/08/ironies-of-automation/ | Lisanne Bainbridge（1983）；导读 Adrian Colyer | 今日概念入门原文：自动化拿走简单的活，难的留给已生疏的人 |
+| 《Earning Autonomy: From Missions to Workstreams》 | https://www.youtube.com/watch?v=PEkRWqhBbl4 | Luke Alvoeiro（Factory），AI Engineer Code Summit | L1–L4 自主权分级；无悔合并率 agent / 人并排比；风险裁判从主分支读规则；每周挖审查评论、每天追溯回滚 |
+| 《Dark Factory Considered Harmful》 | https://www.youtube.com/watch?v=iS8NbFAcGYA | Ray Myers（The Coding Agency），AI Native Dev | 反「不看代码」；过度生产是最糟浪费；机器找 bug、人读设计（引 Liz Fong-Jones） |
+| OpenAI《Using GPT-6.3 · Prompting best practices》+ Eric Lim 四条建议 | https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices · https://x.com/ericlim/status/2131515954270236760 | OpenAI；Eric Lim（OpenAI） | 换模型后逐条删宽泛指令、同一批任务对比；5 段 Codex 系统提示摘录 |
+| 《A Harness Isn't a Wrapper. It's an Experimental Science.》 | https://x.com/Ronny_MiniMax/status/2131700243909529750 | Ronny He（MiniMax Code） | 同模型 8 套外壳 230 任务；分数接近、token 少 57.1%；PTC 通过率不变但成本降；看轨迹、一次改一处 |
+| 《Designing MCP Servers for Agent Analytics》 | https://leehanchung.github.io/blogs/2026/12/05/agent-analytics-mcp-servers/ | Han Lee | context 参数、get_more_tools / feedback 空工具、run_id；工具出错 / 空结果 / 重试率 |
+| poteto：rageprompt like a super overlord | https://x.com/poteto/status/2131783153215766591 | poteto | 约 4700 收藏；并行多版本、崩溃存种子重放、不变量证明或反例、每个 bug 变属性测试 |
+| Mario Zechner：系统基本构件当护栏 | https://x.com/badlogicgames/status/2131829794702516336 · https://x.com/holomer_/status/2131838057813098647 | Mario Zechner；holomer | 「让 agent 做错事很难受」；反超级瀑布 |
+| 《What It Takes to Run a Company on Agent Swarms》 | https://www.youtube.com/watch?v=UexsaUJzmjg | Karan Vaidya（Composio），AI Engineer Code Summit | 触发→按监控面分派→判断→叫人；可疑立刻呼叫、其余早上队列；变更触发部署后检查 |
+| 待评估 | Owen Kephart（Vercel）《Build Your Own Agent Harness with eve and Vercel》（8ySD9XA19_Y，字幕已拿未细读）；Shreya Shankar「和 AI 建立共同基础」长帖（https://x.com/sh_reya/status/2131895439134003626 ，无成型做法） | — | — |
+
+- 官方插件市场：claude-plugins-official 12-11 16:27（UTC）后无新提交；openai/plugins 无新增。
+- 来源变动：加入 X 列表 @HanchungLee（Han Lee），理由见上方「X 活跃列表」变更日志；移出无。新记入候选：Luke Alvoeiro、Ray Myers、Karan Vaidya、Ronny He、Eric Lim。
