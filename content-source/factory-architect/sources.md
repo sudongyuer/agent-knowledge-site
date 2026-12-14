@@ -1,6 +1,6 @@
 ---
 title: "工厂蓝图引用来源清单"
-date: 2026-11-30
+date: 2026-12-14
 tags:
   - sources
   - software-factory
@@ -9,7 +9,7 @@ tags:
 
 # 工厂蓝图引用来源清单
 
-汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4、v4.1、v5 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md、v4.1-hl-notes.md、v5-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
+汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4、v4.1、v5、v6 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md、v4.1-hl-notes.md、v5-notes.md、v6-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
 
 | # | 标题 | 作者 / 站点 | 日期 | 链接 | 出现于 |
 | --- | --- | --- | --- | --- | --- |
@@ -142,3 +142,21 @@ tags:
 | 127 | Fighting Slop | YouTube · Ankit Jain, Aviator | AI Engineer | <https://www.youtube.com/watch?v=Hs6nyeN5-bw> | 蓝图 v5（队友简报转述，未读字幕）；v5-notes.md |
 | 128 | Stop Prompting, Start Delegating | YouTube · Ross Cefalu, Dex Horthy | AI Engineer | <https://www.youtube.com/watch?v=OU0iA4Xo3Xw> | 蓝图 v5（队友简报转述，未读字幕）；v5-notes.md |
 | 129 | Henry Broomfield 长文入口帖（正文拿不到） | X · @HennersBro98 | 2026-12 | <https://x.com/HennersBro98/status/2128815744976670825> | 蓝图 v5；v5-notes.md |
+| 130 | Our PRs doubled every 45 days. Here's how code review kept up. | claude.dev · Mohamed Hegazy（Anthropic） | 2026-12-08 | <https://claude.dev/blog/our-prs-doubled-every-45-days/> | 蓝图 v6；agent-practice 2026-12-10 简报已收录同一链接 |
+| 131 | Claude Approvals policy file reference | Claude Code 文档 | 未标日期 | <https://code.claude.com/docs/en/approvals-policy> | 蓝图 v6；agent-practice 2026-12-10 简报已收录同一链接 |
+| 132 | security-guidance: add an approvals policy（PR #7333） | GitHub anthropics/claude-plugins-official | 2026-12-09（合并时间，Asia/Kuala_Lumpur） | <https://github.com/anthropics/claude-plugins-official/pull/7333> | 蓝图 v6；agent-practice 2026-12-10 简报已收录同一链接 |
+| 133 | Unhobbling agent harnesses | claude.dev · Lance Martin（Anthropic） | 2026-12-08 | <https://claude.dev/blog/unhobbling-agent-harnesses/> | 蓝图 v6；agent-practice 2026-12-09 简报已收录同一链接 |
+| 134 | Earning Autonomy: From Missions to Workstreams | YouTube · Luke Alvoeiro（Factory）· AI Engineer | 2026-12-12（上传） | <https://www.youtube.com/watch?v=PEkRWqhBbl4> | 蓝图 v6；agent-practice 2026-12-13 简报已收录同一链接 |
+| 135 | Earning Autonomy 字幕转存（v6 实际阅读的副本） | AINotes | 未标日期 | <https://ainotes.us/summary/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory> | 蓝图 v6；v6-notes.md |
+| 136 | Dark Factory Considered Harmful | YouTube · Ray Myers · AI Engineer | 未核上传日期 | <https://www.youtube.com/watch?v=iS8NbFAcGYA> | 蓝图 v6；agent-practice 2026-12-13 简报已收录同一链接 |
+| 137 | The Infinite Improbability of Factory Engineering at Uber（幻灯片） | Uber · Adam Huda、Ty Smith · PortCon | 2026-11 | <https://eng.uber.com/slides/portcon/deck.html> | 蓝图 v6；agent-practice 2026-12-11 简报已收录同一链接 |
+| 138 | Using GPT-6.3 · Prompting best practices | OpenAI 文档 | 未标日期 | <https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices> | 蓝图 v6；agent-practice 2026-12-13 简报已收录同一链接 |
+| 139 | Sandboxing（Bash 沙箱不是安全边界） | Claude Code 文档 | 未标日期（2026-12-14 读的版本） | <https://code.claude.com/docs/en/sandboxing> | 蓝图 v6；agent-practice 2026-11-25 简报和 concepts 已收录同一链接 |
+| 140 | Claude Code v2.1.345 release notes | Anthropic | 2026-12-11（Asia/Kuala_Lumpur） | <https://github.com/anthropics/claude-code/releases/tag/v2.1.345> | 蓝图 v6 |
+| 141 | Claude Code v2.1.346 release notes | Anthropic | 2026-12-12（Asia/Kuala_Lumpur） | <https://github.com/anthropics/claude-code/releases/tag/v2.1.346> | 蓝图 v6 |
+| 142 | Scaling Agentic Engineering at Zalando | YouTube · Bartosz Ocytko（Zalando）· AI DevCon New York | 未核 | <https://www.youtube.com/watch?v=niMX5QHChlA> | 蓝图 v6（只来自队友 2026-12-09 简报，未读字幕） |
+| 143 | Ship More as a Team of One with Kiro Crew | YouTube · Doug Clauson（Kiro）· AI Engineer | 2026-12-11（上传，据简报） | <https://www.youtube.com/watch?v=dhlpFrzDyoU> | 蓝图 v6（只来自队友 2026-12-12 简报，未读字幕） |
+| 144 | What It Takes to Run a Company on Agent Swarms | YouTube · Karan Vaidya（Composio）· AI Engineer | 2026-12-13（上传，据简报） | <https://www.youtube.com/watch?v=UexsaUJzmjg> | 蓝图 v6（只来自队友 2026-12-13 简报，未读字幕） |
+| 145 | Version Your Software Factory, Not Just Your Code | YouTube · Daniel Meppiel（Microsoft）· AI Native Dev | 未核 | <https://www.youtube.com/watch?v=MrjV4uyuBgI> | 蓝图 v6（只来自队友 2026-12-11 简报，未读字幕） |
+| 146 | AFK Engineering (Part 2): Gemini Managed Agents | YouTube · Philipp Schmid（Google DeepMind） | 未核 | <https://www.youtube.com/watch?v=8y9S9nh60zQ> | 蓝图 v6（只来自队友 2026-12-10 简报，未读字幕） |
+| 147 | GitLab Pushes a Prompt Injection to Every Instance | blog.dera.page · Mubelotix | 未核 | <https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/> | 蓝图 v6（只来自队友 2026-12-11 简报，未读原文） |
