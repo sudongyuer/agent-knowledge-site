@@ -734,3 +734,27 @@ from:Kubai087 (999 OR Prompt OR 提示词)
 - 枯白 Vibe design 上线了 Prompt 集合页（https://x.com/Kubai087/status/2128682384568754193），之后巡查可以直接看集合页。
 - 英文 X 搜「Claude Code prompt」本周仍以营销号为主（"GOD MODE"、"f*cking insane"），没有原文出处的不收。
 
+
+
+## 2026-12-14 巡查新增
+
+### Anthropic claude.dev 博客 + claude-api skill 的 prompt-audit / harness-audit
+
+- 链接：[https://claude.dev/blog/unhobbling-agent-harnesses/](https://claude.dev/blog/unhobbling-agent-harnesses/)；其它链接：[https://github.com/anthropics/skills/tree/main/skills/claude-api](https://github.com/anthropics/skills/tree/main/skills/claude-api)
+- 类型：official_docs　领域：coding_agent　建议频率：weekly
+- 为什么值得看：官方 harness / prompt 反模式清单和配套审查命令（/doctor prompt-audit、/claude-api prompt-audit、harness-audit），说明文件随模型更新；已收录 anthropic-prompt-audit-dated-patterns。
+- 怎么巡查：每周看 claude.dev/blog 新文；每月看 anthropics/skills 下 skills/claude-api/shared/ 的提交记录，prompt-audit.md、harness-audit.md、model-migration.md 有改动就读 diff。
+- 质量信号：2026-12-14 核实博客与原始文件可访问；@ClaudeDevs 发布帖约 1.7 万赞、3.5 万收藏、450 条回复。
+
+### Taylor Finley：LLM UI Smells gist（经 Simon Willison 推荐）
+
+- 链接：[https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)
+- 类型：github_gist　领域：design　建议频率：ad-hoc
+- 为什么值得看：写给 agent 读的界面去 AI 味审查清单，已收录 finley-llm-ui-smells-audit。Simon Willison 的 link blog 是发现这类设计 prompt 的好入口。
+- 怎么巡查：随 Simon Willison 博客每周看一次；gist 有更新再看。
+- 质量信号：HN 约 1,160 分、370 条评论；Simon Willison 自己项目上试过；作者在 HN 自认，公有领域许可。
+
+### 本周巡查备注（2026-12-14）
+
+- 本周 X 上大量「Anthropic 内部清理 prompt」「89% 省钱」类帖子，多是把官方数字套在自制长 prompt 上，只收官方原文和可读到全文的短版本（@StalwartCoder）。
+- GPT-6.3 Astra 发布周，卡兹克、宝玉等中文账号以模型演示为主，没有新的可复制编码 prompt。

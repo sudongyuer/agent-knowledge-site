@@ -10,6 +10,8 @@ date: '2026-11-17'
 id: kz-retro-to-rules
 additional_sources:
 - https://code.claude.com/docs/en/best-practices
+variants:
+- '@a_shimanski：读 Claude Code 的 ~/.claude/history.jsonl，找出你反复提的要求，写成 CLAUDE.md 规则（2026-12-14 加入）'
 status: active
 ---
 
@@ -33,6 +35,12 @@ status: active
 5. 新规则写好后，拿几个新的例子测试一下它能不能自己发现同类问题。
 ```
 
+**变体：从你自己的提问历史里找「反复说的话」（@a_shimanski 原文，2026-12-11）**
+```text
+read ~/.claude/history.jsonl. find what i keep asking you for again and again and turn it into rules for my CLAUDE.md
+```
+中文大意：读 ~/.claude/history.jsonl（Claude Code 在本机保存的你输入过的每条提问），找出我一遍遍向你提的要求，写成 CLAUDE.md 里的规则。作者说自己 8,256 条提问里有 70 次是「make it visually great」。和上面卡兹克版的区别：卡兹克版从 Bug、返工、回滚找根因；这版从「你自己反复唠叨什么」找该写进规则的话。来源：[@a_shimanski](https://x.com/a_shimanski/status/2131409406298398805)
+
 ## 已知坑 & 评论区改进
 - 分类：“把返工分成需求没说清、验收标准缺失、接口约束被忽略等类型，再把高频问题固化成检查项。否则 Agent 每次都能很快填坑，团队却一直在为同一个坑付费。”—— [@MikeyMengy3nq](https://x.com/MikeyMengy3nq/status/2122638817102635473)
 - “复盘不算完成，除非至少产出一个规则文件或自动检查。”—— [@Shawnbysolgrid](https://x.com/Shawnbysolgrid/status/2122638521047425342)
@@ -43,6 +51,7 @@ status: active
 - 用新例子测试规则：“I like testing the new rule on fresh examples... Give it three new drafts and see if it catches the same issue on its own.”—— [@justice_note](https://x.com/justice_note/status/2122273383920586908)
 - 阈值：“同一类返工出现两次，我就写成规则，下次开活直接带上”。—— [@ztacts](https://x.com/ztacts/status/2122318210695651768)
 - 有人做成每天定时任务（例如每晚 12 点）自动复盘。—— [@LiuweijiaVip](https://x.com/LiuweijiaVip/status/2122328419925217614)、[@world_0618](https://x.com/world_0618/status/2122530359267237994)
+- （history.jsonl 变体）**让它给证据**：[@GrokkedUp](https://x.com/GrokkedUp/status/2131423482038927547)：ask it to quote the 3 prompts behind each rule. If it can't point to real repeats, the rule is noise.（每条规则要引用背后的 3 条原始提问，指不出真实重复的规则就是噪音。）[@oderajoseph](https://x.com/oderajoseph/status/2131598371127427277)：桌面 App 和终端来回切换的话，两边的记录文件夹都要看。本库提醒：history.jsonl 里可能有你贴过的密钥、内部信息，只在本机跑，别把原文贴到别处；生成的规则写进 CLAUDE.md 前，先用 [anthropic-prompt-audit-dated-patterns](anthropic-prompt-audit-dated-patterns.md) 的标准过一遍，别把「make it great」这类泛泛要求原样写进去。
 
 ## 来源
 - [数字生命卡兹克 @Khazix0918，第 10 条](https://x.com/Khazix0918/status/2122268349707219333)
