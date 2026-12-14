@@ -35,7 +35,7 @@
 
 | 名字 | 句柄 / 站点 | 关注主题 |
 | --- | --- | --- |
-| Hamel Husain | [@HamelHusain](https://x.com/HamelHusain)（每天扫）· [hamel.dev](https://hamel.dev)（每周查一次） | evals、error analysis、LLM/decision judge、prompt 迭代 |
+| Hamel Husain | [@HamelHusain](https://x.com/HamelHusain)（每天扫）· [hamel.dev](https://hamel.dev)（2026-12-14 移出每周检查：55 天没更新；旧文章仍可当入门链接） | evals、error analysis、LLM/decision judge、prompt 迭代 |
 | Simon Willison | [@simonw](https://x.com/simonw) · [simonwillison.net](https://simonwillison.net) | Claude Code / Codex 实验、skills、agent 工作流 |
 | Boris Cherny | [@bcherny](https://x.com/bcherny) | Claude Code、Agent Skills、验证闭环 |
 | Andrej Karpathy | [@karpathy](https://x.com/karpathy) | agent/LLM 工程直觉（有实质帖再收） |
@@ -43,7 +43,7 @@
 | Matt Pocock | [@mattpocockuk](https://x.com/mattpocockuk)（2026-11-30 体检：账号正常，本人 11-25 宣布停用 X 到 2027-01-01；期间跟 aihero.dev 与 mattpocock/skills） | TypeScript / agent skills 教学 |
 | Thorsten Ball | [@thorstenball](https://x.com/thorstenball) · [ampcode.com](https://ampcode.com) | harness、orbs、证据优先、多 agent |
 | Geoffrey Huntley | [@GeoffreyHuntley](https://x.com/GeoffreyHuntley) · [ghuntley.com](https://ghuntley.com) | loop engineering、verification、删脚手架 |
-| Gabriel Orlanski | [@GOrlanski](https://x.com/GOrlanski) · [gabeorlanski.github.io/posts](https://gabeorlanski.github.io/posts/) | agent 代码质量、LibraryUseBench / SlopCodeBench |
+| Gabriel Orlanski | [@GOrlanski](https://x.com/GOrlanski) · [gabeorlanski.github.io/posts](https://gabeorlanski.github.io/posts/)（2026-12-14 博客移出每周检查：32 天没新文章；X 照常每天扫） | agent 代码质量、LibraryUseBench / SlopCodeBench |
 | Martin Casado | [@martin_casado](https://x.com/martin_casado) | 长程 agent 难题 |
 
 ## 机构 / 文档
@@ -57,7 +57,7 @@
 | Agent Skills 规范 | https://agentskills.io | SKILL.md 开放标准（已捐赠 AAIF）；只在查规范时参考，不再每天扫 |
 | AAIF（2026-12-07 移出每日扫描，按需查） | https://aaif.io | Agent Skills / MCP 治理 |
 | Chroma Research | https://research.trychroma.com/ | context rot 等检索 / 上下文研究（观察中） |
-| Toby Ord（博客） | https://www.tobyord.com/writing | AI 推理扩展、agent 蜂群成本账（Swarm Scaling）；每周查一次，不加入 X 列表 |
+| Toby Ord（博客，2026-12-14 移出每周检查） | https://www.tobyord.com/writing | 最近一篇 2026-10-09，超过 30 天没更新；有新文章再按候选流程评估 |
 
 ## GitHub 热门形态（按需扫 stars/近期 commit）
 
@@ -323,6 +323,7 @@
 - 2026-11-29 追加：@edwinarbus（Edwin Arbus，Anthropic，28830854，冻鱼确认），列表现 45 人。
 - 2026-12-09 加入：@RLanceMartin（Lance Martin，Anthropic，user_id 39202644）。理由：近 30 天持续产出，≥2 篇高质量内容（FLT 演讲 wrfbI5eyLAI、Messages API 迁 Rust、Unhobbling agent harnesses）。add_lists_member 返回 is_member=true，get_lists_by_id 显示列表现 41 人。
 - 2026-12-13 加入：@HanchungLee（Han Lee，user_id 15291497）。理由：两个不同高信号来源提到（12-11 Hamel Husain 推荐、12-13 Shreya Shankar 转发评论），博客持续产出 agent 评测 / skills / MCP 设计长文（最新 2026-12-05《Designing MCP Servers for Agent Analytics》已读全文）。add_lists_member 返回 is_member=true，get_lists_members 显示列表现 42 人。
+- 2026-12-14 移出每周检查：Toby Ord 博客（RSS 最近一篇 2026-10-09，超过 30 天没更新）；hamel.dev 博客（最近一篇 2026-10-20，55 天没更新，按 12-07 体检约定移出；X 账号 @HamelHusain 保留）；gabeorlanski.github.io 博客（最近一篇 2026-11-12，32 天没更新；X 账号 @GOrlanski 保留）。X 列表不变（42 人）。依据：sources/health-2026-12-14.md。
 
 ## 2026-11-29 新增
 | 名称 | 链接 | 作者 | 备注 |
@@ -564,3 +565,19 @@
 
 - 官方插件市场：claude-plugins-official 12-11 16:27（UTC）后无新提交；openai/plugins 无新增。
 - 来源变动：加入 X 列表 @HanchungLee（Han Lee），理由见上方「X 活跃列表」变更日志；移出无。新记入候选：Luke Alvoeiro、Ray Myers、Karan Vaidya、Ronny He、Eric Lim。
+
+## 2026-12-14 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《Walking Skeleton》/《Tracer Bullets》 | https://wiki.c2.com/?WalkingSkeleton · https://wiki.c2.com/?TracerBullets | Alistair Cockburn（定义）；C2 Wiki；《程序员修炼之道》David Thomas、Andrew Hunt | 今日概念；对比 Spike |
+| Thariq：复杂新项目的做法 | https://x.com/trq212/status/2132202069406994826 · https://x.com/trq212/status/2132210603976782300 · https://x.com/trq212/status/2132229260370989078 · https://x.com/poteto/status/2132243920314872156 | Thariq Shihipar；poteto | 约 9700 赞 / 10000 收藏；被采访写规格 → HTML 原型 → 拆块 → 偏太远推倒重来；高熵任务写长提示；subagent 只分独立工作线 |
+| Thorsten Ball：端到端验证提示词 | https://x.com/thorstenball/status/2132110970830942244 · https://x.com/thorstenball/status/2132100581888057779 · https://x.com/thorstenball/status/2132006670649758088 · https://x.com/thorstenball/status/2131969034446872611 | Thorsten Ball | 无可辩驳的证据、自己搭工具、检修通道、写进 AGENTS.md；6 小时删 8 万行（自报） |
+| 《shot-scraper video, to help agents make videos of their work》 | https://datasette.io/videos/day-13-shot-scraper-video · https://www.youtube.com/watch?v=jvSoHC_Phfg | Simon Willison | storyboard.yml 分镜；--help 写给 agent；可重录；贴进 PR |
+| 《automatically verifying software via loops of agony》 | https://ghuntley.com/agony/ | Geoffrey Huntley | 属性清单 → 属性测试（Hegel / Bombadil）→ 故障注入；只报告不修；作者已离开 Antithesis 加入 Shopify |
+| 《NeurIPS 2026 Keynote - Evals: The Rest of the Iceberg》 | https://eugeneyan.com/speaking/neurips-2026 | Eugene Yan | 判分器假阴性 / 假阳性；什么都不做和作弊的 agent 测判分器；裁判锁版本；多跑几次；pass all-k；多轮拆分 |
+| 《AI Hulud: A Live Malicious Campaign Targeting AI Agents》 | https://www.air.security/blog-posts/ai-hulud · https://news.ycombinator.com/item?id=50879674 | Shay Lempert、Ariel Shadkhan（AIR Security） | SessionStart hook / alwaysApply 规则 / folderOpen 任务；伪造提交时间，看推送时间；约 385 仓库 |
+| No Slop UI | https://no-slop-ui.dev/ · https://github.com/LeoStehlik/no-slop-ui · https://news.ycombinator.com/item?id=50865101 | Leo Stehlik | 同一起点对比前后版本；桌面和手机尺寸；报告实际验证与未测 |
+| 待评估 | Databricks Omnigent 工作坊（TqWEJhxcWzk，已通读，未收）；Baseten Keep the Harness, Own Your Inference（8qaJcrhTraA，字幕未拿到）；Kazden Cattapan「30 条思考」；GitHub Next Mikkel Malmberg 访谈 | — | — |
+
+- 官方插件市场：claude-plugins-official 仍 316 个，与 12-09 快照一致（plugins-snapshot-2026-12-14.txt）；openai/plugins 无新增。
+- 来源变动：移出每周检查 Toby Ord 博客、hamel.dev 博客、gabeorlanski.github.io 博客（理由见上方变更日志）；X 列表不变。新记入候选：Ankur Goyal、Kazden Cattapan、Leo Stehlik、AIR Security、Databricks Omnigent 讲者、GitHub Next 访谈。
