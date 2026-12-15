@@ -30,6 +30,7 @@
 | Uber Engineering | [@UberEng](https://x.com/UberEng) | 2573880420 | 可选：大厂工程号 |
 | Erwin | [@ErwinWu000](https://x.com/ErwinWu000) | 1679059779216633856 | 组 1：做工具 / 实战 |
 | Han Lee | [@HanchungLee](https://x.com/HanchungLee) | 15291497 | 组 2：模型 / 评测 / 课程（2026-12-13 加入） |
+| Lotte Verheyden | [@lotte_verheyden](https://x.com/lotte_verheyden) | 842038250948685824 | 组 2：模型 / 评测 / 课程（2026-12-15 加入） |
 
 ## 人（X / 博客）
 
@@ -324,6 +325,7 @@
 - 2026-12-09 加入：@RLanceMartin（Lance Martin，Anthropic，user_id 39202644）。理由：近 30 天持续产出，≥2 篇高质量内容（FLT 演讲 wrfbI5eyLAI、Messages API 迁 Rust、Unhobbling agent harnesses）。add_lists_member 返回 is_member=true，get_lists_by_id 显示列表现 41 人。
 - 2026-12-13 加入：@HanchungLee（Han Lee，user_id 15291497）。理由：两个不同高信号来源提到（12-11 Hamel Husain 推荐、12-13 Shreya Shankar 转发评论），博客持续产出 agent 评测 / skills / MCP 设计长文（最新 2026-12-05《Designing MCP Servers for Agent Analytics》已读全文）。add_lists_member 返回 is_member=true，get_lists_members 显示列表现 42 人。
 - 2026-12-14 移出每周检查：Toby Ord 博客（RSS 最近一篇 2026-10-09，超过 30 天没更新）；hamel.dev 博客（最近一篇 2026-10-20，55 天没更新，按 12-07 体检约定移出；X 账号 @HamelHusain 保留）；gabeorlanski.github.io 博客（最近一篇 2026-11-12，32 天没更新；X 账号 @GOrlanski 保留）。X 列表不变（42 人）。依据：sources/health-2026-12-14.md。
+- 2026-12-15 加入：@lotte_verheyden（Lotte Verheyden，Langfuse，user_id 842038250948685824）。理由：evals 一线实践者；两个不同高信号来源提到（12-03 meng shao 中文整理《How to evaluate an agent skill》，12-15 Hamel Husain 推荐她的错误分析抽样视频）；近 30 天持续产出。add_lists_member 返回 is_member=true，get_lists_members 显示列表现 43 人。
 
 ## 2026-11-29 新增
 | 名称 | 链接 | 作者 | 备注 |
@@ -581,3 +583,19 @@
 
 - 官方插件市场：claude-plugins-official 仍 316 个，与 12-09 快照一致（plugins-snapshot-2026-12-14.txt）；openai/plugins 无新增。
 - 来源变动：移出每周检查 Toby Ord 博客、hamel.dev 博客、gabeorlanski.github.io 博客（理由见上方变更日志）；X 列表不变。新记入候选：Ankur Goyal、Kazden Cattapan、Leo Stehlik、AIR Security、Databricks Omnigent 讲者、GitHub Next 访谈。
+
+## 2026-12-15 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《Semantic Conflict》 | https://martinfowler.com/bliki/SemanticConflict.html | Martin Fowler（2011） | 今日概念：文本合并没问题、合起来行为错；自测代码 + 频繁合并 |
+| 《Test and tune code review with /eval-builder》 | https://code.claude.com/docs/en/eval-builder · https://x.com/ClaudeDevs/status/2132635379463537078 | Anthropic（Claude Code Docs）；ClaudeDevs | 历史 bug PR + 健康 PR 当考题；召回率 / 噪声；先跑两遍测抖动；三分之一留出集 |
+| 《The Superpowers plugin is probably making your AI coding agent worse》 | https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/ · https://github.com/rhiever/superpowers-benchmark | Randal S. Olson（OpenAI） | 42 题 Codex：Sol 65.5%→54.8%、成本 0.75→2.19 美元；只有 Luna 变好；写「做成什么」而非「怎么做」 |
+| 《Opus & Sonnet keep breaking written rules in skills》 | https://ajaychavda.com/blog/turn-off-superpowers-frontier-models · https://news.ycombinator.com/item?id=50872677 | Ajay Chavda | 7 周拦下 3787 次违规工具调用；发布关卡看退出码，批准 869 次；HN 296 分 |
+| 《Reinventing the SDLC around superintelligence》 | https://grok.com/news/reinvent-the-sdlc-around-superintelligence · https://x.com/shao__meng/status/2132645588974055640 | Grok Build；中文整理 meng shao | 代码库是记忆；先修 agent 照抄的例子；约束倒金字塔；先定证据再修 |
+| 《Multiplayer Software Factories》 | https://www.youtube.com/watch?v=jff02Et8VvA · https://concurrent.cd/ | Patrick Debois（Tessl），AI Engineer Code Summit | 所有权拆分、冻结世界、组合意图、推测式合并队列、决策账本、按目录分风险（字幕已读，笔记 talks/2026-12-15-debois-multiplayer-factories.md） |
+| 《Why Your Multi-Agent System Loses to a Single Agent?》 | https://x.com/ErwinWu000/status/2132495996567572641 | Erwin（@ErwinWu000） | 做多 agent 前三条件：异构模型 / 权限上下文隔离 / 真并行；结构化通信 |
+| 待评估 | Tessl「Code Review That Teaches Your Coding Agents」（ULZY5IooSOg，字幕已拿，偏产品演示）；Tessl「Better Context, Better Agents」（jur-PsxIHCg，未读）；Armin Ronacher 暂停 / 恢复沙箱（JNexz3Tbiu8，字幕未读）；Meta「AI-Assisted Privacy Vulnerability Discovery」 | — | — |
+
+- 官方插件市场：claude-plugins-official 仍 316 个，与 12-14 快照一致（plugins-snapshot-2026-12-15.txt）；openai/plugins 12-14 新增 Daybreak 本地安全 skills（API-key 目录），未收。
+- 来源变动：加入 X 列表 @lotte_verheyden（Lotte Verheyden，Langfuse），理由：evals 一线实践者，12-03 meng shao、12-15 Hamel Husain 两个列表内高信号来源先后推荐她的内容，满足 12-04 定下的「再出 1 篇就加」；已用 add_lists_member 加入并确认 is_member: true。移出无。新记入候选：Randal Olson、Ajay Chavda、Patrick Debois / concurrent.cd。
+
