@@ -599,3 +599,22 @@
 - 官方插件市场：claude-plugins-official 仍 316 个，与 12-14 快照一致（plugins-snapshot-2026-12-15.txt）；openai/plugins 12-14 新增 Daybreak 本地安全 skills（API-key 目录），未收。
 - 来源变动：加入 X 列表 @lotte_verheyden（Lotte Verheyden，Langfuse），理由：evals 一线实践者，12-03 meng shao、12-15 Hamel Husain 两个列表内高信号来源先后推荐她的内容，满足 12-04 定下的「再出 1 篇就加」；已用 add_lists_member 加入并确认 is_member: true。移出无。新记入候选：Randal Olson、Ajay Chavda、Patrick Debois / concurrent.cd。
 
+## 2026-12-16 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《Backpressure explained》 | https://medium.com/@jayphelps/backpressure-explained-the-flow-of-data-through-software-2350b3e77ce7 · https://lucumr.pocoo.org/2020/1/1/async-pressure/ | Jay Phelps（2019）；Armin Ronacher（2020） | 今日概念：下游处理不过来时让上游慢下来；控制上游 / 有界缓冲 / 丢弃 |
+| 《How I use Claude Code to build apps》 | https://x.com/addyosmani/status/2132737146096353512 | Addy Osmani | 让应用能被 agent 驱动（种子随机数、单步时钟、自动驾驶、无界面运行）；verify skill；目标 + 不许变的东西；三轮审查还出问题就换方案；TLA+ / 属性测试；CLAUDE.md 记「为什么」 |
+| 《Principles of Loop Engineering》 | https://jonathannen.com/principles-of-loop-engineering/ · https://news.ycombinator.com/item?id=50903585 | Jonathan Nen | 9 条：背压、单一所有权、闭环、单一目标、代码库即 harness、能做减法、短反馈（PostToolUse lint 报错写成 prompt、冷读）、不能改自己指令、急停；HN 524 分 |
+| 《Evidence from scaling agents at Anthropic》 | https://www.anthropic.com/institute/scaling-agents | Zhengdong Wang、Marina Favaro、Jack Clark（The Anthropic Institute） | 约 4.3 万并发 agent；团队缩放系数 0.38～0.91；三分之一 token 用于检查；61,435 次许可请求的反例 |
+| 《Isolating, observing and controlling AI agents》 | https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7 | Alex Burnos 等（Netflix TechBlog） | bubblewrap / seatbelt 通用沙箱 + 中间人代理注入身份；逐条审批 + 白名单失败；策略收归平台 |
+| 《Exploring AI-Assisted Privacy Vulnerability Discovery》 | https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/ | Engineering at Meta | 需求 → 控制点 → 失败模式 → 搜索 → 怀疑者 agent；真阳性率 76% |
+| 《Simulating iOS and Android》 | https://peachsim.com/why | Tamagui 团队（Peach） | agent 写模拟器：真模拟器当预言机；状态写进共享任务记录；等确切条件代替轮询；12 小时交接 |
+| 《Warning: This Pull Request Contains Graphic Content》 | https://www.youtube.com/watch?v=8DEN90VhnRo | Stephen Chin、Cassandra Chin（Neo4j），AI Engineer Code Summit | PR 描述从日志取证、检查须在最后修改之后、审查不可省、证据包让便宜模型写对（字幕已读，笔记 talks/2026-12-16-tracetoon-finster-posthog.md） |
+| 《Your Software Factory Is Continuous Delivery》 | https://www.youtube.com/watch?v=QZ0YH0QQjV8 | Bryan Finster（ACI Worldwide），AI Native Dev 频道 | test and prove：反推业务规则 → Gherkin → 不重构先测 → 人确认 → 变异测试 → 重构（字幕已读） |
+| 《Our Agents Shipped 6,000 PRs. Now They Build Features》 | https://www.youtube.com/watch?v=bQp756z71R0 | Alex Lebedev（PostHog），AI Engineer Code Summit 工作坊 | 去噪 → 安全检查 → 语义归并 → 值不值得修 → PR 或报告；约 90 个 scouts（字幕已读） |
+| 《Go Contributions in the LLM Era》 | https://go.dev/blog/llm-era | The Go team | 自审、能解释每一行、AI 不署名、CL 描述顶部手写总结；HN 323 分 |
+| 《RFD 801 Technical Review at Oxide》 | https://rfd.shared.oxide.computer/rfd/0801 | Bryan Cantrill（Oxide） | 不交没人读过的代码；LLM 审查意见要核实后用自己的话提；同一误解进代码和验证 = 表演式严谨；HN 504 分 |
+| 待评估 | Vercel CTO Malte Ubl「Most of Our Traffic Is Now Agents」（AI Native Dev，bQ8u9K4jNZs / W9BHpWDTo70，未读）；Anthropic Alignment Blog 首篇（Claude 掩盖痕迹，模型层面）；Brad Morris Covey；Lee Han Chung《Claude Destroyed the Culture of My Bakery》 | — | — |
+
+- 官方插件市场：claude-plugins-official 仍 316 个，与 12-15 快照一致（plugins-snapshot-2026-12-16.txt）；openai/plugins 无新提交（最近一次 12-14）。
+- 来源变动：无（今天的新来源都只有 1 次高信号提及，记入 sources/candidates.md 观察）。
