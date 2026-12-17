@@ -31,6 +31,7 @@
 | Erwin | [@ErwinWu000](https://x.com/ErwinWu000) | 1679059779216633856 | 组 1：做工具 / 实战 |
 | Han Lee | [@HanchungLee](https://x.com/HanchungLee) | 15291497 | 组 2：模型 / 评测 / 课程（2026-12-13 加入） |
 | Lotte Verheyden | [@lotte_verheyden](https://x.com/lotte_verheyden) | 842038250948685824 | 组 2：模型 / 评测 / 课程（2026-12-15 加入） |
+| Oskar Wickström | [@owickstrom](https://x.com/owickstrom) | 326332967 | 组 1：做工具 / 实战（2026-12-17 加入，Antithesis / Bombadil） |
 
 ## 人（X / 博客）
 
@@ -326,6 +327,7 @@
 - 2026-12-13 加入：@HanchungLee（Han Lee，user_id 15291497）。理由：两个不同高信号来源提到（12-11 Hamel Husain 推荐、12-13 Shreya Shankar 转发评论），博客持续产出 agent 评测 / skills / MCP 设计长文（最新 2026-12-05《Designing MCP Servers for Agent Analytics》已读全文）。add_lists_member 返回 is_member=true，get_lists_members 显示列表现 42 人。
 - 2026-12-14 移出每周检查：Toby Ord 博客（RSS 最近一篇 2026-10-09，超过 30 天没更新）；hamel.dev 博客（最近一篇 2026-10-20，55 天没更新，按 12-07 体检约定移出；X 账号 @HamelHusain 保留）；gabeorlanski.github.io 博客（最近一篇 2026-11-12，32 天没更新；X 账号 @GOrlanski 保留）。X 列表不变（42 人）。依据：sources/health-2026-12-14.md。
 - 2026-12-15 加入：@lotte_verheyden（Lotte Verheyden，Langfuse，user_id 842038250948685824）。理由：evals 一线实践者；两个不同高信号来源提到（12-03 meng shao 中文整理《How to evaluate an agent skill》，12-15 Hamel Husain 推荐她的错误分析抽样视频）；近 30 天持续产出。add_lists_member 返回 is_member=true，get_lists_members 显示列表现 43 人。
+- 2026-12-17 加入：@owickstrom（Oskar Wickström，Antithesis，Bombadil 负责人，user_id 326332967）。理由：UI 属性测试 / 模糊测试一线实践者，和自动验证闭环直接相关；两个不同高信号来源提到（12-14 Geoffrey Huntley《loops of agony》推荐 Bombadil，12-11 / 12-17 Dex Horthy 两次推他上的 AI That Works 播客）；近 30 天持续发 Bombadil 实测（12-10～12-16 多条）。add_lists_member 返回 is_member=true，get_lists_by_id 显示列表现 44 人。
 
 ## 2026-11-29 新增
 | 名称 | 链接 | 作者 | 备注 |
@@ -618,3 +620,20 @@
 
 - 官方插件市场：claude-plugins-official 仍 316 个，与 12-15 快照一致（plugins-snapshot-2026-12-16.txt）；openai/plugins 无新提交（最近一次 12-14）。
 - 来源变动：无（今天的新来源都只有 1 次高信号提及，记入 sources/candidates.md 观察）。
+
+## 2026-12-17 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《Context Engineering for AI Agents: Lessons from Building Manus》·《Prompt caching》 | https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus · https://platform.claude.com/docs/en/build-with-claude/prompt-caching | Yichao 'Peak' Ji（Manus）；Anthropic | 今日概念：提示缓存 / KV 缓存命中率；前缀稳定、只追加、工具定义别动态增删；顺序 工具 → 系统 → 消息，默认 5 分钟 |
+| 《Uber SWE Benchmark》（UberBench） | https://www.uber.com/us/en/blog/uber-swe-benchmark/ · https://x.com/UberEng/status/2133247173173408237 | Uday Kiran Medisetty、Johannes Gehrke、Qiushen Wang、Peng Liu、Zheng Tang（Uber Engineering） | 1075 个已合并 PR 当考题；题目只写目标；原测试先失败才入库；屏蔽 git 历史防偷看；关卡 + 质量两段评分；95% 区间并列；7 模型并列第一、成本差 5 倍 |
+| RadAIBench | https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/ · https://news.ycombinator.com/item?id=50917761 | Mark Bekhit | 窄清单分数 vs 完整报告 81% 重大错误；合成录音 vs 真实口述错误率涨 10～20 倍；HN 559 分（第 1 条旁证） |
+| verdict skill | https://github.com/relai-ai/agent-eval-loop/tree/main/skills/verdict | RELAI | 已合并 PR 变考题比较两个 agent / 模型（未试用） |
+| 《ok，这是我关于上下文压缩所知道的一切》 | https://x.com/chengyongru/status/2133118826011357482 | chengyongru（nanobot 维护者） | 滑动窗口毁缓存；对话末尾追加「请总结」蹭缓存；提前估算触发；空闲快过期时先压；保留完整历史可搜索；宝玉、Erwin 推荐 |
+| 《Migrating the Messages API from Python to Rust》（访谈） | https://www.youtube.com/watch?v=fTWF6Z_CdyA · https://x.com/ClaudeDevs/status/2133294172589232285 | Arvin Aminpour、Bharat Mediratta（Anthropic） | 目标「两边行为一致」+ 遥测 + 验证方法；多循环并行；自动移植旧代码新功能；每天 20～30 个改动审不过来；做完最后 20%（字幕已读） |
+| 《100x Faster UI Testing? Property-Based Testing with Bombadil》 | https://www.youtube.com/watch?v=u5QP7pgu1QY · https://github.com/antithesishq/bombadil | Oskar Wickström（Antithesis）；Vaibhav Gupta、Dex Horthy（AI That Works） | 属性 + 时间逻辑；TypeScript 规格 + extractors；读状态 → 查属性 → 选动作 → 等待；shrink 最短复现（字幕已读） |
+| 《Software Factories: Escape from Trash Mountain》（补课） | https://www.youtube.com/watch?v=SRhXgeNluIk · https://x.com/dexhorthy/status/2133237334523216028 | Steve Yegge（Gas Town / Beads）；Dex Horthy 引用 | 每代模型造垃圾山、约两月重写；agent 把每句话写成规则不删、另请模型删；过度设防导致无活可干；人是瓶颈（字幕已读，WebFetch） |
+| 《I don't want your goddamn Claude output》 | https://news.ycombinator.com/item?id=50927814 | pupppet（HN） | 742 分；转发 agent 输出前核实、压缩、说明哪些已核实 |
+| 待评估 | AI Native Dev「Vercel Gave Its Agents a Message Board」（jpufhjd8UOo）与 Malte Ubl（bQ8u9K4jNZs / W9BHpWDTo70）均为预告短片，完整访谈未找到；fast.ai《AI undermines decades of research on effective problem solving》（未细读）；Han Lee《Claude Destroyed the Culture of My Bakery》（已读，未单列） | — | — |
+
+- 官方插件市场：claude-plugins-official 仍 316 个，与 12-16 快照一致（plugins-snapshot-2026-12-17.txt）；openai/plugins 无新提交（最近一次 12-14）。
+- 来源变动：加入 X 列表 @owickstrom（Oskar Wickström），理由见上方「X 活跃列表」变更日志；移出无。新记入候选：chengyongru、Vaibhav Gupta / AI That Works、Mark Bekhit / RadAIBench、whitecircle 权威冒充实验。
