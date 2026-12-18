@@ -32,6 +32,8 @@
 | Han Lee | [@HanchungLee](https://x.com/HanchungLee) | 15291497 | 组 2：模型 / 评测 / 课程（2026-12-13 加入） |
 | Lotte Verheyden | [@lotte_verheyden](https://x.com/lotte_verheyden) | 842038250948685824 | 组 2：模型 / 评测 / 课程（2026-12-15 加入） |
 | Oskar Wickström | [@owickstrom](https://x.com/owickstrom) | 326332967 | 组 1：做工具 / 实战（2026-12-17 加入，Antithesis / Bombadil） |
+| Lydia Hallie | [@lydiahallie](https://x.com/lydiahallie) | 879696238953865217 | 组 1：做工具 / 实战（2026-12-18 加入，Anthropic Claude Code 团队） |
+| Emil Kowalski | [@emilkowalski](https://x.com/emilkowalski) | 1255500442898964481 | 组 1：做工具 / 实战（2026-12-18 加入，UI agent skills / aiforui.dev） |
 
 ## 人（X / 博客）
 
@@ -637,3 +639,15 @@
 
 - 官方插件市场：claude-plugins-official 仍 316 个，与 12-16 快照一致（plugins-snapshot-2026-12-17.txt）；openai/plugins 无新提交（最近一次 12-14）。
 - 来源变动：加入 X 列表 @owickstrom（Oskar Wickström），理由见上方「X 活跃列表」变更日志；移出无。新记入候选：chengyongru、Vaibhav Gupta / AI That Works、Mark Bekhit / RadAIBench、whitecircle 权威冒充实验。
+
+## 2026-12-18 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《Rethinking Claude Code best practices》+ AI Engineer 演讲 | https://claude.dev/blog/rethinking-claude-code-best-practices/ · https://www.youtube.com/watch?v=vlfCjWuv4es | Lydia Hallie（Anthropic） | 四层最佳实践（精简指令、Auto mode/deny/沙箱/云端、Stop hook 3 次熔断 + 新上下文审查、主会话编排）；已读演讲完整字幕 |
+| 《How the Claude Code team uses Artifacts》 | https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts | Anthropic Claude Code 团队 | Ephemeral vs Living 产物；Review brief 与 Midput；扔掉前先提炼成 skill |
+| /ui-research Skill | https://aiforui.dev/skills/ui-research · https://github.com/emilkowalski/skills | Emil Kowalski（[@emilkowalski](https://x.com/emilkowalski)） | 5 条硬规则（记忆不当证据、标出处与验证方式、4–6 参考同维度拆解、取约束不抄皮、只给唯一建议 + handoff prompt） |
+| 每周「本地 RLHF」规则提炼 prompt | https://x.com/kunchenguid/status/2133636717689339941 | Kun Chen（[@kunchenguid](https://x.com/kunchenguid)） | 汇总过去 7 天人工审批/取舍，按精确率优先提炼确定性规则 |
+| cloudflare/security-audit-skill（补课） | https://github.com/cloudflare/security-audit-skill · https://blog.cloudflare.com/build-your-own-vulnerability-harness | Cloudflare | 约 8.8 万星；仓库外启动 + 只读一次性容器 + 6 阶段隔离复现安全审计 |
+
+- 官方插件市场快照：2026-12-18 `claude-plugins-official` 仍为 316 个，与 12-17 快照一致（`plugins-snapshot-2026-12-18.txt`）；`openai/plugins` 为 65 个，12-18 更新 `daybreak-red-team` 至 0.1.15。
+- 来源变动日志（2026-12-18）：加入 X 列表与 watchlist：`@lydiahallie`（879696238953865217，Anthropic Claude Code 团队，`@ClaudeDevs` 与 `@aiDotEngineer` 双源推荐）、`@emilkowalski`（1255500442898964481，持续产出 UI agent skills，`@lencx_` 推荐）；加入仓库 `cloudflare/security-audit-skill`；移出无。
