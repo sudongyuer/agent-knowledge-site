@@ -651,3 +651,13 @@
 
 - 官方插件市场快照：2026-12-18 `claude-plugins-official` 仍为 316 个，与 12-17 快照一致（`plugins-snapshot-2026-12-18.txt`）；`openai/plugins` 为 65 个，12-18 更新 `daybreak-red-team` 至 0.1.15。
 - 来源变动日志（2026-12-18）：加入 X 列表与 watchlist：`@lydiahallie`（879696238953865217，Anthropic Claude Code 团队，`@ClaudeDevs` 与 `@aiDotEngineer` 双源推荐）、`@emilkowalski`（1255500442898964481，持续产出 UI agent skills，`@lencx_` 推荐）；加入仓库 `cloudflare/security-audit-skill`；移出无。
+
+## 2026-12-20 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《Testing for coding agents》（补课） | https://x.com/addyosmani/article/2133821323004760171 | Addy Osmani | 约 5458 收藏；agent 可自跑检查的 5 条件；单元/集成/端到端/属性测试/TLA+；Claude Code 搭端到端测试 7 步 + 两个 hook |
+| 《What Do Additional Agents Buy?》 | https://arxiv.org/abs/2612.28759 | Max Ruiz Luyten 等（Cambridge / Google Cloud AI Research） | 新模型上优化后的单 agent 追平或超过多 agent，成本最多低约 3 倍；先优化单 agent |
+| 《One Harness API to Rule Them All》 | https://www.youtube.com/watch?v=bEwkvEUQj_w | George Fahmy（Vercel），AI DevCon New York 2026 | 别自建 coding agent；交叉模型审查；harness + workspace 最小抽象（字幕已读） |
+
+- 官方插件市场快照：2026-12-20 claude-plugins-official 仍为 316 个，与 12-19 快照一致（plugins-snapshot-2026-12-20.txt）；openai/plugins 仍为 65 个，无新提交。
+- 来源变动日志（2026-12-20）：无增删。新记入候选：George Fahmy、Ruiz Luyten 等论文团队、code-proof / pdd-kit、Microsoft DevAX 手册。
