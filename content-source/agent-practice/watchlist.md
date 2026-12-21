@@ -661,3 +661,14 @@
 
 - 官方插件市场快照：2026-12-20 claude-plugins-official 仍为 316 个，与 12-19 快照一致（plugins-snapshot-2026-12-20.txt）；openai/plugins 仍为 65 个，无新提交。
 - 来源变动日志（2026-12-20）：无增删。新记入候选：George Fahmy、Ruiz Luyten 等论文团队、code-proof / pdd-kit、Microsoft DevAX 手册。
+
+## 2026-12-21 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Shift left（左移）· poteto 帖 | https://x.com/poteto/status/2134680206749352047 | poteto | 今日概念；约 3961 收藏；Dex Horthy 解释为「找出流程早期能便宜修好的问题」 |
+| Kun Chen 每周架构体检 prompt | https://x.com/kunchenguid/status/2134778383515160677 | Kun Chen | 找一周内反复打补丁的区域，追问架构根因，前后对比 SVG 图 |
+| 《A Dream Factory for an Instrument Made of Light》 | https://www.youtube.com/watch?v=5bDYF02lt1E | Geert Bevin（Moog Music），AI DevCon New York 2026 | 几乎不读代码的保障：测试、变异测试、CI/CD、五条规则（字幕已读） |
+| 《How to evaluate new models: four best practices from six teams》 | https://claude.com/resources/articles/how-teams-evaluate-new-models | Anthropic | 真实工作出题、每个 effort 重测、记录成本与稳定性、维护 eval 本身 |
+
+- 官方插件市场快照：2026-12-21 claude-plugins-official 仍为 316 个，与 12-20 快照一致（plugins-snapshot-2026-12-21.txt）；openai/plugins 仍为 65 个，无新提交。
+- 来源变动日志（2026-12-21，周一来源体检）：无增删。体检结果见 sources/health-2026-12-21.md；Airbnb Engineering 34 天没新文章，保留观察。新记入候选：Geert Bevin、CS329Z、Arpit Bhayani。
