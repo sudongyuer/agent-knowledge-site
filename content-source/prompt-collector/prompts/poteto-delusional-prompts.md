@@ -21,6 +21,7 @@ variants:
 - kaito (@cu30rry_)：几句「别客气、做 120/200 分、像一流专家一样再好 100 倍」的日文提示
 - 卡兹克（@Khazix0918）：中文实战版「客户端提速 100 倍、内存缩小 100 倍、安装包小 100 倍」，再追问「举一反三，继续从本质出发，遍历项目里可以极限优化和节省的地方」
 - 陈成（@chenchengpro）：/ambition skill，把一句小需求改写成「全覆盖、标准拔高 100 倍、用最强方法、写明验证方式」的大需求
+- Addy Osmani（@addyosmani）：用 TLA+ 给同步/自动保存这类逻辑建模，用英文写清不变量，每个反例先在真实实现里复现，确认后再修（2026-12-21 加入）
 status: active
 ---
 
@@ -76,6 +77,15 @@ After:
 "Find every hidden state machine in the project. Model them in TLA+ and let the model checker go through every state. Fix every bug it finds."
 ```
 中文大意：之前「找找状态处理里的 bug」；之后「找出项目里每一个隐藏的状态机，用 TLA+（一种形式化建模语言，模型检查器能遍历所有状态）建模，让模型检查器跑遍每个状态，修掉它找到的每个 bug」。
+
+**Addy Osmani 的 TLA+ 版（2026-12-21 加入）。** [Addy Osmani（@addyosmani）](https://x.com/addyosmani/article/2132737146096353512)在《How I use Claude Code to build apps》里给自动保存、重试、同步这类「只在某种事件顺序下才出错」的逻辑用 TLA+（原样）：
+```text
+Model the sync logic in TLA+. State the invariants in English.
+Reproduce each counterexample in the actual implementation, and only then fix it.
+```
+中文大意：用 TLA+ 给同步逻辑建模。用英文（平实的话）写出不变量。每个反例先在真实实现里复现，确认之后再修。
+
+作者的例子：游戏跑完后有三秒庆祝动画，之后才保存成绩；如果在这三秒里暂停再点重新开始，成绩会被删掉。36 次自动试玩都没发现，因为自动驾驶从不这么操作；TLA+ 用四步找出了这个反例。作者提醒：用 TLA+ 或 Lean 检查的是代码的「模型」，模型本身可能写错，所以要读一遍规则，并要求先复现。回复区 [@stcktrckr](https://x.com/stcktrckr/status/2133431866791547156) 也点出：自动驾驶从不暂停，所以 36 次试玩漏掉了庆祝期间暂停导致成绩被删的问题。和上面陈成的版本相比，这一版多了「先在真实实现里复现再修」这一步。
 
 ## 已知坑 & 评论区改进
 - 评论区最一致的提醒：这四句能用，是因为每句都自带裁判。[@misselvexu](https://x.com/misselvexu/status/2126994972692086908) 原话：Every prompt on this list comes with its own referee: a benchmark, the existing tests, property tests, a proof or a counterexample. That's why "delusional" works here. Point the same ambition at a goal nobody can check, and you mostly get a bigger diff to review.（这张清单上的每句都自带裁判：基准测试、现有测试、属性测试、证明或反例。所以这里的「妄想」才有效。同样的野心如果对准一个没人能检查的目标，你多半只得到一份更大、等你审的 diff。）[@XgXg47735](https://x.com/XgXg47735/status/2126992011907518698)、[@jacklin_1202](https://x.com/jacklin_1202/status/2126760126581469689) 也是同一判断：缺的不是野心，是终点线。

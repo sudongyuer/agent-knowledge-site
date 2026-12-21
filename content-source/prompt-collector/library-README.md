@@ -41,6 +41,8 @@ id 前缀：`kz-` 卡兹克原帖；`cc-` 陈成（@chenchengpro）；`anthropic
 新增前缀（2026-12-14）：`finley-` Taylor Finley（GitHub @birep）的 LLM UI Smells gist。`anthropic-` 沿用，本周新增 prompt-audit 条目。
 新增前缀（2026-12-07）：`felix-` Felix Rieseberg（Anthropic 工程经理）的个人博客与 X。`emil-`、`poteto-` 沿用。
 
+新增前缀（2026-12-21）：`addy-` Addy Osmani（@addyosmani，Anthropic Claude Code 团队）的 X 帖和 X 长文。`anthropic-`、`cc-`、`kz-` 沿用；`dotey-` 宝玉（@dotey）的 X 帖，本周首次用作前缀。另新增标签「测试」（写测试、测试先行、测试作为完成关卡）。
+
 ## 去重规则
 1. 新条目先查 `index.jsonl` 的 title/tags 和 entries 正文，看是否已有同一思路。
 2. 同一思路只留一条主条目（选最完整、最好用的版本），其他版本写进主条目的 `variants`，并在正文“变体”里给原文和出处。
@@ -59,6 +61,7 @@ id 前缀：`kz-` 卡兹克原帖；`cc-` 陈成（@chenchengpro）；`anthropic
 | 复盘沉淀 | 复盘并沉淀成规则/自动化/Skill/文档 |
 | 验证/自审 | 要证据、自我审查、对照规格检查 |
 | 代码审查 | 审 PR / diff |
+| 测试 | 写测试、测试先行、用测试/检查作为「完成」的关卡 |
 | 执行/交付 | 实现、提交、合并的流程 |
 | 范围控制 | 防止 agent 越界乱改 |
 | 调研 | 搜现成方案、跨领域借鉴 |
@@ -101,3 +104,7 @@ id 前缀：`kz-` 卡兹克原帖；`cc-` 陈成（@chenchengpro）；`anthropic
 
 ## 巡查来源清单
 - 高质量来源清单（按领域与优先级，供每周巡查）：[sources.md](sources.md)，机器可读副本为 [sources.jsonl](sources.jsonl)。
+- 2026-12-21：新增 6 条（anthropic-acceptance-tests-before-code、anthropic-hard-rules-to-enforcement、addy-stop-hook-checks-before-done、dotey-distill-session-to-skill、cc-first-principles-checked-facts、kz-3d-workflow-setup-before-build），另给 kz-retro-to-rules、anthropic-review-md-calibration 各加 1 个官方变体，后者并补 3 条坑点；库里共 91 条。本周没有 added 晚于 2026-12-14 的手动收录。
+- 2026-12-21 已读：Anthropic《Rethinking Claude Code best practices》（Lydia Hallie，2026-12-16）全文及其中全部示例 prompt、@ClaudeDevs 发布帖按相关度前 25 条回复；Addy Osmani Stop hook 帖全文及按相关度前 25 条回复、Addy《Testing for coding agents》X 长文全文、Addy《How I use Claude Code to build apps》X 长文（巡查时误以为其中 prompt 在图片里；复核时从 X 长文的正文代码块里读到了全部 10 段 prompt 原文，见下一条）；宝玉「长会话经验沉淀成 Skill」问答帖全文及两页回复（相关度、最新各 25 条）；卡兹克《圆明园完整工作流》X 长文全文及按相关度前 25 条回复、卡兹克《5 种多模态玩法》长文、本周卡兹克全部帖子；宝玉本周帖子；@poteto「shift left」帖、按相关度前 25 条回复和前 25 条引用；@ClaudeDevs 介绍 Decagon 自审 skill 的帖子及前 25 条回复（skill 内容在视频里）；sorrycc/skills 本周新增的 first-principles、review-like-cc 和 eval-skill 的 SKILL.md；claude.dev/blog 列表（本周只有 rethinking 一篇新文）；Simon Willison 博客 12-14 至 12-20 全部条目；Hamel Husain 12-17《Lies, Damned Lies, and AI Benchmarks》；OpenAI 开发者博客列表；mattpocock/skills、addyosmani/agent-skills、anthropics/claude-plugins-official 本周提交记录；GitHub 按 topic 搜索本周有更新的 skills 仓库。
+- 2026-12-21 读不到或没收：Addy《How I use Claude Code to build apps》里的 prompt（在图片中）；Decagon 工程师 Amy 的自审 skill（只在视频里）；@poteto「shift left」（只有两个词，回复和引用里多数是玩笑或转述解释，没有可复制的完整 prompt）；karpathy、mattpocockuk、chenchengpro 本周没有匹配到相关帖子；GitHub API 触发限流，改用各仓库的 commits.atom 看提交记录；anthropics/skills 本周无提交。
+- 2026-12-21 复核补收：重新读取 Addy Osmani《How I use Claude Code to build apps》（X 长文，约 1.1 万收藏）的正文代码块，共 10 段 prompt 原文，并按相关度读了回复区前 25 条。新增 3 条：addy-notes-md-survive-compaction（长任务维护 NOTES.md，压缩后回去读）、addy-reproducible-findings-only（每个发现交给新 agent 反驳，只输出能复现的）、addy-artifact-sliders-taste-decisions（品味问题做成带滑块的 artifact）；TLA+ 那一段作为变体补进 poteto-delusional-prompts。未单独收：开场的游戏需求段（与 anthropic-be-ambitious-scope、poteto-delusional-prompts 同思路）、「结账慢」和「10 倍提速」两段（与已有性能/妄想式条目相近）、夜间 /schedule 巡检（绑定具体游戏）、/goal 竞速条件（与 cc-overnight-goal 相近）、项目协调者的打断规则（偏 Projects 配置）。库里共 94 条。

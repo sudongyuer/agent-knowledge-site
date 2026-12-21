@@ -12,6 +12,7 @@ additional_sources:
 - https://code.claude.com/docs/en/best-practices
 variants:
 - '@a_shimanski：读 Claude Code 的 ~/.claude/history.jsonl，找出你反复提的要求，写成 CLAUDE.md 规则（2026-12-14 加入）'
+- Anthropic《Rethinking Claude Code best practices》（2026-12-16）：翻最近 50 个已合并 PR 的审查评论和回滚，找出现至少两次的问题，优先提议测试或 lint，不行再加一行 REVIEW.md（2026-12-21 加入）
 status: active
 ---
 
@@ -40,6 +41,15 @@ status: active
 read ~/.claude/history.jsonl. find what i keep asking you for again and again and turn it into rules for my CLAUDE.md
 ```
 中文大意：读 ~/.claude/history.jsonl（Claude Code 在本机保存的你输入过的每条提问），找出我一遍遍向你提的要求，写成 CLAUDE.md 里的规则。作者说自己 8,256 条提问里有 70 次是「make it visually great」。和上面卡兹克版的区别：卡兹克版从 Bug、返工、回滚找根因；这版从「你自己反复唠叨什么」找该写进规则的话。来源：[@a_shimanski](https://x.com/a_shimanski/status/2131409406298398805)
+
+**变体：从 PR 审查评论和回滚里找反复出现的 bug（Anthropic 官方原文，2026-12-16）**
+```text
+I want to stop the same bugs from getting through twice. Use gh to go through the review comments and reverts on our last 50 merged PRs, and find the problems that came up in at least two of them.
+For each one that CI or REVIEW.md doesn't cover yet, propose a test or a lint rule, or one line for REVIEW.md if those can't catch it. Link the PRs, and just give me the list for now.
+```
+中文大意：我想让同样的 bug 不要漏过去两次。用 gh 翻我们最近 50 个已合并 PR 的审查评论和回滚，找出在至少两个 PR 里出现过的问题。对其中 CI 或 REVIEW.md 还没覆盖的，提议一个测试或一条 lint 规则；这些都抓不到的，就提议给 REVIEW.md 加一行。附上相关 PR 链接，现在只给我清单。
+
+和卡兹克版的区别：卡兹克版复盘一段时间的 Bug、返工、回滚，找共同根因；这版限定在 PR 审查评论和回滚，门槛是「至少出现两次」，并且明确优先做成测试或 lint。官方说明这条要在自己电脑上跑，因为云端会话里 gh pr 用不了。来源：[Anthropic：Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
 
 ## 已知坑 & 评论区改进
 - 分类：“把返工分成需求没说清、验收标准缺失、接口约束被忽略等类型，再把高频问题固化成检查项。否则 Agent 每次都能很快填坑，团队却一直在为同一个坑付费。”—— [@MikeyMengy3nq](https://x.com/MikeyMengy3nq/status/2122638817102635473)

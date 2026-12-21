@@ -758,3 +758,19 @@ from:Kubai087 (999 OR Prompt OR 提示词)
 
 - 本周 X 上大量「Anthropic 内部清理 prompt」「89% 省钱」类帖子，多是把官方数字套在自制长 prompt 上，只收官方原文和可读到全文的短版本（@StalwartCoder）。
 - GPT-6.3 Astra 发布周，卡兹克、宝玉等中文账号以模型演示为主，没有新的可复制编码 prompt。
+
+## 2026-12-21 巡查新增
+
+### Addy Osmani 的 X 帖与 X 长文（@addyosmani）
+
+- 链接：[https://x.com/addyosmani](https://x.com/addyosmani)；长文示例：[How I use Claude Code to build apps](https://x.com/addyosmani/article/2132737146096353512)、[Testing for coding agents](https://x.com/addyosmani/status/2133821323004760171)
+- 类型：x_account　领域：coding_agent　建议频率：weekly
+- 为什么值得看：Addy 现在在 Anthropic Claude Code 团队，常发可直接粘贴的短 prompt 和讲验证、测试的长文；已收录 addy-stop-hook-checks-before-done。仓库 addyosmani/agent-skills 已在「常看」里，这里补的是他的 X。
+- 怎么巡查：每周看 from:addyosmani 的帖子和 X 长文；长文里的 prompt 看起来像图片，但 X 长文正文里常带代码块原文：用 get_posts_by_ids 取 article，读 article.entities.code 和 article.plain_text，别只看截图就判定读不到。
+- 质量信号：Stop hook 帖约 1.2 千赞、1.8 千收藏；《Testing for coding agents》约 6 千收藏；《How I use Claude Code to build apps》约 1.1 万收藏。
+
+### 本周巡查备注（2026-12-21）
+
+- 本周主线是 Anthropic 12-16/17 发布的《Rethinking Claude Code best practices》：重点从 prompt 转到配置（auto mode、deny 规则、Stop hook、CI、新会话审查）。X 上大量二手解读帖，只收官方原文。
+- 卡兹克本周以 3D 复原作品和多模态玩法为主，只有圆明园工作流长文里有可复制 prompt。
+
