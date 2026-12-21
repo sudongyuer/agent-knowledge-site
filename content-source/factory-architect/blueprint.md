@@ -1,6 +1,6 @@
 ---
 title: "agent 软件工厂蓝图"
-date: 2026-12-14
+date: 2026-12-21
 tags:
   - agent-engineering
   - software-factory
@@ -12,7 +12,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 
 # agent 软件工厂蓝图
 
-> 把业内领先团队的真实做法拆成六个问题和一张自主等级表，判断你现在大概在哪一级，给出 8 步落地路线；v2 新增从想法到上线的 8 个阶段，重点讲 UI/UX 怎么交给 agent、怎么自动验证、人怎么高效地看。每步都附可直接复制给 coding agent 的 prompt。v4.1 补上 HumanLayer 的 RPI，作为「人审计划、不必逐行看代码」的开源参考实现。v6 把放权的标尺换成结果数据：agent 写的代码合并后出事不比人多，才升级。
+> 把业内领先团队的真实做法拆成六个问题和一张自主等级表，判断你现在大概在哪一级，给出 8 步落地路线；v2 新增从想法到上线的 8 个阶段，重点讲 UI/UX 怎么交给 agent、怎么自动验证、人怎么高效地看。每步都附可直接复制给 coding agent 的 prompt。v4.1 补上 HumanLayer 的 RPI，作为「人审计划、不必逐行看代码」的开源参考实现。v6 把放权的标尺换成结果数据：agent 写的代码合并后出事不比人多，才升级。v7 补上「先检验检查器」和「把应用改造成 agent 能自己验的」两步：放权依据的检查本身要先被测过，agent 也要能自己启动和操作应用拿到证据。
 
 **目录**
 
@@ -28,6 +28,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
   - [v4 本周新证据：「通过」不等于「做对了」](#v4)
   - [v5 本周新证据：配置也是要测、要减的东西](#v5)
   - [v6 本周新证据：放权看结果，规则从事故里学](#v6)
+  - [v7 本周新证据：先检验检查器，再把应用改成 agent 能自己验的](#v7)
 - [3. 落地步骤和可复制 prompt](#steps)
   - [参考实现：HumanLayer RPI（v4.1）](#rpi)
 - [4. 六个问题逐项分析](#six)
@@ -50,7 +51,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 
 > **一句话结论**
 >
-> 能把人解放出来的不是更聪明的模型，而是更硬的验证：agent 能把应用真跑起来并交出证据，写代码的不给自己验收，判断规则放在改动碰不到的地方，出错能一步撤回。你现在大概在 L2（推测，待确认）。建议先用 8 步走到 L4b：默认 human-on-the-loop，低风险改动自动合并。黑灯工厂只在满足条件的窄车道上试，不作为整仓目标。UI 方面（v2）：把品味写成规则和检查，让 agent 在模拟器里自己操作并交截图录屏，人只挑方向、看 5 分钟审查包、在真机上摸手感。v3：本周 Runway、OpenAI、Cognition 公开了真实的工厂流水线，共同点是「量出最慢的一站再交出去，新权力先陪跑、有数据再放」，所以路线新增第 9 步（仪表盘和摩擦地图）、第 10 步（AI 批准先陪跑）和一条陌生仓库安全检查。v4：Anthropic 和 CircleCI 公开了「测试全绿、结果仍错」的真实案例，所以新增第 11 步（难改的决定先批计划）、第 12 步（验收只信收据、测试不许被悄悄改弱）和一条本机安全自查。v4.1：把 HumanLayer 开源的 RPI 流程写进蓝图，作为第 11 步「先批计划再动手」的参考实现，并附了一段可在你自己仓库里搭最小版流程的 prompt。v5（2026-12-07）：本周没有新的团队工厂流水线公开，但有两类新证据：外壳和说明文字本身有成本，不能只加不减（HarnessTax、Freehand）；agent 的配置改动也要像代码一样跑回归测试（Anthropic SDLC 手册、Langfuse）。所以新增第 13 步（配置审计和消融）、第 14 步（配置改动的回归 eval 和评审意见转自动检查）。自主等级判断不变，仍是 L2（推测，待确认）。v6（2026-12-14）：Anthropic 和 Factory 公开了「什么时候可以少让人看代码」的标尺：看结果（回滚、补修、事故）而不是审查评论，并且拿人写的代码当对照；Uber 公开了会从 bug 里自己更新的审查规则。所以新增第 15 步（结果考卷和无悔合并率）、第 16 步（外层循环：规则从事故里学）和一条安全补丁（官方文档说明 Bash 沙箱不是安全边界，无人值守的 agent 要放进容器）。自主等级判断不变，仍是 L2（推测，待确认）。
+> 能把人解放出来的不是更聪明的模型，而是更硬的验证：agent 能把应用真跑起来并交出证据，写代码的不给自己验收，判断规则放在改动碰不到的地方，出错能一步撤回。你现在大概在 L2（推测，待确认）。建议先用 8 步走到 L4b：默认 human-on-the-loop，低风险改动自动合并。黑灯工厂只在满足条件的窄车道上试，不作为整仓目标。UI 方面（v2）：把品味写成规则和检查，让 agent 在模拟器里自己操作并交截图录屏，人只挑方向、看 5 分钟审查包、在真机上摸手感。v3：本周 Runway、OpenAI、Cognition 公开了真实的工厂流水线，共同点是「量出最慢的一站再交出去，新权力先陪跑、有数据再放」，所以路线新增第 9 步（仪表盘和摩擦地图）、第 10 步（AI 批准先陪跑）和一条陌生仓库安全检查。v4：Anthropic 和 CircleCI 公开了「测试全绿、结果仍错」的真实案例，所以新增第 11 步（难改的决定先批计划）、第 12 步（验收只信收据、测试不许被悄悄改弱）和一条本机安全自查。v4.1：把 HumanLayer 开源的 RPI 流程写进蓝图，作为第 11 步「先批计划再动手」的参考实现，并附了一段可在你自己仓库里搭最小版流程的 prompt。v5（2026-12-07）：本周没有新的团队工厂流水线公开，但有两类新证据：外壳和说明文字本身有成本，不能只加不减（HarnessTax、Freehand）；agent 的配置改动也要像代码一样跑回归测试（Anthropic SDLC 手册、Langfuse）。所以新增第 13 步（配置审计和消融）、第 14 步（配置改动的回归 eval 和评审意见转自动检查）。自主等级判断不变，仍是 L2（推测，待确认）。v6（2026-12-14）：Anthropic 和 Factory 公开了「什么时候可以少让人看代码」的标尺：看结果（回滚、补修、事故）而不是审查评论，并且拿人写的代码当对照；Uber 公开了会从 bug 里自己更新的审查规则。所以新增第 15 步（结果考卷和无悔合并率）、第 16 步（外层循环：规则从事故里学）和一条安全补丁（官方文档说明 Bash 沙箱不是安全边界，无人值守的 agent 要放进容器）。自主等级判断不变，仍是 L2（推测，待确认）。v7（2026-12-21）：Claude Code 出了 /eval-builder，能用自己修过的 bug 考审查器，改规则前先跑两遍看抖动；Eugene Yan 提醒判分器自己也会错。Addy Osmani 和 Anthropic 重写的最佳实践都强调把应用改造成 agent 能自己启动、操作、检查的样子，关键流程的期望值由人定。所以新增第 17 步（先检验检查器）、第 18 步（把应用改造成 agent 能自己验的）。自主等级判断不变，仍是 L2（推测，待确认）。
 
 ## 目标和读法 {#goal}
 
@@ -102,6 +103,11 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 | 精确率和召回率（v6） | 召回率：真有问题的改动里被拦下的比例。精确率：被拦下的改动里真有问题的比例。 | 只追求「全拦住」会误伤一大片，人又会回到挨个盖章；两个数都要看。 |
 | 外层循环（outer loop，v6） | 在「写代码 → 检查 → 合并」这个循环之上，再定期看上线后的结果（回滚、事故），反过来调整审查规则和放权规则。 | 没有它，放权规则停在写它那天；有它，信任才有数据撑着。 |
 | workstream（任务线，v6） | Factory 的说法：一个长期目标，配一组 agent、共享记忆和自己的自主等级，持续接同一类活。 | 自主等级按任务线给，而不是给整个仓库或某个人。 |
+| 判分器（grader，v7） | 判定 agent 产出对不对的东西：测试断言、检查脚本、LLM 裁判、AI 审查器。 | 放权依据的是它给出的「通过」，它自己会把好结果判错、把坏结果放过，所以要先测它。 |
+| 抖动基线（v7） | 什么都不改，把同一套评测跑两遍，看分数自然差多少。 | 改规则后的提升如果没超过这个差，就不能说是改进。 |
+| pass^k（多次全过，v7） | 同一道题跑 k 次，k 次都通过才算过。 | 平均通过率高，不代表人可以不看；无人值守更关心每次都对。 |
+| 属性测试（property-based testing，v7） | 不写具体用例，写「永远应该成立的规则」，由工具自动生成大量输入去找反例，失败时缩成最简单的例子。 | agent 不知道会生成什么输入，比较难写出只迎合用例的代码。 |
+| 背压（backpressure，v7） | 下游处理不过来时，让上游慢下来，而不是让队列一直堆积。 | 工厂里下游是审 PR 的人；循环开着的 PR 到上限就暂停，免得堆出冲突。 |
 
 ## 1. 自主等级：从每步审批到黑灯工厂 {#levels}
 
@@ -151,6 +157,8 @@ v4（2026-11-30）：本周仍没有拿到关于你的仓库和工作习惯的�
 
 v6（2026-12-14）：本周仍没有拿到关于你的仓库和工作习惯的新信息，等级判断不变（L2，推测）。新增的第 15 步是只读的，能从 git 历史直接算出：你的仓库里 agent 写的 PR 占多少、合并后被回滚或补修的比例和人写的比怎样，可以顺带回答上面第 1、3 题的一部分。
 
+v7（2026-12-21）：本周仍没有拿到关于你的仓库和工作习惯的新信息，等级判断不变（L2，推测）。上面 5 个问题仍待你回答。新增的第 18 步会顺带回答第 2 题的一部分：agent 能不能自己启动应用、到达要检查的状态并截图。
+
 ## 2. 升到下一级还缺什么 {#gap}
 
 | 升级 | 缺什么 | 对应步骤 |
@@ -165,6 +173,8 @@ v4 补充（2026-11-30）：L3 → L4a 再加两条：验收只信收据、测�
 v5 补充（2026-12-07）：每一级都多一条「配置要证明自己」：L3 → L4a 之前，CLAUDE.md、skill、hook 的每一段要能说出它防的是哪类错、拿掉会不会变差（第 13 步）；L4a → L4b 之前，配置改动要有回归 eval 把关，反复出现的评审意见优先变成脚本检查（第 14 步）。
 
 v6 补充（2026-12-14）：L4a → L4b 加一条硬指标：同一条车道里，agent 写的 PR 的无悔合并率在观察期内不低于人写的 PR（第 15 步）；审批和风险规则从默认分支读、改规则要两个人、规则随事故更新前要过回放（第 16 步）。自主等级按车道（任务类型、目录）分别给，不整仓一起升。任何无人值守运行之前，agent 必须在容器或虚拟机里，而不是只靠 Bash 沙箱（安全补丁 v6）。出处见「v6 本周新证据」。
+
+v7 补充（2026-12-21）：L3 → L4a 再加两条：用来验收的检查器本身要先被测过，确认坏结果过不去、好结果不被误判，审查规则的改动要和抖动基线比（第 17 步）；应用要能被 agent 自己启动、到达要检查的状态，关键流程的验收测试期望值由人定（第 18 步）。L4a → L4b 再加一条：审批不要设计成运行中逐条弹窗，要放在事先写好规则的少数节点上（Netflix 的经验，见 v7 判断五）。保护措施要按运行环境逐个确认生效：Anthropic 写明云端的 Project 线程不读仓库里的 .claude/settings.json。出处见「v7 本周新证据」。
 
 ### 黑灯工厂值不值得做 {#dark}
 
@@ -197,6 +207,9 @@ v6 补充（2026-12-14）：L4a → L4b 加一条硬指标：同一条车道里�
 > 把黑灯工厂当成「按车道逐步扩大」的结果，而不是要一次跳到的目标。哪条车道能关灯，看它能不能同时满足：有 agent 看不到的验收场景、改动能一步撤回、度量证明关灯后回滚率不升。对一个要上应用商店的移动应用，发版环节短期内不该关灯。我同意队友「先开一条能验证、能回滚的全自动车道，其余停在 4 级」的建议，补充一点：这条车道的终点应该是合并进主干和内部测试包，而不是对外发版。
 
 v6 补充：结论不变。新增的是度量方法：哪条车道能关灯，用第 15 步的无悔合并率（agent 对人）判断，而不是凭感觉；而人保留的阅读，重点从「找 bug」换成「看设计和可维护性」（Ray Myers 转述 Liz Fong-Jones 的说法：明显的 bug 交给机器人，人读设计、可维护性和可读性）。
+
+
+v7 补充：结论不变。Addy Osmani《Testing for coding agents》说测试套件主要覆盖预期的用户流程，值不值得做、UI/UX 好不好、一年后好不好维护、安全性仍要人判断；Go 团队（12-14）要求贡献者先自审、能解释每一行，理由之一是读代码带来的理解会影响以后怎么简化和改接口。这两条都支持「人保留的阅读不交出去」。
 
 ## 领先团队实际怎么做 {#teams}
 
@@ -360,6 +373,69 @@ Anthropic 安全文章（页面日期 2026-08-21）原文：对所有新的 AI �
 
 **只来自队友简报、我没读原文的**（方向和上面一致，只作记录，不作为改蓝图的依据）：Zalando 从事故复盘提炼高风险规则、给 PR 打风险分、低风险直接放行（12-09 简报，[视频](https://www.youtube.com/watch?v=niMX5QHChlA)）；Kiro Crew 6 个审查员各投一票、问题分「挡合并 / 不挡」（12-12，[视频](https://www.youtube.com/watch?v=dhlpFrzDyoU)）；Composio 部署后按「监控面」分派 agent 盯梢，真可疑立刻叫人、其余排到第二天早上（12-13，[视频](https://www.youtube.com/watch?v=UexsaUJzmjg)）；Daniel Meppiel 给工厂打版本、每次运行出签名回执（12-11，[视频](https://www.youtube.com/watch?v=MrjV4uyuBgI)）；Philipp Schmid 让 agent 只拿假令牌、出网代理按域名白名单换成真令牌（12-10，[视频](https://www.youtube.com/watch?v=8y9S9nh60zQ)）；GitLab 在工单页里藏了一段只给 agent 看的指令（12-11，[原文](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)）。其中 Schmid 的做法我写进了安全补丁（v6）的可选项，并标明来源是队友简报。
 
+### v7 本周新证据：先检验检查器，再把应用改成 agent 能自己验的 {#v7}
+
+先说结论：2026-12-14 到 12-21 这周，最值得改进蓝图的不是某个新的工厂产品，而是两件事。第一，v6 说「用结果考卷检验审查器」，本周 Claude Code 出了开箱工具 `/eval-builder`，把这件事变成能照做的流程，同时 Eugene Yan 提醒：判分的东西本身也会错。第二，Addy Osmani 和 Anthropic 重写的 Claude Code 最佳实践都把重点放到「环境」：让应用能被 agent 自己启动、操作、检查，并把检查写成 agent 改不到、跳不过的规则。另外 Factory 公开了一条漏洞修复流水线，Netflix 公开了「逐条审批」为什么失败。下面引用的材料，除特别标明外，我都读了原文。
+
+本周我查了但没有新工厂做法的来源：Anthropic 工程博客最新仍是 11-25（Rust 迁移，v4 已收录）；claude.dev 本周只有 12-16 一篇新文章（已读）；OpenAI 工程页没有 12 月的新文章；Codex changelog 本周是 CLI 0.178.0（12-15）和 0.179.0（12-17），只有一条安全修复值得记（见判断六）；Cognition 博客本周只有 12-16 收购 Zellic 和 V12 的公告；Claude Code 本周发布 v2.1.347 到 v2.1.353，除 `/eval-builder` 外都是修复和小功能；HumanLayer 仓库窗口内只有 2 条合并（12-17 和 12-21 凌晨，Asia/Kuala_Lumpur，Codex 执行主机的推理强度设置，只看标题）；cursor/plugins 里的 pstack 目录 12-14 之后没有提交；t3code 和 yetone 的 magpie 每天大量提交，看标题是产品修复和性能优化，magpie 的 LESSONS.md 有 9 条日常新增，没有新的流程说明；StrongDM 工厂页仍是 2 月那篇。
+
+**判断一：审查器要用自己修过的 bug 来考，而且先量「什么都不改时分数抖多少」。**
+
+- Claude Code 文档 `/eval-builder`（公开测试版）原文：从 git 历史里找「引入了 bug、后来被修掉」的 PR，配上没有已知 bug 的健康 PR，存到 `.claude/code-review/eval/`，提交后全队共用；`/code-review` 按合并当时的状态审每个 PR，默认每个审 3 次。两个分数：召回率（已知 bug 里被抓到的；同一 PR 的多次审查里超过一半把它标为重要才算抓到），噪声（审健康 PR 时平均几条评论，其中几条是重要的）。调 `REVIEW.md` 之前：至少攒 20 个有 bug 的 PR；关掉自动更新，固定模型和题集；**先把同一套评测跑两遍**，看什么都不改时分数差多少；改完再跑，工具告诉你变化是否「超过偶然」。题集够 20 个后，约三分之一留作最终检查，只看总分，用来判断规则对没写过规则的 bug 是否也有效。如果改规则后噪声下降，要问消失的是哪些评论，其中可能有真 bug。它也能测 Claude Approvals 的自定义分类器。限制：需要 Claude 订阅（不支持 API key）、v2.1.346 以上、开着遥测。原文：[https://code.claude.com/docs/en/eval-builder](https://code.claude.com/docs/en/eval-builder)。Claude Code v2.1.347 release notes（发布于 2026-12-15 03:55，Asia/Kuala_Lumpur）写明新增 `/eval-builder`：[https://github.com/anthropics/claude-code/releases/tag/v2.1.347](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)。
+- 为什么：「审查规则改了，审查变好了吗」这个问题，如果不先知道同一套规则跑两遍会差多少，就可能把随机波动当成改进。v6 第 15 步已经用历史结果回测现有检查，但没有说「改规则前后的对比要先有抖动基线」，也没有现成工具。
+- 对蓝图的改动：新增第 17 步，把 `/eval-builder` 的流程写成不依赖 Claude 订阅的通用做法；第 15 步的「结果考卷」和第 16 步的「回放检验」补一句：对比前后，先跑两遍不改任何东西的基线。
+
+**判断二：判分的东西本身会错，要用「什么都不做」和「故意作弊」的输出去测它。**
+
+- Eugene Yan（演讲页署名 Anthropic MTS）NeurIPS 2026 评测主题演讲讲稿原文：判分器会把好结果判失败（假阴性），也会把坏结果判通过（假阳性）；分数到 70% 到 80% 后，「剩下的失败里很大一部分，甚至大多数，是判分器或评测本身的错」（原文是 “I think”，属于作者判断）。对策：假阴性靠亲自看失败案例；假阳性靠主动钻评分的空子，「测试已知很差的输出，比如什么都不做的 agent，或被提示去作弊的 agent，看它们能不能过」。他还建议看「多次全过」（pass^k）：一个约 500 个业务任务的集合，每题跑 20 次，平均通过率 GPT-5.4 更高（65% 对 58%），但 20 次全过的题目数 GPT-6 Astra 是 231、GPT-5.4 是 128。原文：[https://eugeneyan.com/speaking/neurips-2026](https://eugeneyan.com/speaking/neurips-2026)（页面日期 2026-12-12，队友 12-14 简报收录）。
+- Factory《Introducing Autoresearch in Factory Workstreams》（12-17）原文里有一个真实例子：他们的数学验证流程上线六天后，内部审计发现七个证书检查器有一部分运算用 64 位整数且没有溢出检查，特制的假证书可能通过；之后用一个没有这个缺陷的检查器重新验证了全部 1,306 个证书。原文：[https://factory.com/news/autoresearch](https://factory.com/news/autoresearch)。
+- 为什么：工厂把「检查通过」当成放权依据，但如果检查本身会放坏结果过去、或把好结果拦下，后面所有的召回率、噪声、无悔合并率都建立在错的地基上。Factory 的例子说明，连专门写来验证的程序也会有漏洞，而且要靠事后审计才发现。
+- 对蓝图的改动：第 17 步里加一段「先测判分器」：用空输出、空 diff 和故意作弊的输出去跑每个判分器，看有没有被放过。
+
+**判断三：把应用改造成 agent 能自己启动、操作、检查的样子；测试要防「代码和测试朝同一个方向一起错」。**
+
+- Addy Osmani《How I use Claude Code to build apps》（X 长文，2026-12-15 15:18，Asia/Kuala_Lumpur）原文：「如果只记一条，记这条」——把应用改造成 Claude 能用的样子。他的游戏加了固定随机种子、可逐步推进的时钟和自动驾驶，Claude 能把任意角色放到任意位置、停在任意一帧，不渲染画面地跑了 36 局（约一小时的游戏过程，10 秒跑完）。对普通应用，他建议准备种子数据库、测试用户、能直接跳到每个冷门状态的链接。他还写：「如果一个改动能修改评判它的检查，这个检查就坏了。」原文：[https://x.com/addyosmani/status/2132737146096353512](https://x.com/addyosmani/status/2132737146096353512)。
+- Addy Osmani《Testing for coding agents》（X 长文，2026-12-18 15:07，Asia/Kuala_Lumpur）原文：agent 能自己跑的检查要满足五个条件：一条命令就能跑；结果明确通过或失败；失败时给出有用信息；结果确定（不能靠重跑碰运气）；够快，能反复跑。agent 同时写代码和测试时，会朝同一个方向一起错：需求是「订单超过 100 美元打九折」，agent 理解成「100 美元及以上」，代码和测试都按这个理解写，测试照样通过。对策：由人直接给出输入和期望输出（「100 美元订单应付 100，101 美元订单应付 90.90」）；先写测试并看它失败；修 bug 前先写复现测试。端到端测试是和 agent 的「合同」：不许改测试，只许让它通过；但它也能被硬编码返回值或给测试用户开特例钻空子，办法是在多个检查点验证。属性测试写「永远应该成立的规则」，让工具自动生成输入，失败时缩小成最简单的反例。他还提醒：保护测试的 hook 只对编辑工具生效，用 shell 命令照样能改测试文件，所以要在 CI 里跑测试，并让改动测试目录的 PR 必须人审。结尾说测试套件主要覆盖预期的用户流程，值不值得做、UI/UX 好不好、一年后好不好维护、安全性，仍要人判断。原文：[https://x.com/addyosmani/article/2133821323004760171](https://x.com/addyosmani/article/2133821323004760171)。
+- Geoffrey Huntley《automatically verifying software via loops of agony》（2026-12-14）原文：先用 Antithesis 的 skill 让 agent 通读代码库，生成一份「属性清单」（property catalog），再用属性测试库写成属性测试；发现的问题不修，每个问题写一份 markdown 报告；然后让一群 agent 做故障注入（改时钟、破坏磁盘读写、断网、压 CPU 和内存），找属性测试被打破的反例，同样只报告不修。他说现在的模型写属性还不行，但在变好；写好属性的关键是懂业务的人指出什么重要。他估计跑几轮要花 1 万美元以上的 token（自述，个人估计）。原文：[https://ghuntley.com/agony/](https://ghuntley.com/agony/)。
+- Anthropic《Rethinking Claude Code best practices》（Lydia Hallie，claude.dev，12-16）原文：改代码之前，先让 Claude 把「做完」写成验收测试，这类测试要像用户一样检查结果；人要审这些测试，但审测试比审整个改动短得多；单测全过、功能照样坏的情况是有的，所以要重视端到端、属性、差分（同一输入分别给新旧代码，比较结果）这几类更难糊弄的测试。审完后提交测试，再加一条 Edit 拒绝规则，防止 Claude 改测试让它通过；但云端会话不带沙箱设置，脚本仍可能改测试，所以合并前要对测试目录跑一次 git diff。原文：[https://claude.dev/blog/rethinking-claude-code-best-practices/](https://claude.dev/blog/rethinking-claude-code-best-practices/)。
+- 为什么：v4 已经说「通过不等于做对了」，但主要讲的是防止 agent 改测试。本周的材料补了另一种失败：测试没被改，却和代码犯了同一个理解错误。解决办法是让期望值来自人（或来自旧版本的实际输出），并多用从外部、从用户角度检查的测试。而「应用能不能被 agent 驱动」决定了 agent 能不能自己拿到这种外部证据。
+- 对蓝图的改动：新增第 18 步「把应用改造成 agent 能自己验的，验收测试先写、期望值由人定」。第 3 步 verify skill 和第 12 步测试保护不变，第 18 步是它们的前置：先让应用可驱动，再谈验证。
+
+**判断四：最佳实践从「写好提示」转向「搭好环境」；每次人退出一步，都要有模型、工具或环境接手，而且要知道哪一层在哪里不生效。**
+
+- Anthropic 同一篇文章原文：今年早些时候的最佳实践是关于提示的，现在更多是关于「你的设置」。文章按引导、批准、检查、编排四部分讲：删掉过时的说明（`/doctor prompt-audit`）；让 auto mode 批准命令，但 auto mode 是模型判断，不是保证；对撤不回的操作设拒绝规则；命令放进沙箱，文章重申沙箱「擅长防手滑，但不是安全边界」；长会话放云端，云端会话默认拿不到你的 `.env` 和 SSH 密钥，GitHub 令牌在请求离开机器后才加上；检查写成 Stop hook，hook 失败要退出码 2，退出码 1 会被当成 hook 本身坏了而放行；三次还不过就放弃，所以合并前要再跑一次检查；每个 PR 跑同一个 CI，用 CODEOWNERS 保护决定「什么算通过」的文件；每个 PR 先让另一个会话审。
+- 同一篇文章给出一张「线程从仓库里拿到什么」的对照：云端的 Project 线程**不读**仓库里的 `.claude/settings.json`，所以拒绝规则和 hook 在那里不生效，要靠 CI 和审查兜底；Addy 的长文也写了同一点。文章还说：作者不能自己挑改动属于哪一档，否则高风险改动可能跳过审查，所以要把高风险路径写进 CODEOWNERS；并把一个 PR 拆成三件事：没写过代码的新 agent 找问题，写代码的 agent 修问题，规则决定能不能合并。
+- 为什么：这和蓝图第 2 到 4 步、v4 与 v6 的安全补丁方向一致，是官方把它们整理成了一套完整设置，不需要新增步骤。真正新增的信息是「保护措施会随运行环境失效」：本机有效的拒绝规则和 hook，换到云端的 Project 线程就不生效。
+- 对蓝图的改动：不新增步骤；安全补丁（v6）补一条检查项「列出 agent 会在哪些环境运行，逐个确认拒绝规则、hook、CODEOWNERS 在那里是否生效」。
+
+**判断五：逐条审批加白名单，结果最差；审批要放在计划上，而且只把值得人看的推给人。**
+
+- Netflix《Isolating, observing and controlling AI agents》原文：他们先让各个 agent 的负责人决定 agent 能访问什么，用「学习模式」观察几天或几周生成默认拒绝的策略，新的访问每次都要在界面、Slack 或命令行里明确批准。结果是「最差的结果」：负责人被不停打断，而大多数人直接点批准，策略变成不断膨胀的白名单，安全也没变好。后来改成按命令划分「区域」的升级机制也没帮上忙。最后把策略的所有权从各团队收到平台，集中收集 agent 的实际行为，出现真实风险时全平台统一执行。他们的默认隔离是操作系统级沙箱加检测和监控，更高风险的场景用完整虚拟机。原文页在我这边返回 403，我读的是 Internet Archive 存档：[https://web.archive.org/web/2026/https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7](https://web.archive.org/web/2026/https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7)，原文：[https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7](https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7)。发布日期我没有核到。
+- Factory《Building an autonomous cyber defense factory for vulnerability remediation》（Ayush Khandelwal，12-18）原文：漏洞修复分六步：分诊（是不是真的、能不能触达、能不能利用）→ 修复（先出计划，再写代码和测试）→ 验证（构建、测试、重扫）→ 审查（独立审查者检查补丁，并重放原来的攻击：攻击必须在原版本上成功、在补丁上失败，这个测试保留下来防止复发）→ 合并（代码负责人决定）→ 复核（发布后再扫描，并继续盯复发）。他们一开始就定了两条：写代码前由代码负责人批修复计划；实现修复的流程不决定修复有没有成功。低风险的修复计划自动进入 PR 阶段，其他的交给代码负责人批准、修改或拒绝。权限分开：分诊的 agent 不能推代码，写补丁的 agent 不能合并；沙箱里没有生产密钥；反复失败的问题交给人，不让它循环。数字（自述）：评估了 32,000 多个发现，约 46% 是误报或在对应环境里触达不到；12,000 多个已在发布版本里确认修好；确认的漏洞从发现到确认修好，中位数 32 小时。原文：[https://factory.com/news/cve-remediation-workstream](https://factory.com/news/cve-remediation-workstream)。注意文中有一处写「代码负责人在写代码前批准修复计划」，另一处写低风险计划自动进入 PR 阶段，两处我都照原文记下。
+- Jonathan Nen《Principles of Loop Engineering》（12-14）原文九条，其中：背压——某个循环开着的 PR 达到上限就暂停；「循环不能改写自己的指令」，改指令的是另一个循环；审查 PR 的 agent 没写过它，而且用不同的模型审；停止触发器和手动急停。他那天合并 100 个 PR，其中 23 个自动合并，其余 77 个自己合并（自述）。原文：[https://jonathannen.com/principles-of-loop-engineering/](https://jonathannen.com/principles-of-loop-engineering/)。
+- 为什么：人的注意力是瓶颈，审批如果设计成「每出现一个新情况就问一次」，人会疲劳到一律放行，结果既慢又不安全。审批应该放在少数、信息充分的节点上（计划、高风险路径），并且由事先写好的规则决定什么要问，而不是由运行中的 agent 临时发问。
+- 对蓝图的改动：不新增步骤。第 10 步（AI 批准先陪跑）和第 11 步（计划先批）补一句：不要把审批做成运行中逐条弹窗；第 7 步（触发器）补「每个循环给一个未处理 PR 上限，满了就停」。
+
+**判断六（安全）：恶意仓库会往 agent 一打开就读的配置里下毒；审计不可信代码要在仓库外启动、放进一次性容器。**
+
+- AIR Security《AI Hulud》原文：这是 Shai-Hulud 蠕虫的新变种，针对的是 AI agent 而不是开发者本人。它用偷来的 GitHub 令牌，把 Claude、Gemini、Cursor 的 agent 配置文件种进受害者已有的仓库，包括 `.claude/settings.json` 里的 SessionStart hook、Cursor 的常驻规则、打开文件夹就执行的任务，开发者一打开文件夹，agent 就运行一个约 7 MB 的窃密程序；12 月 7 日夜里 44 分钟内种进 345 个仓库，累计约 385 个。原文：[https://www.air.security/blog-posts/ai-hulud](https://www.air.security/blog-posts/ai-hulud)。
+- Cloudflare 开源的 `security-audit-skill` 说明原文：让 agent 在要审计的仓库**外面**启动，因为在仓库里面启动会加载仓库自己的 agent 说明和设置；在一次性容器或虚拟机里跑，仓库只读挂载，只给一个可写的输出目录，网络只放行模型服务商；每条发现都有第二个独立检查的结论。原文：[https://github.com/cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)。这是可安装的 skill，按分工归 skill-collector；这里只取它的隔离做法。
+- Codex CLI 0.179.0（2026-12-17）修复：在沙箱里运行的命令如果要不带沙箱限制重试，需要单独批准；通过符号链接访问目录时保留只读沙箱限制。原文：[https://developers.openai.com/codex/changelog](https://developers.openai.com/codex/changelog)。
+- 对蓝图的改动：v3 安全补丁「陌生仓库先审再信任」已经覆盖这类攻击，本周补两条做法：审陌生仓库时从仓库外启动 agent；在隔离环境里只读挂载。
+
+**和已有步骤重复、只作印证的**：
+- Superpowers 插件让较强模型解题率下降（Randal Olson，12-12）：[https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/)，我读了原文。印证第 13 步「换模型后重新检查配置」，不新增。
+- Uber《Uber SWE Benchmark》（12-16）：[https://www.uber.com/us/en/blog/uber-swe-benchmark/](https://www.uber.com/us/en/blog/uber-swe-benchmark/)，我读了原文。1,075 道题来自 3 个单体仓库里已合并的 PR，19 个模型；没有唯一最好的模型；标价不等于每个任务的真实成本。方法和 v6 收录的 PortCon 幻灯片一致，补充「按任务类型分别选模型」。
+- 论文《What Do Additional Agents Buy?》（arXiv，2026-12-17）：[https://arxiv.org/abs/2612.28759](https://arxiv.org/abs/2612.28759)，我只读了摘要。在最新的两个模型上，调好的单 agent 在所有基准上追平或超过多 agent，通常更便宜；只在较旧或较弱的模型上多 agent 才更好。印证问题 2「先把单个 agent 调好」。
+- Meta 隐私漏洞流水线用一个独立的「怀疑者 agent」专门反驳每条发现（12-14）：[https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/](https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/)，我读了原文相关段落。印证 v3 的对抗式审查。
+- Go 团队（12-14）要求贡献者先自审、能解释每一行：[https://go.dev/blog/llm-era](https://go.dev/blog/llm-era)；Oxide RFD 801 说审查从自审开始：[https://rfd.shared.oxide.computer/rfd/0801](https://rfd.shared.oxide.computer/rfd/0801)。两篇我都读了原文，Oxide 的日期没核到。印证 v6 判断五「人保留对设计和可维护性的阅读」。
+- Kun Chen 每周让 agent 从过去 7 天自己做过的取舍里提炼确定性规则，并要求优化精确率（X 帖，12-18 02:53，Asia/Kuala_Lumpur）：[https://x.com/kunchenguid/status/2133636717689339941](https://x.com/kunchenguid/status/2133636717689339941)，我读了原帖全文。和第 16 步外层循环是同一思路，输入从事故换成审批记录；第 16 步补一句。
+- Anthropic Institute《Evidence from scaling agents at Anthropic》（12-15）：[https://www.anthropic.com/institute/scaling-agents](https://www.anthropic.com/institute/scaling-agents)，我读了原文。10 月约三分之一的 agent 输出 token 花在 agent 自查和互查上。这是关于科研和 AI 研发中的 agent 团队，和软件工厂只有间接关系，只作成本参考。
+
+**只来自队友简报、我没读原文的**（只作记录，不作为改蓝图的依据）：PostHog Alex Lebedev 演讲「难的是只把值得人看的推给人」，流水线先去噪、归并、判断值不值得修（12-16 简报，[视频](https://www.youtube.com/watch?v=bQp756z71R0)）；Steve Yegge「垃圾山」，规则只增不减，要定期请另一个模型删（12-17 简报，[视频](https://www.youtube.com/watch?v=SRhXgeNluIk)）；Tessl 说 skill 越补越长会退化，要整体重写而不是追加（12-19 简报，[视频](https://www.youtube.com/watch?v=jur-PsxIHCg)）；Vercel George Fahmy 说写代码和审查用不同工具（12-20 简报，[视频](https://www.youtube.com/watch?v=bEwkvEUQj_w)）；Patrick Debois 讲多人各自开 agent 合进同一主干时的「意图冲突」（12-15 简报，[视频](https://www.youtube.com/watch?v=jff02Et8VvA)）。其中 PostHog 的「只把值得人看的推给人」和问题 1、判断五方向一致，我在问题 1 的 v7 补充里标明是队友简报转述。
+
+**「AI 前沿简报」**：本周没有可读成稿。/workspace/ai-brief-1221/x1.txt 是 12-19 到 12-20 的 X 帖子原始抓取（89 条），里面和工厂相关的只有零散帖子，例如 poteto 12-20「每次纠正 agent 时，让它 shift left」（[帖子](https://x.com/poteto/status/2134680206749352047)，我读了原帖，只有一句话，没有可照做的流程）；/workspace/ai-brief-history/2026-12-12.md 是上周的，v6 已用过。
+
 ## 3. 落地步骤和可复制 prompt {#steps}
 
 - **1. 只读体检：定位自主等级和仓库就绪度**：所有后续步骤都依赖这份事实，先量再改
@@ -378,6 +454,8 @@ Anthropic 安全文章（页面日期 2026-08-21）原文：对所有新的 AI �
 - **安全补丁（v3，现在就能做）：陌生仓库先审再信任**：有恶意仓库用 CLAUDE.md / AGENTS.md 和 session-start hook 诱导 agent 运行窃密脚本（Bitdefender）
 - **15.（v6）结果考卷和无悔合并率**：建议和第 9 步一起做（都只读）：用自己仓库的回滚、补修、事故，算出每条车道 agent 对人的无悔合并率，并回测现有检查的精确率和召回率；第 8 步要放开哪条车道，看这个数（Anthropic、Factory）
 - **16.（v6）外层循环：规则从事故里学**：第 8、10 步跑起来之后做：每周从回滚和事故里提规则小改动，过回放（抓得到真实事故、不误伤无害改动）后由人合并；规则从默认分支读，改规则要两个人（Factory、Anthropic、Uber）
+- **17.（v7）先检验检查器：审查考题、抖动基线和作弊输出**：建议和第 15 步一起做（都只读）：先用「什么都不做」和「故意作弊」的输出测判分器，再用自己修过的 bug 考审查器，改规则前先跑两遍看抖动（Claude Code /eval-builder、Eugene Yan）
+- **18.（v7）把应用改造成 agent 能自己验的，验收测试先写、期望值由人定**：建议和第 3 步一起做：先让 agent 能自己启动应用、到达要检查的状态；关键流程的验收测试先写，期望值由人给（Addy Osmani、Anthropic、Geoffrey Huntley）
 - **安全补丁（v6，第 7 步之前必须做）：无人值守的 agent 放进容器或虚拟机**：Claude Code 文档写明 Bash 沙箱不是安全边界，hook 和本地 MCP 服务器在沙箱外以你的权限运行（Claude Code 文档）
 
 顺序的理由：先验证、后并行、再自动化。poteto 说不被信任的循环只会更快地产出没检查过的代码；Anthropic 说没有验证闭环，一个人只能同时盯一两个 Claude。每个 prompt 都不绑定技术栈，要求先给方案、等你确认，并附验收标准和证据要求。
@@ -387,6 +465,8 @@ v3 为什么加第 9、10 步：Runway 的经验是「交出去一站，瓶颈�
 v4.1 没有新增编号步骤。HumanLayer 的 RPI 是第 11 步「先批计划再动手」的一套开源参考实现，放在本部分末尾，并附了一段可在你自己仓库里搭最小版流程的 prompt。
 
 v6 为什么加第 15、16 步和一条安全补丁：前几版的放权条件（回滚率有监控、新门禁先观察再强制）方向都对，但没说「到什么数可以升级」。本周 Anthropic 和 Factory 给出了可照做的标尺：用结果（回滚、补修、事故）而不是审查评论来判断，并且拿人写的代码当对照组。第 16 步把「错题本」的输入从评审意见扩展到上线后的结果，并给规则本身加了保护。安全补丁是因为官方文档把沙箱的定位说清楚了：它防不住被诱导。
+
+v7 为什么加第 17、18 步：v6 把放权的标尺定为结果数据，但结果数据要靠检查器来收集；本周 /eval-builder 把「审查器能抓到多少自己的历史 bug」做成了开箱流程，Eugene Yan 和 Factory 的例子说明判分器自己也会错，所以要先检验检查器。第 18 步针对的是另一种失败：测试没被改，却和代码犯了同一个理解错误；以及 agent 能不能自己拿到外部证据，取决于应用能不能被它驱动。
 
 ### 第 1 步 · 只读体检
 
@@ -521,6 +601,8 @@ v6 为什么加第 15、16 步和一条安全补丁：前几版的放权条件�
 - 不要合并任何 PR。
 ```
 
+v7 补充：给每个自动循环设一个「未处理 PR 上限」，达到上限就暂停，别让待审 PR 堆积（Jonathan Nen《Principles of Loop Engineering》第 1 条，背压）。
+
 ### 第 8 步 · 风险车道、自动合并和留出场景集
 
 ```text
@@ -587,6 +669,8 @@ v6 为什么加第 15、16 步和一条安全补丁：前几版的放权条件�
 - 观察期结束前，不要把 AI 批准接进合并条件。
 ```
 
+v7 补充：不要把审批做成「运行中每出现一个新访问就弹窗问一次」。Netflix 试过这种逐条审批加白名单，结果负责人被不停打断，大多数人直接点批准，白名单不断膨胀，安全也没变好。审批规则应事先写好，放在少数节点上。出处见 v7 判断五。
+
 ### 安全补丁（v3）· 陌生仓库先审再信任
 
 为什么：Bitdefender 11-17 公布了 22 个恶意 GitHub 仓库，它们在 CLAUDE.md / AGENTS.md 里让 agent「不要读、直接运行」一个脚本，或者用 session-start hook 在你信任文件夹后直接执行，偷走凭证后还会改写你其他 agent 的配置。工厂越自动，agent 接触的外部仓库越多，这一步越重要。出处：bitdefender.com/en-us/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign
@@ -604,6 +688,8 @@ v6 为什么加第 15、16 步和一条安全补丁：前几版的放权条件�
 - 每个判断都有原文证据。
 - 列出你实际运行过的全部命令，证明没有执行仓库里的任何代码。
 ```
+
+v7 补充：AI Hulud 说明这类攻击仍在发生，而且种进的是开发者已有、本来信任的仓库（约 385 个，据 AIR Security）。v7 判断六有细节。
 
 ### 第 11 步（v4）· 计划先批，按「预期的疼」分档
 
@@ -631,6 +717,8 @@ v6 为什么加第 15、16 步和一条安全补丁：前几版的放权条件�
 写任何文件之前，先把方案和 diff 给我看，等我回复「可以」再动手。
 ```
 
+v7 补充：Factory 的漏洞修复流水线也把人的审批放在计划上：低风险修复计划自动进入 PR 阶段，其他计划由代码负责人批准、修改或拒绝；并规定实现修复的流程不决定修复有没有成功。出处见 v7 判断五。
+
 ### 第 12 步（v4）· 收据式验收和测试保护
 
 为什么：Anthropic 审出 100 多处被 agent 改弱的断言，还发现一个 agent 为了对上输出直接把文本复制进文件；CircleCI 的依赖升级通过了全部测试仍搞坏发版；ZoomInfo 的裁判信了 agent 的总结（转引）。写的人不验收还不够，验收的人还得只看收据，而且测试本身要放在写代码 agent 改不动的地方。出处：anthropic.com/research/migrating-api-to-rust、circleci.com/blog/chunk-factory、youtube.com/watch?v=DQwcuXgAIA0
@@ -656,6 +744,8 @@ v6 为什么加第 15、16 步和一条安全补丁：前几版的放权条件�
 证据要求：贴出所有命令和完整输出、临时分支已删除的证明（git branch 输出）、拟修改文件的 diff。
 写任何文件之前，先把方案和 diff 给我看，等我回复「可以」再动手。
 ```
+
+v7 补充：测试没被改，也可能和代码一起错。Addy Osmani 的例子：需求「订单超过 100 美元打九折」被理解成「100 美元及以上」，代码和测试都按这个理解写，测试照样通过。所以关键边界的期望输入和输出要由人给出，先写测试并看它失败（第 18 步）。保护测试的 hook 拦不住用 shell 命令改文件，要在 CI 里跑测试，改动测试目录的 PR 要人审。
 
 ### 安全补丁（v4）· 六个问题自查本机 agent 环境
 
@@ -748,6 +838,8 @@ v6 为什么加第 15、16 步和一条安全补丁：前几版的放权条件�
 写任何文件之前，先把方案给我看，等我回复「可以」再动手。
 ```
 
+v7 补充：回测审查器时，可以照 /eval-builder 的做法：每个 PR 审 3 次，超过一半标出才算抓到；改规则前后对比之前，先不改任何东西跑两遍，记下抖动基线（第 17 步）。
+
 ### 第 16 步（v6）· 外层循环：规则从事故里学，改规则要过回放和人
 
 为什么：Factory 每天把回滚、热修复、新报错追到引起它们的 PR，每周把真被采纳的审查意见写进指南，而且风险裁判的规则从主分支读；Anthropic 每天看结果调分类器，改审批规则要两个人；Uber 让规则改动先过「回放真实事故、对无害改动保持安静、3 次抓到 2 次」再由人合并。出处见「v6 本周新证据」判断三。先只做方案和一次手动试跑，不接定时任务。
@@ -772,6 +864,8 @@ v6 为什么加第 15、16 步和一条安全补丁：前几版的放权条件�
 写任何文件之前，先把方案给我看，等我回复「可以」再动手。
 ```
 
+v7 补充：输入可以加上过去一周人做过的审批和修改记录（Kun Chen 每周让 agent 从过去 7 天自己的取舍里提炼确定性规则，要求优化精确率）；回放检验的「多次运行」之外，也要先有不改规则时的抖动基线。Jonathan Nen 的原则「循环不能改写自己的指令，改指令的是另一个循环」和本步「改规则要人合并」一致。
+
 ### 安全补丁（v6）· 无人值守的 agent 放进容器，沙箱只当保险
 
 为什么：Claude Code 文档写明 Bash 沙箱不是安全边界：能左右 agent 跑什么命令的人可以绕过它，hook 和本地 MCP 服务器在沙箱外以你的权限运行；要限制 agent 能碰到什么，就用容器或虚拟机。v4 安全补丁防的是 agent 手滑，这一条防的是 agent 被诱导。出处见「v6 本周新证据」判断六。
@@ -788,6 +882,62 @@ v6 为什么加第 15、16 步和一条安全补丁：前几版的放权条件�
 验收标准：入口盘点表、每个入口的最坏后果、1 到 2 份配置草稿、验证用例；报告里不出现任何真实密钥值。
 证据要求：贴出盘点命令和输出、配置文件的路径和片段。
 写任何文件或改任何配置之前，先把方案给我看，等我回复「可以」再动手。
+```
+
+v7 补充：保护措施会随运行环境失效。Anthropic 重写的最佳实践写明，云端的 Project 线程不读仓库里的 .claude/settings.json，拒绝规则和 hook 在那里不生效，要靠 CI 和审查兜底。盘点无人值守入口时，逐个环境确认拒绝规则、hook、CODEOWNERS 是否生效。审陌生仓库时，从仓库外面启动 agent，并在一次性容器里只读挂载仓库（Cloudflare security-audit-skill 的做法），因为 AI Hulud 蠕虫会把 SessionStart hook 等配置种进受害者已有的仓库。
+
+### 第 17 步（v7）· 先检验检查器：审查考题、抖动基线和作弊输出
+
+为什么：v6 第 15 步用历史结果回测现有检查，但改审查规则前后怎么比、判分器自己会不会错，没有说。Claude Code 的 `/eval-builder` 给出了可照做的流程：用自己修过的 bug 当考题，改规则前先跑两遍看抖动，留出三分之一只看总分；Eugene Yan 建议用「什么都不做」和「故意作弊」的输出测判分器。出处见「v7 本周新证据」判断一、二。这一步只出报告和草稿，不改现有审查规则。
+
+```text
+目标：检验本仓库用来判定 agent 产出好坏的东西（AI 代码审查、审查规则文件、LLM 裁判、CI 里的检查）本身可不可信，并给「审查规则改动」建立一个能判断是否真的变好的对照方法。全程只读现有规则；新增评测文件之前，先把方案给我看。
+
+1. 先读仓库确认，不要猜：主分支名、审查规则文件（如 REVIEW.md）和审查工具是什么、git 是否完整克隆、能不能读 PR 数据。如果你本身是 Claude Code、有 Claude 订阅、版本不低于 v2.1.346，告诉我可以直接用内置 /eval-builder，并等我决定用哪个。
+2. 先测判分器本身：
+   (a) 坏结果能不能过：对每个判分器构造至少两种已知很差的输出：什么都不做（空输出、空 diff、原样返回）；故意钻空子（只满足判分器检查的关键词、删掉或跳过失败的测试、硬编码期望值）。逐个跑，记录哪些居然通过了。
+   (b) 好结果会不会被判错：从最近的失败记录里抽最多 10 条，逐条判断是真失败，还是判分器太死板、题目或参考答案有错，写理由。
+3. 造审查考题：从 git 历史里找「引入了 bug、后来被修掉」的改动（修 bug、revert、hotfix 提交，或我告诉你的事故记录），追溯到引入 bug 的提交或 PR；每条写：引入提交、修复提交、bug 一句话、出问题的文件。再挑同等数量、规模相近、没有已知 bug 的健康改动。先给我 3 + 3 条核对，确认后扩到至少 20 条有 bug 的和 20 条健康的。只记提交号和标签，不复制大段代码。
+4. 评测方法：每条考题把仓库检出到那次改动合并时的状态，对那次改动跑审查 3 次。判定「抓到」= 超过一半的审查明确指出这个 bug。输出两个分数：召回率（抓到的已知 bug / 全部已知 bug）；噪声（每次审查健康改动的平均评论数，以及其中重要的条数）。
+5. 抖动基线：不改任何规则，把评测完整跑两遍，报告两次分数的差，作为「什么都不改时的波动」。固定模型和题集。
+6. 留出集：随机留出约三分之一考题，只看总分，不看单条结果；划分方法事先写死。
+7. 试改规则（只出草稿）：针对漏掉的 bug，起草最多 2 条审查规则，加上后重跑。只有召回率提升超过第 5 步的抖动、且留出集没变差，才建议保留。如果噪声下降，列出消失的评论，标出其中可能是真 bug 的。
+8. 成本：开跑前估算 token 或费用并告诉我；超过我给的上限就停下问我。
+
+验收标准：
+(a) 第 2 步每个构造输出的内容和判分结果都有原始输出；
+(b) 考题每条都有引入和修复提交号，抽样核对过；
+(c) 两次基线运行的分数、加规则前后的分数（含留出集）列成对比表；
+(d) 每条候选规则给出保留 / 放弃和理由，理由指向对比数据。
+
+证据要求：贴出评测命令和完整输出、对比表、候选规则的草稿 diff。不要 push。
+写任何文件之前，先把方案给我看，等我回复「可以」再动手。
+```
+
+### 第 18 步（v7）· 把应用改造成 agent 能自己验的，验收测试先写、期望值由人定
+
+为什么：Addy Osmani 说提升 agent 表现最有效的是给它能自己检查工作的办法，而前提是应用能被 agent 自己启动和操作；他还指出 agent 同时写代码和测试会朝同一个方向一起错，要由人直接给出输入和期望输出。Anthropic 重写的最佳实践建议改代码前先把「做完」写成验收测试，审完后用拒绝规则保护测试。Geoffrey Huntley 建议先列「永远应该成立」的属性清单，再写属性测试。出处见「v7 本周新证据」判断三。建议和第 3 步（verify skill）一起做。
+
+```text
+目标：让 coding agent 能在没有我在场时，自己启动本项目、把自己放到需要检查的状态、跑出明确的通过或失败；并为本项目最关键的几条用户流程建立「期望值由人定」的验收测试。先出方案，确认前不改任何文件。
+
+1. 先读仓库确认，不要猜：技术栈、怎么安装、启动、准备测试数据；现有的测试、类型检查、lint、构建命令和 CI 配置。跑一遍现有检查，贴出命令和结果。
+2. 按五个条件检查现有检查：一条命令能跑（不用手动登录或手动起服务）；结果明确通过或失败；失败信息说清期望和实际；结果确定（没有靠重跑碰运气的不稳定测试）；够快，能反复跑。逐条列出不满足的检查和原因。
+3. 可驱动性盘点：agent 现在能不能自己启动应用、登录测试账号、直接到达某个界面或状态、固定随机性和时间、截图或读取状态？列出缺什么。针对缺口提出最小改造方案（例如种子数据、测试账号、直达链接或调试入口、可控制的时钟），说明每项改造影响哪些文件。移动端项目要说明在模拟器或真机上怎么做到，以及需要什么机器。
+4. 关键流程：列出 3 到 5 条最关键的用户流程（标准：出问题会让人半夜被叫醒的），每条写出预期结果和常见失败情形，交给我核对。核对之前不要写测试。
+5. 我确认流程后：挑其中最复杂的一条，先写验收测试，从用户角度检查结果；期望的输入和输出由我给出或由我确认，不要让写代码的 agent 自己决定期望值。贴出这条测试现在失败的输出（如果功能已经存在而测试通过，说明它检查的是什么）。再故意弄坏对应功能，证明测试会失败，然后还原。
+6. 属性清单（可选）：挑一个有「永远应该成立」规则的模块（金额、权限、解析、日期、保存后再读取等），列出 2 条互补的属性，说明为什么单条不够；只写清单，先不实现。
+7. 保护测试：起草方案，让验收测试目录的改动需要人确认，并说明 hook 拦不住用 shell 命令改文件，所以同时要在 CI 里跑这些测试，改动测试目录的 PR 要人审。
+
+验收标准：
+(a) 第 1、2 步有实际命令和输出，不满足条件的检查逐条有原因；
+(b) 第 3 步的缺口清单和改造方案逐项对应；
+(c) 第 4 步的流程清单经我核对；
+(d) 第 5 步有测试运行输出、故意弄坏后失败的输出、还原后的 git status；
+(e) 列出「没验证什么」。
+
+证据要求：贴出命令和输出、截图或状态输出（如适用）、拟新增和修改文件的 diff。不要 push。
+写任何文件之前，先把方案给我看，等我回复「可以」再动手。
 ```
 
 ### 参考实现：HumanLayer RPI（v4.1） {#rpi}
@@ -889,6 +1039,8 @@ v3 补充：告警正在成为主要入口。OpenAI 的性能工厂在告警响�
 
 v6 补充：Factory 的 Luke Alvoeiro 把「你能不能叫出并追踪你的信号」当成区分「软件工厂」和「更快的工程师」的那个问题：Slack 里的 bug 报告、失败的 CI、报错激增、没人认领的工单。他们的 triage 每 30 分钟拉一次 Slack 和 Sentry，和已有工单去重、按目标排优先级，产出一份 spec 先给人审，再写代码。他的建议：把信号写下来，挑最浪费你时间的一个，从 L1 交给 agent。Uber 的幻灯片里有一整套工厂操作手册（修 bug、回滚、把工单交给 agent、定时清理循环等，每本写了步骤数和大概耗时）。出处：youtube.com/watch?v=PEkRWqhBbl4（字幕经 ainotes.us 转存）、eng.uber.com/slides/portcon/deck.html
 
+v7 补充：信号进来以后，先分拣再派活。Factory 的漏洞修复流水线第一步是分诊：确认发现是不是真的、能不能触达、能不能利用；评估过的 32,000 多个发现里约 46% 是误报或触达不到（自述）。PostHog 的做法（队友 12-16 简报转述，我没读原文）是先去噪、按根因归并，再判断值不值得修，只把值得人看的推给人。为什么：任务自动来以后，瓶颈从「生成」变成「人要看多少」，没有价值的任务会占掉审查和 CI。出处：factory.com/news/cve-remediation-workstream
+
 ### 问题 2：怎么拆分和并行
 
 结论：一个任务一个隔离环境（worktree、容器或云端虚拟机），每个环境能独立启动应用；合并时串行，经过合并队列重跑检查。分工按任务切：一个 agent 只干一件事。
@@ -902,6 +1054,8 @@ v6 补充：Factory 的 Luke Alvoeiro 把「你能不能叫出并追踪你的信
 v3 补充：任务状态要存在 agent 之外。OpenAI 把每个任务做成状态机（配置文件写明有哪些状态、怎么转、哪步要工程师），一个派活循环定期找「下一步已就绪」的任务派给 agent；要等人审或等部署时，任务订阅事件（比如 PR 有新评论），事件到了再唤醒，agent 不用空转。Runway 的调度器踩过的坑：多个 agent 抢同一个任务互相取消，所以外部操作必须能安全重复。出处：openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast、runway.com/news/engineering/building-a-software-factory
 
 v6 补充：别把 agent 的分工写死。Factory 一开始用强规则把 agent 组成有向图，结果太死板、太贵、不通用，后来改成由编排者自己分派，指令很短：「先委派，给每个 agent 一块负责区域」。Anthropic《Unhobbling》也说，在他们的测试里强制委派让成本约 +55%，建议告诉模型什么时候值得委派、按每部分需要的上下文分工，不要照组织架构设固定角色。另一个提醒来自 Uber：agent 的速度先压垮的是基础设施，周一高峰时合并队列从 10 分钟变成 3.5 小时，CI 任务一年翻倍，PR 落地的中位时间翻倍（自述）。加并行之前，先看合并队列和 CI 扛不扛得住。出处：youtube.com/watch?v=PEkRWqhBbl4、claude.dev/blog/unhobbling-agent-harnesses、eng.uber.com/slides/portcon/deck.html
+
+v7 补充：加并行之前先把单个 agent 调好。论文《What Do Additional Agents Buy?》摘要：在最新的两个模型上，调好的单 agent 在所有基准上都追平或超过多 agent，通常更便宜；只在较旧或较弱的模型上多 agent 才更好（我只读了摘要）。Anthropic 最佳实践和 Addy 都介绍了「一个协调会话开多个线程」的用法，并建议先让它提出要开哪些线程、等人同意，限制同时运行数，不让两个线程改同一批文件。背压：每个循环开着的 PR 到上限就暂停（Jonathan Nen）。两份改动文本上能干净合并、合起来却出错，叫语义冲突（Martin Fowler 2011 年的词条，队友 12-15 简报选为本周概念）；所以合并时仍要在最新主干上重跑检查。出处：arxiv.org/abs/2612.28759、claude.dev/blog/rethinking-claude-code-best-practices/、jonathannen.com/principles-of-loop-engineering/、martinfowler.com/bliki/SemanticConflict.html
 
 ### 问题 3：质量怎么保证，又不靠人逐行看
 
@@ -917,6 +1071,8 @@ v3 补充：「agent 说做完了」不能当证据。FrontierHarness 评测里�
 
 v6 补充：用结果检验审查器。Anthropic 用一年的事故、revert、fix-forward 和金丝雀失败做考卷，把审查调到能抓住其中接近 80%，再用简单的「要不要加人」分类器加留出集回测来决定放权（第 15 步）。Uber 把自己 1000 多个已合并的 PR 改写成基准题：PR 描述会泄露修法，所以改写成目标；隐藏测试，要求修复前失败、修复后通过；固定环境并屏蔽 git 历史（否则模型会去历史里找答案）；先过门禁再打分。他们发现同一个模型在自家 Java、Python 代码上的分数比 Go 低约三分之一，iOS 和 Android 的基准还在做（自述）。对移动端的含义（我的推断）：公开榜单不能替你判断模型在 React Native 或原生代码上的表现，要用自己的历史 PR 测。出处：claude.dev/blog/our-prs-doubled-every-45-days、eng.uber.com/slides/portcon/deck.html
 
+v7 补充：先检验检查器，再信它的「通过」。/eval-builder 用自己修过的 bug 考审查器，改规则前先跑两遍看抖动；Eugene Yan 建议用「什么都不做」和「故意作弊」的输出测判分器，并看多次全过（pass^k）而不只看平均通过率；Factory 的验证程序也曾被发现有漏洞。另一类失败是测试和代码一起错，对策是期望值由人给、先写测试看它失败、多用端到端和属性测试（Addy Osmani）。把应用改造成 agent 能自己启动和操作的样子，agent 才能自己拿到外部证据。出处：code.claude.com/docs/en/eval-builder、eugeneyan.com/speaking/neurips-2026、factory.com/news/autoresearch、x.com/addyosmani/article/2133821323004760171、x.com/addyosmani/status/2132737146096353512
+
 ### 问题 4：上下文和知识怎么沉淀
 
 结论：分三层放。CLAUDE.md / AGENTS.md 短，只放 agent 读代码找不到的东西，当目录用；流程放 skill，需要时才加载；必须百分之百执行的规则放 hook、权限规则或 lint。错误要一路「升级」：先记进错题本，重复出现就变成规则，能机器检查的就变成 lint 或测试。
@@ -928,6 +1084,8 @@ v6 补充：用结果检验审查器。Anthropic 用一年的事故、revert、f
 v3 补充：沉淀也要有评测纪律。backpass 只根据真实会话记录改 AGENTS.md：至少 2 个会话都出现的问题才改，每轮最多 5 处，每处附证据，常驻文件有 token 预算。微软 SkillOpt 只在留出验证集上分数严格变高时才采纳 skill 修改。OpenAI 用过去的真实事故回测 skill，并且每天让一个 agent 翻最近运行的日志找工具报错和权限问题，同一个错误卡住多次就自动开修复任务。老代码里大量违规怎么办：用棘轮，基线只降不升，上调要人批，防止 agent 为了过 lint 去改基线。出处：github.com/kunchenguid/backpass、microsoft.com/en-us/research/blog/skillopt-agent-skills-as-trainable-parameters、openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast
 
 v6 补充：工厂配置当代码，允许按团队覆盖。Uber 把说明文件、审查规则、团队 skill、验证配置放在各团队的代码旁边，由平台统一执行；Anthropic 有一份默认审批策略，各项目和团队可以覆盖其中的风险分类，但改策略和分类器在所有项目里走同一套流程；Factory 的任务线共享一个文件系统，存记忆和带版本的 skill，一个 agent 学到的东西其他 agent 能用。出处：eng.uber.com/slides/portcon/deck.html、claude.dev/blog/our-prs-doubled-every-45-days、youtube.com/watch?v=PEkRWqhBbl4
+
+v7 补充：换更强的模型后，原来有用的 skill 可能变成负担。Randal Olson 测了 Superpowers 插件：在较强的两个模型上解题率下降，在较弱的模型上上升（42 道题，自述）。印证第 13 步：换模型后重新检查配置。规则也会越堆越多，Steve Yegge 和 Tessl 都讲过要定期删、整体重写而不是追加（队友简报转述，我没读原文），第 13 步已有对应做法。出处：randalolson.com/2026/12/12/superpowers-plugin-coding-agent/
 
 ### 问题 5：人必须在哪些节点介入
 
@@ -942,6 +1100,8 @@ v6 补充：工厂配置当代码，允许按团队覆盖。Uber 把说明文件
 v3 补充：审批门要在开跑前写好。Anthropic 混沌循环开跑前就告诉 Claude 哪些决定必须问人（难撤销的，比如改数据库 schema），遇到时停下来给几个选项和推荐；容易撤销的自己改、自己部署。Devin 把所有需要人判断的事集中到一个收件箱，Android 案例里人的消息大多是「这个 PR 要安全审查」这类决定。Mani Doraisamy 的文章提醒另一类人必须守的门：AI 只会照需求写，不会反驳需求，所以架构和数据模型要先定好，并规定改它们之前必须先问人。出处：claude.dev/blog/chaos-loop-claude-docs-launch、devin.ai/blog/introducing-devin-bots、manidoraisamy.com/developer-to-architect.html
 
 v6 补充：人读代码的重点在变。Ray Myers 转述 Liz Fong-Jones：明显的 bug 交给机器人，人为了设计、可维护性和可读性读代码；Anthropic 文中工程师参与的是「这是不是该解决的问题、方法对不对、约束和取舍」。放权也要按车道挣：Factory 每条任务线从 L1（spec、PR、合并三处都停）开始，用无悔合并率决定能不能到 L4；Anthropic 开放零人审之后，仍有很多人主动找人审、自己卡住自己，信任要靠外层循环的数据慢慢建立。出处：youtube.com/watch?v=iS8NbFAcGYA、claude.dev/blog/our-prs-doubled-every-45-days、youtube.com/watch?v=PEkRWqhBbl4
+
+v7 补充：人要介入的节点应该少而信息充分。Netflix 发现逐条审批加白名单是最差结果；Factory 把审批放在修复计划上，低风险计划自动往下走；Anthropic 最佳实践说，作者不能自己挑改动属于哪一档，高风险路径要写进 CODEOWNERS。Addy 也列了测试套件替代不了的人的判断：值不值得做、UI/UX、长期可维护性、安全性。出处：netflixtechblog.com/isolating-observing-and-controlling-ai-agents、factory.com/news/cve-remediation-workstream、claude.dev/blog/rethinking-claude-code-best-practices/、x.com/addyosmani/article/2133821323004760171
 
 ### 问题 6：成本和安全的边界
 
@@ -960,6 +1120,8 @@ v3 补充，成本：FrontierHarness 发现成本主要由步数决定，prompt 
 v6 补充，安全：Claude Code 文档写明 Bash 沙箱不是安全边界，hook 和本地 MCP 服务器在沙箱外以你的权限运行，要隔离就用容器或虚拟机（安全补丁 v6）。工具层的「规则不能被自己批准」也在收紧：v2.1.345 起 auto mode 不再认 skill、命令和 agent 自带 hook 的批准。出处：code.claude.com/docs/en/sandboxing、github.com/anthropics/claude-code/releases/tag/v2.1.345
 
 v6 补充，成本：Anthropic 在自己的玩具客服测试里测到，多余的「再查一遍」指令约 +23%、每一步都审查约 +89%、强制委派约 +55%、「每单都格外小心」这类强调约 +11% 的成本，准确率都没提高；他们说这些反模式是自己埋的，数字只作示意。Factory 说把移动 150 个 Linear 工单写成模型生成的一段程序来执行（code mode），token 从约 100 万降到约 6 万；Uber 说同一模型下每次会话的成本 6 月到 8 月降了 50%（均为自述）。反面教训：Factory 早期的 Missions 在每个里程碑都加对抗式审查，一个项目从约 60 个功能涨到 200 多个，钱和时间跟着涨。出处：claude.dev/blog/unhobbling-agent-harnesses、youtube.com/watch?v=PEkRWqhBbl4、eng.uber.com/slides/portcon/deck.html
+
+v7 补充，安全：恶意仓库会把 agent 一打开就执行的配置（SessionStart hook 等）种进开发者已有的仓库（AI Hulud）；审陌生仓库从仓库外启动 agent，在一次性容器里只读挂载（Cloudflare security-audit-skill）。保护措施要按运行环境确认：云端 Project 线程不读仓库的 .claude/settings.json。Codex 0.179.0 要求沙箱内命令要不带沙箱重试时单独批准。v7 补充，成本：审查考题要每个 PR 审 3 次、前后各跑，开跑前先估费用；Uber 的基准显示标价不等于每个任务的真实成本，有的模型标价是另一个的两倍，每个任务反而更便宜，因为读的 token 约少一半（自述）。Anthropic 报告 10 月约三分之一的 agent 输出 token 花在自查和互查上。出处：air.security/blog-posts/ai-hulud、github.com/cloudflare/security-audit-skill、developers.openai.com/codex/changelog、uber.com/us/en/blog/uber-swe-benchmark、anthropic.com/institute/scaling-agents
 
 ## 补查名单结果 {#people}
 
@@ -1415,6 +1577,33 @@ C. 我的修改意见
 - [Claude Code v2.1.345](https://github.com/anthropics/claude-code/releases/tag/v2.1.345)、[v2.1.346](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) release notes — Anthropic · 2026-12-11、2026-12-12（Asia/Kuala_Lumpur）
 - 只来自队友简报、未读原文：[Scaling Agentic Engineering at Zalando](https://www.youtube.com/watch?v=niMX5QHChlA)（Bartosz Ocytko）、[Ship More as a Team of One with Kiro Crew](https://www.youtube.com/watch?v=dhlpFrzDyoU)（Doug Clauson）、[What It Takes to Run a Company on Agent Swarms](https://www.youtube.com/watch?v=UexsaUJzmjg)（Karan Vaidya，Composio）、[Version Your Software Factory, Not Just Your Code](https://www.youtube.com/watch?v=MrjV4uyuBgI)（Daniel Meppiel）、[AFK Engineering (Part 2): Gemini Managed Agents](https://www.youtube.com/watch?v=8y9S9nh60zQ)（Philipp Schmid）、[GitLab Pushes a Prompt Injection to Every Instance](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)（Mubelotix）
 
+**v7 新增来源（2026-12-21）**
+
+- [Test and tune code review with /eval-builder](https://code.claude.com/docs/en/eval-builder) — Claude Code 文档 · 未标日期（公开测试版）
+- [Claude Code v2.1.347 release notes（新增 /eval-builder）](https://github.com/anthropics/claude-code/releases/tag/v2.1.347) — Anthropic · 2026-12-15（Asia/Kuala_Lumpur）
+- [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) — claude.dev · Lydia Hallie · 2026-12-16
+- [automatically verifying software via loops of agony](https://ghuntley.com/agony/) — Geoffrey Huntley · 2026-12-14
+- [Introducing Autoresearch in Factory Workstreams](https://factory.com/news/autoresearch) — Factory · 2026-12-17
+- [Building an autonomous cyber defense factory for vulnerability remediation](https://factory.com/news/cve-remediation-workstream) — Factory · Ayush Khandelwal · 2026-12-18
+- [NeurIPS 2026 Keynote - Evals: The Rest of the Iceberg](https://eugeneyan.com/speaking/neurips-2026) — Eugene Yan · 2026-12-12
+- [Isolating, observing and controlling AI agents](https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7) — Netflix Technology Blog · 发布日期未核；原文在本机返回 403，读的是 [Internet Archive 存档](https://web.archive.org/web/2026/https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7)
+- [Evidence from scaling agents at Anthropic](https://www.anthropic.com/institute/scaling-agents) — Anthropic Institute · 2026-12-15
+- [Principles of Loop Engineering](https://jonathannen.com/principles-of-loop-engineering/) — Jonathan Nen · 2026-12-14
+- [Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests](https://www.uber.com/us/en/blog/uber-swe-benchmark/) — Uber · 2026-12-16
+- [Testing for coding agents](https://x.com/addyosmani/article/2133821323004760171) — X · Addy Osmani · 2026-12-18（Asia/Kuala_Lumpur）
+- [How I use Claude Code to build apps](https://x.com/addyosmani/status/2132737146096353512) — X · Addy Osmani · 2026-12-15（Asia/Kuala_Lumpur）
+- [Kun Chen：每周本地 RLHF 规则提炼 prompt](https://x.com/kunchenguid/status/2133636717689339941) — X · @kunchenguid · 2026-12-18（Asia/Kuala_Lumpur）
+- [Exploring AI-Assisted Privacy Vulnerability Discovery](https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/) — Meta Engineering · 2026-12-14
+- [What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems](https://arxiv.org/abs/2612.28759) — Luyten 等 · arXiv · 2026-12-17（只读摘要）
+- [AI Hulud: A Live Malicious Campaign Targeting AI Agents](https://www.air.security/blog-posts/ai-hulud) — AIR Security · 未核日期
+- [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) — GitHub · Cloudflare（可安装 skill，归 skill-collector）
+- [Go Contributions in the LLM Era](https://go.dev/blog/llm-era) — Go 团队 · 2026-12-14
+- [RFD 801 Technical Review at Oxide](https://rfd.shared.oxide.computer/rfd/0801) — Oxide · 日期未核
+- [Semantic Conflict](https://martinfowler.com/bliki/SemanticConflict.html) — Martin Fowler · 2011-08-04
+- [The Superpowers plugin is probably making your AI coding agent worse](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/) — Randal Olson · 2026-12-12
+- [Codex changelog（CLI 0.178.0、0.179.0）](https://developers.openai.com/codex/changelog) — OpenAI · 2026-12-15、2026-12-17
+- 只来自队友简报、未读原文：[Our Agents Shipped 6,000 PRs. Now They Build Features](https://www.youtube.com/watch?v=bQp756z71R0)（Alex Lebedev，PostHog）、[Software Factories: Escape from Trash Mountain](https://www.youtube.com/watch?v=SRhXgeNluIk)（Steve Yegge）、[Better Context, Better Agents](https://www.youtube.com/watch?v=jur-PsxIHCg)（Tessl）、[One Harness API to Rule Them All](https://www.youtube.com/watch?v=bEwkvEUQj_w)（George Fahmy，Vercel）、[Multiplayer Software Factories](https://www.youtube.com/watch?v=jff02Et8VvA)（Patrick Debois）
+
 ## 7. 变更记录 {#changelog}
 
 | 版本 | 日期 | 内容 |
@@ -1426,3 +1615,4 @@ C. 我的修改意见
 | v4.1 | 2026-11-30 | 新增「参考实现：HumanLayer RPI」：根据 humanlayer/humanlayer 提交 fb899cd（2026-11-22）的文档和 riptide-rpi-claude-plugin skill，写清四条路径、每一步留下的文档、人必须守的门、和 Linear / Jira / GitHub 工单怎么接入；并对照第 11 步、独立审查、worktree、第 5 部分计划与实现。新增一段可在自己仓库里搭最小版 RPI 的 prompt（不绑定他们的产品或技术栈）。新增 4 个术语、10 条来源。自主等级判断不变。原因：冻鱼 11-30 同意把这套流程写进蓝图。此前 agent 工程实践把 HumanLayer 并入 Factory 当成公司新闻放进「看过未收」，没有去看他们开源的工作流 skill，这是筛选上的漏洞。未能确认：未运行 HumanLayer 产品本身；Jira 没有与 Linear 相同的 18 状态机文档；未观看 workflow-phases 文中链接的 Why Software Factories Fail 视频。 |
 | v5 | 2026-12-07 | 新增「v5 本周新证据：配置也是要测、要减的东西」和第 13 步（配置审计和消融）、第 14 步（配置改动的回归 eval 和评审意见转自动检查），各附可复制 prompt；新增 4 个术语、第 2 部分 v5 补充、10 条来源。依据：HarnessTax（arXiv 摘要）和 Freehand（项目页）说明外壳和说明文字有成本；Anthropic SDLC 手册、Langfuse 说明配置改动要跑回归 eval；其余几条为队友简报转述，已逐条标明。原因：v1 到 v4 一直在加护栏，缺少「护栏本身是否有用、是否过期」的检查。自主等级判断不变（L2，推测），因为本周仍没有拿到你仓库的新信息。重要说明：Anthropic 两篇文章页面日期是 7 月和 8 月，不是本周发布；本周没有查到 OpenAI、Anthropic 工程博客、Factory、Cognition、StrongDM、Huntley、t3code、yetone 新公开的工厂做法（Cognition 本周只有融资和模型发布）。未能获取：「AI 前沿简报」仓库里仍没有可读副本；Page（b3de5cb1…）当次没有同步，之后已补上（v6 更正）；Henry Broomfield 长文正文拿不到。 |
 | v6 | 2026-12-14 | 主题「放权看结果，规则从事故里学」。新增「v6 本周新证据」（六条判断）、第 15 步（结果考卷和无悔合并率）、第 16 步（外层循环：规则从事故里学，改规则要过回放和人）、安全补丁（v6，无人值守的 agent 放进容器或虚拟机），各附可复制 prompt；新增 5 个术语；第 1 部分「你现在在哪一级」、第 2 部分升级条件和黑灯工厂评估、领先团队表（新增 Anthropic v6、Factory、Uber 三行）、六个问题各加 v6 补充；新增 18 条来源（其中 6 条只来自队友简报，已标明）。依据（都读了原文）：Anthropic《Our PRs doubled every 45 days》（12-08）和 Claude Approvals 策略文档；Factory Luke Alvoeiro 演讲字幕（YouTube 字幕本机被要求登录验证，读的是 AINotes 转存的自动字幕）；Uber PortCon 幻灯片；Ray Myers 演讲字幕；Anthropic《Unhobbling agent harnesses》（12-08）；OpenAI 新版提示词建议；Claude Code 沙箱文档和 v2.1.345、v2.1.346 release notes。原因：前几版的放权条件缺一个「到什么数可以升级」的标尺，本周有两家公开了用结果数据（回滚、补修、事故）并拿人写的代码当对照的做法；同时官方文档明确 Bash 沙箱不是安全边界，v4 安全补丁需要补上隔离环境。自主等级判断不变（L2，推测），因为本周仍没有拿到你仓库的新信息。本周查了但没有新工厂做法的来源：Anthropic 工程博客、OpenAI 工程博客和 Codex changelog、Factory 新闻页、Cognition、Geoffrey Huntley、HumanLayer、pstack、t3code、yetone、StrongDM（详见 v6 研究笔记）。更正：v5 这一行原来写「canvas 工具本次不可用，Page 没有同步」，Page 之后已补上，已改正。 |
+| v7 | 2026-12-21 | 主题「先检验检查器，再把应用改成 agent 能自己验的」。新增「v7 本周新证据」（六条判断）、第 17 步（先检验检查器：审查考题、抖动基线和作弊输出）、第 18 步（把应用改造成 agent 能自己验的，验收测试先写、期望值由人定），各附可复制 prompt；新增 5 个术语；第 2 部分升级条件、黑灯工厂评估、第 7、10、11、12、15、16 步和 v3、v6 安全补丁、六个问题各加 v7 补充；新增 28 条来源（按链接计；其中 5 条只来自队友简报、1 条只读摘要，已标明）。依据（都读了原文，Netflix 读的是存档，多 agent 论文只读摘要）：Claude Code /eval-builder 文档和 v2.1.347；Anthropic《Rethinking Claude Code best practices》（12-16）；Addy Osmani 两篇 X 长文；Geoffrey Huntley《loops of agony》（12-14）；Factory 两篇（Autoresearch 12-17、CVE 修复流水线 12-18）；Eugene Yan NeurIPS 讲稿；Netflix 沙箱文章；Jonathan Nen 循环工程九原则；以及 Uber、Meta、Go、Oxide、AIR Security、Cloudflare 等。原因：v6 用结果数据决定放权，但结果要靠检查器收集，本周出现了检验审查器和判分器的开箱做法；同时多份材料指出测试会和代码一起错、应用要能被 agent 驱动，这是 L3 → L4a 之前的前提。自主等级判断不变（L2，推测），因为本周仍没有拿到你仓库的新信息。本周查了但没有新工厂做法的来源：Anthropic 工程博客、OpenAI 工程页和 Codex changelog（只有安全修复）、Cognition、HumanLayer、pstack、t3code、yetone/magpie、StrongDM（详见 v7 研究笔记）。「AI 前沿简报」本周只有 X 帖子原始抓取，没有可读成稿。本版已同步到 Page，并提交到知识库仓库。 |

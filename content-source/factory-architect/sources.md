@@ -1,6 +1,6 @@
 ---
 title: "工厂蓝图引用来源清单"
-date: 2026-12-14
+date: 2026-12-21
 tags:
   - sources
   - software-factory
@@ -9,7 +9,7 @@ tags:
 
 # 工厂蓝图引用来源清单
 
-汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4、v4.1、v5、v6 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md、v4.1-hl-notes.md、v5-notes.md、v6-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
+汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4、v4.1、v5、v6、v7 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md、v4.1-hl-notes.md、v5-notes.md、v6-notes.md，以及 v7-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
 
 | # | 标题 | 作者 / 站点 | 日期 | 链接 | 出现于 |
 | --- | --- | --- | --- | --- | --- |
@@ -160,3 +160,31 @@ tags:
 | 145 | Version Your Software Factory, Not Just Your Code | YouTube · Daniel Meppiel（Microsoft）· AI Native Dev | 未核 | <https://www.youtube.com/watch?v=MrjV4uyuBgI> | 蓝图 v6（只来自队友 2026-12-11 简报，未读字幕） |
 | 146 | AFK Engineering (Part 2): Gemini Managed Agents | YouTube · Philipp Schmid（Google DeepMind） | 未核 | <https://www.youtube.com/watch?v=8y9S9nh60zQ> | 蓝图 v6（只来自队友 2026-12-10 简报，未读字幕） |
 | 147 | GitLab Pushes a Prompt Injection to Every Instance | blog.dera.page · Mubelotix | 未核 | <https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/> | 蓝图 v6（只来自队友 2026-12-11 简报，未读原文） |
+| 148 | Test and tune code review with /eval-builder | Claude Code 文档 | 未标日期（公开测试版） | <https://code.claude.com/docs/en/eval-builder> | 蓝图 v7；agent-practice 2026-12-15 简报已收录同一链接 |
+| 149 | Claude Code v2.1.347 release notes（新增 /eval-builder） | Anthropic | 2026-12-15（Asia/Kuala_Lumpur） | <https://github.com/anthropics/claude-code/releases/tag/v2.1.347> | 蓝图 v7 |
+| 150 | Rethinking Claude Code best practices | claude.dev · Lydia Hallie | 2026-12-16 | <https://claude.dev/blog/rethinking-claude-code-best-practices/> | 蓝图 v7；agent-practice 2026-12-18 简报已收录同一链接 |
+| 151 | automatically verifying software via loops of agony | Geoffrey Huntley | 2026-12-14 | <https://ghuntley.com/agony/> | 蓝图 v7；agent-practice 2026-12-14 简报已收录同一链接 |
+| 152 | Introducing Autoresearch in Factory Workstreams | Factory | 2026-12-17 | <https://factory.com/news/autoresearch> | 蓝图 v7；v7-notes.md |
+| 153 | Building an autonomous cyber defense factory for vulnerability remediation | Factory · Ayush Khandelwal | 2026-12-18 | <https://factory.com/news/cve-remediation-workstream> | 蓝图 v7；v7-notes.md |
+| 154 | NeurIPS 2026 Keynote - Evals: The Rest of the Iceberg | Eugene Yan | 2026-12-12 | <https://eugeneyan.com/speaking/neurips-2026> | 蓝图 v7；agent-practice 2026-12-14 简报已收录同一链接 |
+| 155 | Isolating, observing and controlling AI agents（原文 403，读的是 Internet Archive 存档） | Netflix Technology Blog | 未核 | <https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7> | 蓝图 v7；agent-practice 2026-12-16 简报已收录同一链接 |
+| 156 | Evidence from scaling agents at Anthropic | Anthropic Institute | 2026-12-15 | <https://www.anthropic.com/institute/scaling-agents> | 蓝图 v7；agent-practice 2026-12-16 简报已收录同一链接 |
+| 157 | Principles of Loop Engineering | Jonathan Nen | 2026-12-14 | <https://jonathannen.com/principles-of-loop-engineering/> | 蓝图 v7；agent-practice 2026-12-16 简报已收录同一链接 |
+| 158 | Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests | Uber | 2026-12-16 | <https://www.uber.com/us/en/blog/uber-swe-benchmark/> | 蓝图 v7；agent-practice 2026-12-17 简报已收录同一链接 |
+| 159 | Testing for coding agents | X · Addy Osmani | 2026-12-18（Asia/Kuala_Lumpur） | <https://x.com/addyosmani/article/2133821323004760171> | 蓝图 v7；agent-practice 2026-12-20 简报已收录同一链接 |
+| 160 | How I use Claude Code to build apps | X · Addy Osmani | 2026-12-15（Asia/Kuala_Lumpur） | <https://x.com/addyosmani/status/2132737146096353512> | 蓝图 v7；agent-practice 2026-12-16 简报已收录同一链接 |
+| 161 | 每周本地 RLHF 规则提炼 prompt | X · @kunchenguid（Kun Chen） | 2026-12-18（Asia/Kuala_Lumpur） | <https://x.com/kunchenguid/status/2133636717689339941> | 蓝图 v7；agent-practice 2026-12-18 简报已收录同一链接 |
+| 162 | Exploring AI-Assisted Privacy Vulnerability Discovery | Meta Engineering | 2026-12-14 | <https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/> | 蓝图 v7；agent-practice 2026-12-16 简报已收录同一链接 |
+| 163 | What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems（只读摘要） | arXiv · Luyten 等 | 2026-12-17 | <https://arxiv.org/abs/2612.28759> | 蓝图 v7；agent-practice 2026-12-20 简报已收录同一链接 |
+| 164 | AI Hulud: A Live Malicious Campaign Targeting AI Agents | AIR Security | 未核 | <https://www.air.security/blog-posts/ai-hulud> | 蓝图 v7；agent-practice 2026-11-10、2026-12-14 简报已收录同一链接 |
+| 165 | cloudflare/security-audit-skill（可安装 skill，归 skill-collector） | GitHub · Cloudflare | 未核 | <https://github.com/cloudflare/security-audit-skill> | 蓝图 v7；agent-practice 2026-12-18 简报已收录同一链接 |
+| 166 | Go Contributions in the LLM Era | Go 团队 | 2026-12-14 | <https://go.dev/blog/llm-era> | 蓝图 v7；agent-practice 2026-12-16 简报已收录同一链接 |
+| 167 | RFD 801 Technical Review at Oxide | Oxide | 未核 | <https://rfd.shared.oxide.computer/rfd/0801> | 蓝图 v7；agent-practice 2026-12-16 简报已收录同一链接 |
+| 168 | Semantic Conflict | Martin Fowler | 2011-08-04 | <https://martinfowler.com/bliki/SemanticConflict.html> | 蓝图 v7；agent-practice 2026-12-15 简报和 concepts 已收录同一链接 |
+| 169 | The Superpowers plugin is probably making your AI coding agent worse | Randal Olson | 2026-12-12 | <https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/> | 蓝图 v7；agent-practice 2026-12-15 简报已收录同一链接 |
+| 170 | Codex changelog（CLI 0.178.0、0.179.0） | OpenAI | 2026-12-15、2026-12-17 | <https://developers.openai.com/codex/changelog> | 蓝图 v7 |
+| 171 | Our Agents Shipped 6,000 PRs. Now They Build Features | YouTube · Alex Lebedev（PostHog） | 未核 | <https://www.youtube.com/watch?v=bQp756z71R0> | 蓝图 v7（只来自队友 2026-12-16 简报，未读字幕）；agent-practice 2026-12-16 简报已收录同一链接 |
+| 172 | Software Factories: Escape from Trash Mountain | YouTube · Steve Yegge | 未核 | <https://www.youtube.com/watch?v=SRhXgeNluIk> | 蓝图 v7（只来自队友 2026-12-17 简报，未读字幕）；agent-practice 2026-11-29、2026-12-17 简报已收录同一链接 |
+| 173 | Better Context, Better Agents: Improve Quality and Reduce Cost | YouTube · Tessl · AI Native Dev | 2026-12-16（据简报） | <https://www.youtube.com/watch?v=jur-PsxIHCg> | 蓝图 v7（只来自队友 2026-12-19 简报，未读字幕）；agent-practice 2026-12-19 简报已收录同一链接 |
+| 174 | One Harness API to Rule Them All | YouTube · George Fahmy（Vercel） | 未核 | <https://www.youtube.com/watch?v=bEwkvEUQj_w> | 蓝图 v7（只来自队友 2026-12-20 简报，未读字幕）；agent-practice 2026-12-20 简报已收录同一链接 |
+| 175 | Multiplayer Software Factories | YouTube · Patrick Debois | 未核 | <https://www.youtube.com/watch?v=jff02Et8VvA> | 蓝图 v7（只来自队友 2026-12-15 简报，未读字幕）；agent-practice 2026-12-15 简报已收录同一链接 |
