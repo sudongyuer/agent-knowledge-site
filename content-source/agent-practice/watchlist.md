@@ -672,3 +672,14 @@
 
 - 官方插件市场快照：2026-12-21 claude-plugins-official 仍为 316 个，与 12-20 快照一致（plugins-snapshot-2026-12-21.txt）；openai/plugins 仍为 65 个，无新提交。
 - 来源变动日志（2026-12-21，周一来源体检）：无增删。体检结果见 sources/health-2026-12-21.md；Airbnb Engineering 34 天没新文章，保留观察。新记入候选：Geert Bevin、CS329Z、Arpit Bhayani。
+
+## 2026-12-22 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Agent topology（agent 拓扑）· Lex #507 | https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/ | Boris Cherny（Anthropic） | 今日概念；怎样布置 agent 让 token 花得有价值 |
+| 《Getting the most out of Opus 5.6》 | https://claude.dev/blog/getting-the-most-out-of-opus-5-6 | Addy Osmani（Anthropic） | 约 9376 收藏；给完整问题和自检办法、后续消息、子 agent 评审、控制检查力度 |
+| Lex Fridman Podcast #507 | https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/ · https://www.youtube.com/watch?v=Ghu6Od2nCuA | Lex Fridman 主持，Boris Cherny、Katelyn Lesse（Anthropic） | 删脚手架、简单办法、自动检查系统替代逐行读代码（官方文字稿已读） |
+| 《LeaderboardCoup》skills.sh 恶意 skills | https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/ | Yair Benamou、David Cohen（JFrog Security Research） | 约 9100 个恶意 skills 冲上排行榜，安装时让 agent 运行脚本 |
+
+- 官方插件市场快照：2026-12-22 claude-plugins-official 仍为 316 个，与 12-21 快照一致（plugins-snapshot-2026-12-22.txt）；openai/plugins 仍为 65 个，Daybreak Red Team 更新到 0.1.16，无新增。
+- 来源变动日志（2026-12-22）：无增删。新记入候选：Katelyn Lesse、JFrog Security Research。
