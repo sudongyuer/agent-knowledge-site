@@ -683,3 +683,14 @@
 
 - 官方插件市场快照：2026-12-22 claude-plugins-official 仍为 316 个，与 12-21 快照一致（plugins-snapshot-2026-12-22.txt）；openai/plugins 仍为 65 个，Daybreak Red Team 更新到 0.1.16，无新增。
 - 来源变动日志（2026-12-22）：无增删。新记入候选：Katelyn Lesse、JFrog Security Research。
+
+## 2026-12-23 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Strangler Fig（绞杀者模式） | https://martinfowler.com/bliki/StranglerFigApplication.html | Martin Fowler | 今日概念；逐块替换旧系统 |
+| 《The Skill That Made Haiku Beat Fable》 | https://www.youtube.com/watch?v=J-pkc26AD-4 | Dru Knox、Simon Rendon Arango（Tessl） | skill 先和无 skill 基线比；重写不追加；护栏指标（已读字幕） |
+| 《从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具》 | https://x.com/yan5xu/status/2134976432480944478 | yan5xu | 约 1660 收藏；按任务打包工具、返回末尾给下一步提示 |
+| 《Code Readiness for Agentic Development》 | https://www.youtube.com/watch?v=0DQwjoPqolw | Tracy Lee、Coston Perkins（This Dot Labs） | 六步逐个交给 agent；工具缺失要立即失败（已读字幕） |
+
+- 官方插件市场快照：2026-12-23 claude-plugins-official 仍为 316 个，与 12-22 快照一致（plugins-snapshot-2026-12-23.txt）；openai/plugins 仍为 65 个，名单无变化。
+- 来源变动日志（2026-12-23）：无增删。新记入候选：yan5xu、This Dot Labs、Lee Robinson 讲座。
