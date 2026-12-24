@@ -694,3 +694,16 @@
 
 - 官方插件市场快照：2026-12-23 claude-plugins-official 仍为 316 个，与 12-22 快照一致（plugins-snapshot-2026-12-23.txt）；openai/plugins 仍为 65 个，名单无变化。
 - 来源变动日志（2026-12-23）：无增删。新记入候选：yan5xu、This Dot Labs、Lee Robinson 讲座。
+
+## 2026-12-24 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Durable Execution（持久化执行） | https://temporal.io/blog/what-is-durable-execution | Tom Wheeler（Temporal） | 今日概念；断点续跑 |
+| 《This is how I use Claude Code today》 | https://x.com/bcherny/status/2135821781680509089 | Boris Cherny（Anthropic） | 约 7.1 万收藏；写结果不写步骤、verify skill、产品 / 设计 / 安全原则文档、定时维护 |
+| 《What if your data analytics agent can learn in between requests?》 | https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/ | Tobias Tschuemperlin（GitHub） | 每周复盘会话日志、开一个 PR；经验三关 |
+| 《The Future is Invisible Software》 | https://www.youtube.com/watch?v=TzEIzLvgf2c | Kent C. Dodds（Señors at Scale 播客，主持人 Neciu Dan） | 每晚把阻力记录分类并派 agent 修（已读字幕相关段落） |
+| 《A practical guide to shipping with Claude Code》 | https://claude.dev/blog/the-work-after-you-open-a-pr/ | Addy Osmani（Anthropic） | 补课；/ship、/steward 和规则放置位置 |
+| 《Stanford CS146S: How always-on agents work》 | https://www.youtube.com/watch?v=L1OBRtfPS34 | Lee Robinson（SpaceX） | 补课；求助阶梯、上下文与工具设计（已读字幕） |
+
+- 官方插件市场快照：2026-12-24 claude-plugins-official 仍为 316 个，与 12-23 快照一致（plugins-snapshot-2026-12-24.txt）；openai/plugins 仍为 65 个。
+- 来源变动日志（2026-12-24）：无增删。新记入候选：GitHub 博客 AI 栏目、Señors at Scale 播客、AI Native Dev 年终特辑、InfoQ 架构漂移访谈；Lee Robinson 讲座已写入简报，X 账号近期以产品内容为主，暂不加入列表。
