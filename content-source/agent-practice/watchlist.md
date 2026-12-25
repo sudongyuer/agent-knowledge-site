@@ -165,7 +165,7 @@
 | toolsmith | https://github.com/prime-radiant-inc/toolsmith | Jesse Vincent（Prime Radiant） | 工具匠子 agent，沉淀可复用工具目录 |
 | /correct（pstack） | https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md | poteto | 纠正 → 确定性检查 |
 | planning-with-files | https://github.com/OthmanAdi/planning-with-files | OthmanAdi | 文件化计划 + hook，扛 /clear |
-| 待评估 | wshobson/agents、shareAI-lab/learn-claude-code、rohitg00/agentmemory、mvanhorn/last30days-skill、Nutlope/hallmark、alibaba/open-code-review | — | 高星但未介绍 |
+| 待评估 | wshobson/agents、shareAI-lab/learn-claude-code、rohitg00/agentmemory、mvanhorn/last30days-skill、Nutlope/hallmark | — | 高星但未介绍 |
 
 - Fiona Chen（https://fion.ac ）AI 编程生产率实证研究，论文更新时复查。
 
@@ -707,3 +707,17 @@
 
 - 官方插件市场快照：2026-12-24 claude-plugins-official 仍为 316 个，与 12-23 快照一致（plugins-snapshot-2026-12-24.txt）；openai/plugins 仍为 65 个。
 - 来源变动日志（2026-12-24）：无增删。新记入候选：GitHub 博客 AI 栏目、Señors at Scale 播客、AI Native Dev 年终特辑、InfoQ 架构漂移访谈；Lee Robinson 讲座已写入简报，X 账号近期以产品内容为主，暂不加入列表。
+
+## 2026-12-25 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 《面向人类注意力的 Harness 工程：拆解 MiniMax Bunny》 | https://x.com/Shijie_MiniMax/status/2135958034560291222 | ShiJie Xie（MiniMax Code） | 硬规则用代码锁死、只派一层、两步验收、三级打扰（已介绍） |
+| 让 agent「抱怨」的四句提示词 | https://x.com/leodev/status/2136084230514016266 | leodev（源自 Kent C. Dodds） | 限两条、只记录不当场修（已介绍） |
+| OpenCode《Code Mode》 | https://anoma.ly/notes/codemode | OpenCode 团队 | 113 个任务通过率持平、步骤少约 15%、token 少约 18%（已介绍） |
+| alibaba/open-code-review | https://github.com/alibaba/open-code-review | Alibaba | 确定性流程选文件和匹配规则 + agent 审查；约 6.1 万星（已介绍，从待评估移出） |
+| Uber《From Prompt to Solution》 | https://www.uber.com/us/en/blog/ai-vibe-coding/ | Jason Varbedian（Uber） | 危险动作先申请后确认、发布前端到端检查（已介绍） |
+| Tessl《Agent debt》节目页 | https://tessl.io/podcast/139 | Guy Podjarny、Simon Maple | 今日概念出处（已介绍） |
+
+- 扫描方式更新：Uber 订阅地址已失效，改为直接读 https://www.uber.com/us/en/blog/engineering/ ；Anthropic 工程博客用网页读取 https://www.anthropic.com/engineering 可拿到完整列表。
+- 官方插件市场快照：2026-12-25 claude-plugins-official 仍为 316 个，openai/plugins 仍为 65 个。
+- 来源变动日志（2026-12-25）：无增删。新记入候选：ShiJie Xie、leodev、OpenCode 工程笔记、InfoQ 调查演讲、Uber《Securing AI Agents》。
