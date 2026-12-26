@@ -721,3 +721,15 @@
 - 扫描方式更新：Uber 订阅地址已失效，改为直接读 https://www.uber.com/us/en/blog/engineering/ ；Anthropic 工程博客用网页读取 https://www.anthropic.com/engineering 可拿到完整列表。
 - 官方插件市场快照：2026-12-25 claude-plugins-official 仍为 316 个，openai/plugins 仍为 65 个。
 - 来源变动日志（2026-12-25）：无增删。新记入候选：ShiJie Xie、leodev、OpenCode 工程笔记、InfoQ 调查演讲、Uber《Securing AI Agents》。
+
+## 2026-12-26 新增
+
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Testing Trophy（测试奖杯） | https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications | Kent C. Dodds | 今日概念入门原文：静态检查 + 模块契约集成测试 + E2E |
+| 《Bash is the only tool a coding agent needs》 | https://ytimesy.com/blog/bash-only | Het Patel（[@HetPatelx](https://x.com/HetPatelx)） | 240 次对比实测：只留 bash 100% 通过、输入 token 省 20%–38%（生产省 59%） |
+| 《Unit Tests Are Dead. And That’s Fine》 | https://x.com/e_matsyuk/status/2135801619799572710 | Eugene Matsyuk（[@e_matsyuk](https://x.com/e_matsyuk)） | 355 赞 / 738 收藏；AI 时代放弃堆 mock 类级单测，保留 E2E + 模块契约测试 + 安全发布 |
+| PDD Kit（补课） | https://github.com/githubnext/pdd-kit | Microsoft Research & GitHub Next | 1,071★；coding agent 形式化验证 skill（写计划 → 人审规则 → 自动证明） |
+| Kanbanestrator | https://github.com/mitsuhiko/pi-kanban-orchestrator | Armin Ronacher（[@mitsuhiko](https://x.com/mitsuhiko)） | 面向 Pi Roam 的看板编排器：每卡独立 git worktree、默认 3 并发、统一 Inbox |
+
+- 来源变动日志（2026-12-26）：加入 watchlist 补课仓库 `githubnext/pdd-kit`（1,071★，近 30 天持续更新，已于本期介绍）；X 列表无增删。新记入候选：Het Patel（`@HetPatelx` / `ytimesy.com`）、Eugene Matsyuk（`@e_matsyuk`）、Armin Ronacher（`@mitsuhiko`）。
