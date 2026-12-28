@@ -34,6 +34,7 @@
 | Oskar Wickström | [@owickstrom](https://x.com/owickstrom) | 326332967 | 组 1：做工具 / 实战（2026-12-17 加入，Antithesis / Bombadil） |
 | Lydia Hallie | [@lydiahallie](https://x.com/lydiahallie) | 879696238953865217 | 组 1：做工具 / 实战（2026-12-18 加入，Anthropic Claude Code 团队） |
 | Emil Kowalski | [@emilkowalski](https://x.com/emilkowalski) | 1255500442898964481 | 组 1：做工具 / 实战（2026-12-18 加入，UI agent skills / aiforui.dev） |
+| Armin Ronacher | [@mitsuhiko](https://x.com/mitsuhiko) | 12963432 | 组 1：做工具 / 实战（2026-12-28 加入，pi-kanban-orchestrator / lucumr.pocoo.org） |
 
 ## 人（X / 博客）
 
@@ -44,11 +45,12 @@
 | Boris Cherny | [@bcherny](https://x.com/bcherny) | Claude Code、Agent Skills、验证闭环 |
 | Andrej Karpathy | [@karpathy](https://x.com/karpathy) | agent/LLM 工程直觉（有实质帖再收） |
 | lauren (poteto) | [@poteto](https://x.com/poteto) | pstack、skill 精简、验证/ harness |
-| Matt Pocock | [@mattpocockuk](https://x.com/mattpocockuk)（2026-11-30 体检：账号正常，本人 11-25 宣布停用 X 到 2027-01-01；期间跟 aihero.dev 与 mattpocock/skills） | TypeScript / agent skills 教学 |
+| Matt Pocock | [@mattpocockuk](https://x.com/mattpocockuk)（2026-12-28 体检：距 2027-01-01 回归仅 4 天，暂保留至下周一复查；`aihero.dev` RSS 因停更超 7 个月、最近更新 2026-05-16 已于 2026-12-28 移出每周轮询，活跃产出由 `mattpocock/skills` 覆盖） | TypeScript / agent skills 教学 |
 | Thorsten Ball | [@thorstenball](https://x.com/thorstenball) · [ampcode.com](https://ampcode.com) | harness、orbs、证据优先、多 agent |
 | Geoffrey Huntley | [@GeoffreyHuntley](https://x.com/GeoffreyHuntley) · [ghuntley.com](https://ghuntley.com) | loop engineering、verification、删脚手架 |
 | Gabriel Orlanski | [@GOrlanski](https://x.com/GOrlanski) · [gabeorlanski.github.io/posts](https://gabeorlanski.github.io/posts/)（2026-12-14 博客移出每周检查：32 天没新文章；X 照常每天扫） | agent 代码质量、LibraryUseBench / SlopCodeBench |
 | Martin Casado | [@martin_casado](https://x.com/martin_casado) | 长程 agent 难题 |
+| Armin Ronacher | [@mitsuhiko](https://x.com/mitsuhiko) · [lucumr.pocoo.org](https://lucumr.pocoo.org/)（RSS：https://lucumr.pocoo.org/feed.atom ）· `mitsuhiko/pi-kanban-orchestrator`（2026-12-28 加入） | coding agent 编排、worktree 并发工作流 |
 
 ## 机构 / 文档
 
@@ -79,7 +81,7 @@
 | 源 | URL | 关注主题 |
 | --- | --- | --- |
 | 课程官网 The Modern Software Developer | https://www.themodernsoftware.dev/ | 逐周主题、嘉宾、课件/阅读列表 |
-| 作业仓库 | https://github.com/mihail911/modern-software-dev-assignments | weekN assignment；截止与评分口径 |
+| 作业仓库（2026-12-28 移出每周轮询 / 转参考归档） | https://github.com/mihail911/modern-software-dev-assignments | 停更 34 天（最近更新 2026-11-24），Fall 2026 已结课；继续跟进讲师 @mihail_eric |
 | 中文跟课笔记（次级） | https://www.heyuan110.com/posts/ai/2026-09-11-cs146s-fall-2026-follow-along/ | 对照用；主题以官网 JS/课件为准 |
 | 讲师 Mihail Eric | https://www.mihaileric.com/ · [@mihail_eric](https://x.com/mihail_eric) | 200 行 agent、课程讲义 |
 
@@ -240,7 +242,7 @@
 ## 大厂工程博客（2026-11-25 加入，冻鱼推荐；只收和 agent 工程实践相关的文章）
 - Uber Engineering：https://www.uber.com/blog/engineering/ ，X @UberEng
 - Shopify Engineering：https://shopify.engineering/ ，X @ShopifyEng
-- Airbnb Engineering：https://medium.com/airbnb-engineering ，X @AirbnbEng
+- Airbnb Engineering：https://medium.com/airbnb-engineering ，X @AirbnbEng（2026-12-28 移出每周轮询：RSS 停更 40 天、最近更新 2026-11-18，转低频观察，恢复更新再加回）
 - Meta Engineering：https://engineering.fb.com/ ，X @Meta_Engineers
 - Netflix TechBlog：https://netflixtechblog.com/ ，X @NetflixEng
 （来源：meng shao @shao__meng 2026-11-24 的帖子及评论）
@@ -323,7 +325,7 @@
   - 课程官网：https://themodernsoftware.dev/ （CS146S: The Modern Software Developer，Stanford，讲师 Mihail Eric）
   - 没有找到独立的官方 YouTube 频道。每期继续扫讲师 X 账号 https://x.com/mihail_eric ，以及他帖子和课程页里附出的讲座录像、幻灯片（例如已介绍过的 Off the Laptop）。有录像再按演讲整理，不要把「Recording soon」当成已经可看。
 
-- 2026-11-28 追加：@aiDotEngineer（AI.Engineer 官方，1376308155626360837，冻鱼推荐，会议演讲前沿内容），列表现 44 人。
+- 2026-11-28 追加：@aiDotEngineer（现更名为 [@AIE](https://x.com/AIE)，AI.Engineer 官方，1376308155626360837，冻鱼推荐，会议演讲前沿内容；2026-12-28 备注句柄更新），列表现 44 人。
 - 2026-11-29 追加：@edwinarbus（Edwin Arbus，Anthropic，28830854，冻鱼确认），列表现 45 人。
 - 2026-12-09 加入：@RLanceMartin（Lance Martin，Anthropic，user_id 39202644）。理由：近 30 天持续产出，≥2 篇高质量内容（FLT 演讲 wrfbI5eyLAI、Messages API 迁 Rust、Unhobbling agent harnesses）。add_lists_member 返回 is_member=true，get_lists_by_id 显示列表现 41 人。
 - 2026-12-13 加入：@HanchungLee（Han Lee，user_id 15291497）。理由：两个不同高信号来源提到（12-11 Hamel Husain 推荐、12-13 Shreya Shankar 转发评论），博客持续产出 agent 评测 / skills / MCP 设计长文（最新 2026-12-05《Designing MCP Servers for Agent Analytics》已读全文）。add_lists_member 返回 is_member=true，get_lists_members 显示列表现 42 人。
@@ -741,3 +743,20 @@
 | 历史 bug 爬山补 CI 护栏提示词 | https://x.com/bcherny/status/2136639215517786301 · https://x.com/bcherny/status/2136982002243101156 | Boris Cherny（Anthropic / @bcherny） | 翻历史回归补类型/lint/CI 检查；Claude Code 代码库跑一晚拦住 30%–40%（已介绍） |
 | Quoting Sholto Douglas（模型过度服从与规则清理） | https://simonwillison.net/2026/Dec/26/sholto-douglas/ | Sholto Douglas（Anthropic），Simon Willison 整理 | 定期清理模型自造规则、排查 over-complying（已介绍） |
 | Superego | https://superego.githubnext.com · https://x.com/mikker/status/2136955738211692552 | Mikkel Malmberg（GitHub Next / @mikker） | 并行 worktree + 内置浏览器截图标注 + 手机端总览桌面编排器；基于 pi-durable（已介绍） |
+
+## 2026-12-28 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Armin Ronacher（加入 X 列表 + watchlist） | https://x.com/mitsuhiko · https://lucumr.pocoo.org/feed.atom · https://github.com/mitsuhiko/pi-kanban-orchestrator | Armin Ronacher（@mitsuhiko，user_id 12963432） | 一线 coding agent 编排工具作者，近 30 天 X / 博客 / GitHub 均高频活跃，获 @badlogicgames 与 AI Engineer 演讲双独立来源引用 |
+| Amazon Ergo 评测拆解（DeepSWE vs sudo L7） | https://surgehq.ai/blog/amazon-ergo-coding-benchmarks | Surge AI | 行为编码评测防刷榜实测 + GDP.pdf 训练向 GDPval 泛化（已介绍） |
+| Claude Code InstructionsLoaded + PostCompact + PreToolUse(Skill) 排查法 | https://x.com/hboon/status/2136748853659406502 · https://code.claude.com/docs/en/hooks | Hwee-Boon Yar（@hboon）& Anthropic | 三个只读 Hook 排查精简规则或压缩后规则丢失（已介绍） |
+| chen9965/shift（补课） | https://github.com/chen9965/shift | chen9965 | 1,422★，MIT，v0.4.0；并行 worktree 竞争补丁 + 盲测独立测试 Agent 裁判（已介绍） |
+| alexeyw/lot-map（补课） | https://github.com/alexeyw/lot-map | alexeyw | 1,322★；Claude Code 本地实时工具调用/Hook/Skill 可视化插件（已介绍） |
+| DeepSeek Harness 0.4 删除 Workflow 架构拆解 | https://x.com/gaojingyu/status/2136988828753907720 | @gaojingyu | Codex / Claude Code / DeepSeek 底层 5 原语趋同与上层编排分叉（已介绍） |
+| 2026 in LLMs（AI Engineer CODE Summit 2026，已读完整字幕） | https://www.youtube.com/watch?v=9RKrSF9d2SE · https://x.com/AIE/status/2137216946634723708 | Simon Willison（@simonw） | 连续跑 12 小时、自动模拟 1,000 场对战改进 RTS 原型 + 人类剩余全为高密度决策（已介绍，见 talks/2026-12-28-simon-willison-2026-in-llms.md） |
+
+- 来源变动日志（2026-12-28 周一来源体检）：
+  - **新增（+1）**：Armin Ronacher（`@mitsuhiko`，user_id `12963432`，博客 `https://lucumr.pocoo.org/feed.atom`，仓库 `mitsuhiko/pi-kanban-orchestrator`）加入 X 列表「Agent 工程」与 watchlist。
+  - **移出每周轮询（-3，X 列表 0 移出）**：`aihero.dev` RSS（停更超 7 个月，最近更新 2026-05-16，由 `mattpocock/skills` 覆盖）；CS146S Fall 2026 作业仓库 `mihail911/modern-software-dev-assignments`（停更 34 天，最近更新 2026-11-24，Fall 2026 结课转参考归档，继续跟进 `@mihail_eric`）；Airbnb Engineering RSS（停更 40 天，最近更新 2026-11-18，转低频观察）。
+  - **句柄备注更新**：`@aiDotEngineer` → `@AIE`。
+  - **附注**：官方插件市场（`claude-plugins-official` 316 个、`openai/plugins` 65 个）较 12-24 无新增；`@mattpocockuk` 因公告停更至 2027-01-01（距回归仅 4 天）暂保留至下周一复查。
