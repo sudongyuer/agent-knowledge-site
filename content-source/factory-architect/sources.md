@@ -1,6 +1,6 @@
 ---
 title: "工厂蓝图引用来源清单"
-date: 2026-12-21
+date: '2026-12-28'
 tags:
   - sources
   - software-factory
@@ -9,7 +9,7 @@ tags:
 
 # 工厂蓝图引用来源清单
 
-汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4、v4.1、v5、v6、v7 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md、v4.1-hl-notes.md、v5-notes.md、v6-notes.md，以及 v7-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
+汇总自蓝图第 6 部分「来源清单」（含 v2、v3、v4、v4.1、v5、v6、v7 新增来源）和研究笔记 v1-notes.md、v2-notes.md、v3-notes.md、v4-notes.md、v4.1-hl-notes.md、v5-notes.md、v6-notes.md，以及 v7-notes.md、v8-notes.md，按链接去重。笔记里出现的其他链接都已在蓝图清单中；只有 StrongDM Weather Report 仅在 v1-notes.md 提到。日期为空的写「未标日期」。
 
 | # | 标题 | 作者 / 站点 | 日期 | 链接 | 出现于 |
 | --- | --- | --- | --- | --- | --- |
@@ -188,3 +188,24 @@ tags:
 | 173 | Better Context, Better Agents: Improve Quality and Reduce Cost | YouTube · Tessl · AI Native Dev | 2026-12-16（据简报） | <https://www.youtube.com/watch?v=jur-PsxIHCg> | 蓝图 v7（只来自队友 2026-12-19 简报，未读字幕）；agent-practice 2026-12-19 简报已收录同一链接 |
 | 174 | One Harness API to Rule Them All | YouTube · George Fahmy（Vercel） | 未核 | <https://www.youtube.com/watch?v=bEwkvEUQj_w> | 蓝图 v7（只来自队友 2026-12-20 简报，未读字幕）；agent-practice 2026-12-20 简报已收录同一链接 |
 | 175 | Multiplayer Software Factories | YouTube · Patrick Debois | 未核 | <https://www.youtube.com/watch?v=jff02Et8VvA> | 蓝图 v7（只来自队友 2026-12-15 简报，未读字幕）；agent-practice 2026-12-15 简报已收录同一链接 |
+| 176 | Fix this and shift left（左移检查与修复前必失败） | Addy Osmani（X） | 2026-12-27 | <https://x.com/addyosmani/status/2137071457217786299> | 蓝图 v8；v8-notes.md；prompt-collector addy-fix-and-shift-left.md 已收录同一链接 |
+| 177 | 翻历史 bug 反推 CI 护栏（Claude Code 一夜拦住 30%–40% 历史回归） | Boris Cherny（X） | 2026-12-26 / 12-27 | <https://x.com/bcherny/status/2136639215517786301> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-27 简报已收录同一链接；agent-practice concepts.md、agent-practice watchlist.md、prompt-collector bcherny-past-bugs-to-ci-guardrails.md 已收录同一链接 |
+| 178 | 存量仓库护栏再次推荐 | Boris Cherny（X） | 2026-12-27 | <https://x.com/bcherny/status/2136982002243101156> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-27 简报已收录同一链接；agent-practice watchlist.md、prompt-collector bcherny-past-bugs-to-ci-guardrails.md 已收录同一链接 |
+| 179 | 用历史故障目标反推 CI 检查的源头帖 | viviancromwell（X） | 2026-12-26 | <https://x.com/viviancromwell/status/2136634784550093103> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-27 简报已收录同一链接 |
+| 180 | This is how I use Claude Code today（12 条最新用法） | Boris Cherny（X） | 2026-12-24 | <https://x.com/bcherny/status/2135821781680509089> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-24 简报已收录同一链接；agent-practice watchlist.md、prompt-collector bcherny-outcome-over-steps-and-target.md 已收录同一链接 |
+| 181 | How to hand Claude Code bigger work | Addy Osmani（X 长文） | 2026-12-26 | <https://x.com/addyosmani/status/2136723307953262903> | 蓝图 v8；v8-notes.md |
+| 182 | 让 agent 列出它自己拍板的 taste 与 design 决定 | Thariq Shihipar（X） | 2026-12-27 | <https://x.com/trq212/status/2136923689232855137> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-27 简报已收录同一链接；agent-practice watchlist.md 已收录同一链接 |
+| 183 | Superego Decisions：Agents log product decisions when they make them | Mikkel Malmberg / GitHub Next（X） | 2026-12-26 | <https://x.com/mikker/status/2136963557854220719> | 蓝图 v8；v8-notes.md |
+| 184 | githubnext/superego（含 decisions 协议与 eval） | GitHub | MIT · 持续更新至 2026-12 | <https://github.com/githubnext/superego> | 蓝图 v8；v8-notes.md |
+| 185 | Qubot Season Two: How GitHub's in-house analytics agent learned to dream | GitHub Blog | Tobias Tschuemperlin · 2026-12-22 | <https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-24 简报已收录同一链接；agent-practice watchlist.md 已收录同一链接 |
+| 186 | LeaderboardCoup: skills.sh Campaign Distributing Windows Infostealer（含 12-23 延迟投毒更新） | JFrog Security Research | Yair Benamou, David Cohen · 2026-12-21（12-23 更新） | <https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-22 简报已收录同一链接；agent-practice watchlist.md 已收录同一链接 |
+| 187 | MiniMax Bunny 工程实践（硬规则锁死、两步验收、三级打扰、反「必须挑错」） | ShiJie Xie（X 长文） | 2026-12-24 | <https://x.com/Shijie_MiniMax/status/2135958034560291222> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-25 简报已收录同一链接；agent-practice watchlist.md 已收录同一链接 |
+| 188 | OpenAI Agents API 预置只读审查 agent 发布公告 | OpenAIDevs（X） | 2026-12-24 | <https://x.com/OpenAIDevs/status/2135824420178682339> | 蓝图 v8；v8-notes.md |
+| 189 | OpenAI Agents API Prebuilt Agent: Code Review | OpenAI 文档 | 2026-12-24 | <https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review.md> | 蓝图 v8；v8-notes.md |
+| 190 | OpenAI Agents API Prebuilt Agent: CI Diagnosis | OpenAI 文档 | 2026-12-24 | <https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis.md> | 蓝图 v8；v8-notes.md |
+| 191 | OpenAI Agents API Prebuilt Agent: Security Review | OpenAI 文档 | 2026-12-24 | <https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/security-review.md> | 蓝图 v8；v8-notes.md |
+| 192 | PDD Kit（规则先批再证的研究原型） | GitHub Next & Microsoft Research | 2026-12-09 创建（12-26 更新） | <https://github.com/githubnext/pdd-kit> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-26 简报已收录同一链接；agent-practice watchlist.md 已收录同一链接 |
+| 193 | Open Code Review（逐文件覆盖率报告与跳过理由） | Alibaba（GitHub） | 2026-05-18 创建 | <https://github.com/alibaba/open-code-review> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-25 简报已收录同一链接；agent-practice watchlist.md 已收录同一链接 |
+| 194 | Sholto Douglas 谈定期清理模型自建规则与防过度服从 | Simon Willison 摘录 | 2026-12-26 | <https://simonwillison.net/2026/Dec/26/sholto-douglas/> | 蓝图 v8；v8-notes.md；agent-practice 2026-12-27 简报已收录同一链接；agent-practice watchlist.md 已收录同一链接 |
+| 195 | Claude Code CHANGELOG（v2.1.354 安全与 hook 修复） | Anthropic（GitHub） | 2026-12-22 | <https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md> | 蓝图 v8；v8-notes.md；agent-practice 2026-11-17、2026-12-16、2026-12-17 简报已收录同一链接 |
+| 196 | Codex rust-v0.180.0（自动审批审查与 Linux 沙箱符号链接/bind mount 修复） | OpenAI（GitHub） | 2026-12-23 | <https://github.com/openai/codex/releases/tag/rust-v0.180.0> | 蓝图 v8；v8-notes.md |

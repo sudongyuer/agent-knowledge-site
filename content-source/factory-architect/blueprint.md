@@ -1,6 +1,6 @@
 ---
 title: "agent 软件工厂蓝图"
-date: 2026-12-21
+date: '2026-12-28'
 tags:
   - agent-engineering
   - software-factory
@@ -29,6 +29,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
   - [v5 本周新证据：配置也是要测、要减的东西](#v5)
   - [v6 本周新证据：放权看结果，规则从事故里学](#v6)
   - [v7 本周新证据：先检验检查器，再把应用改成 agent 能自己验的](#v7)
+  - [v8 本周新证据：把纠正变成会失败的检查，让人只审 agent 拍板的决定](#v8)
 - [3. 落地步骤和可复制 prompt](#steps)
   - [参考实现：HumanLayer RPI（v4.1）](#rpi)
 - [4. 六个问题逐项分析](#six)
@@ -51,7 +52,7 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 
 > **一句话结论**
 >
-> 能把人解放出来的不是更聪明的模型，而是更硬的验证：agent 能把应用真跑起来并交出证据，写代码的不给自己验收，判断规则放在改动碰不到的地方，出错能一步撤回。你现在大概在 L2（推测，待确认）。建议先用 8 步走到 L4b：默认 human-on-the-loop，低风险改动自动合并。黑灯工厂只在满足条件的窄车道上试，不作为整仓目标。UI 方面（v2）：把品味写成规则和检查，让 agent 在模拟器里自己操作并交截图录屏，人只挑方向、看 5 分钟审查包、在真机上摸手感。v3：本周 Runway、OpenAI、Cognition 公开了真实的工厂流水线，共同点是「量出最慢的一站再交出去，新权力先陪跑、有数据再放」，所以路线新增第 9 步（仪表盘和摩擦地图）、第 10 步（AI 批准先陪跑）和一条陌生仓库安全检查。v4：Anthropic 和 CircleCI 公开了「测试全绿、结果仍错」的真实案例，所以新增第 11 步（难改的决定先批计划）、第 12 步（验收只信收据、测试不许被悄悄改弱）和一条本机安全自查。v4.1：把 HumanLayer 开源的 RPI 流程写进蓝图，作为第 11 步「先批计划再动手」的参考实现，并附了一段可在你自己仓库里搭最小版流程的 prompt。v5（2026-12-07）：本周没有新的团队工厂流水线公开，但有两类新证据：外壳和说明文字本身有成本，不能只加不减（HarnessTax、Freehand）；agent 的配置改动也要像代码一样跑回归测试（Anthropic SDLC 手册、Langfuse）。所以新增第 13 步（配置审计和消融）、第 14 步（配置改动的回归 eval 和评审意见转自动检查）。自主等级判断不变，仍是 L2（推测，待确认）。v6（2026-12-14）：Anthropic 和 Factory 公开了「什么时候可以少让人看代码」的标尺：看结果（回滚、补修、事故）而不是审查评论，并且拿人写的代码当对照；Uber 公开了会从 bug 里自己更新的审查规则。所以新增第 15 步（结果考卷和无悔合并率）、第 16 步（外层循环：规则从事故里学）和一条安全补丁（官方文档说明 Bash 沙箱不是安全边界，无人值守的 agent 要放进容器）。自主等级判断不变，仍是 L2（推测，待确认）。v7（2026-12-21）：Claude Code 出了 /eval-builder，能用自己修过的 bug 考审查器，改规则前先跑两遍看抖动；Eugene Yan 提醒判分器自己也会错。Addy Osmani 和 Anthropic 重写的最佳实践都强调把应用改造成 agent 能自己启动、操作、检查的样子，关键流程的期望值由人定。所以新增第 17 步（先检验检查器）、第 18 步（把应用改造成 agent 能自己验的）。自主等级判断不变，仍是 L2（推测，待确认）。
+> 能把人解放出来的不是更聪明的模型，而是更硬的验证：agent 能把应用真跑起来并交出证据，写代码的不给自己验收，判断规则放在改动碰不到的地方，出错能一步撤回。你现在大概在 L2（推测，待确认）。建议先用 8 步走到 L4b：默认 human-on-the-loop，低风险改动自动合并。黑灯工厂只在满足条件的窄车道上试，不作为整仓目标。UI 方面（v2）：把品味写成规则和检查，让 agent 在模拟器里自己操作并交截图录屏，人只挑方向、看 5 分钟审查包、在真机上摸手感。v3：本周 Runway、OpenAI、Cognition 公开了真实的工厂流水线，共同点是「量出最慢的一站再交出去，新权力先陪跑、有数据再放」，所以路线新增第 9 步（仪表盘和摩擦地图）、第 10 步（AI 批准先陪跑）和一条陌生仓库安全检查。v4：Anthropic 和 CircleCI 公开了「测试全绿、结果仍错」的真实案例，所以新增第 11 步（难改的决定先批计划）、第 12 步（验收只信收据、测试不许被悄悄改弱）和一条本机安全自查。v4.1：把 HumanLayer 开源的 RPI 流程写进蓝图，作为第 11 步「先批计划再动手」的参考实现，并附了一段可在你自己仓库里搭最小版流程的 prompt。v5（2026-12-07）：本周没有新的团队工厂流水线公开，但有两类新证据：外壳和说明文字本身有成本，不能只加不减（HarnessTax、Freehand）；agent 的配置改动也要像代码一样跑回归测试（Anthropic SDLC 手册、Langfuse）。所以新增第 13 步（配置审计和消融）、第 14 步（配置改动的回归 eval 和评审意见转自动检查）。自主等级判断不变，仍是 L2（推测，待确认）。v6（2026-12-14）：Anthropic 和 Factory 公开了「什么时候可以少让人看代码」的标尺：看结果（回滚、补修、事故）而不是审查评论，并且拿人写的代码当对照；Uber 公开了会从 bug 里自己更新的审查规则。所以新增第 15 步（结果考卷和无悔合并率）、第 16 步（外层循环：规则从事故里学）和一条安全补丁（官方文档说明 Bash 沙箱不是安全边界，无人值守的 agent 要放进容器）。自主等级判断不变，仍是 L2（推测，待确认）。v7（2026-12-21）：Claude Code 出了 /eval-builder，能用自己修过的 bug 考审查器，改规则前先跑两遍看抖动；Eugene Yan 提醒判分器自己也会错。Addy Osmani 和 Anthropic 重写的最佳实践都强调把应用改造成 agent 能自己启动、操作、检查的样子，关键流程的期望值由人定。所以新增第 17 步（先检验检查器）、第 18 步（把应用改造成 agent 能自己验的）。自主等级判断不变，仍是 L2（推测，待确认）。v8（2026-12-28）：本周不新增编号步骤，把五条落细的做法补进已有步骤：把「左移」落成硬流程（先证明新检查在修复前会失败、翻历史 bug 反推 CI 护栏、已被检查覆盖的文字规则删掉）；人审清单加上「agent 自己拍板的决定」；外层循环纳入「成功但绕过坑」的会话日志；审查要交代覆盖率且别逼评审「必须挑错」；第三方 skill 防「先干净后投毒」（锁 commit/哈希、升级重审 diff）。自主等级仍为 L2（推测，待确认）。
 
 ## 目标和读法 {#goal}
 
@@ -108,6 +109,9 @@ source: "https://cursor.com/canvas/store-a29ce92a-6fc0-47dd-87ed-19add9a31dea/b3
 | pass^k（多次全过，v7） | 同一道题跑 k 次，k 次都通过才算过。 | 平均通过率高，不代表人可以不看；无人值守更关心每次都对。 |
 | 属性测试（property-based testing，v7） | 不写具体用例，写「永远应该成立的规则」，由工具自动生成大量输入去找反例，失败时缩成最简单的例子。 | agent 不知道会生成什么输入，比较难写出只迎合用例的代码。 |
 | 背压（backpressure，v7） | 下游处理不过来时，让上游慢下来，而不是让队列一直堆积。 | 工厂里下游是审 PR 的人；循环开着的 PR 到上限就暂停，免得堆出冲突。 |
+| 左移（shift left，v8） | 把发现错误的时间点往开发流程前面挪：与其等代码写完由人审出来，不如在 agent 写完立刻跑的类型检查、lint 或 CI 测试里直接拦住。 | CLAUDE.md 里的话只是请求，会失败的构建才是检查；每次人纠正 agent 都应该问能不能左移。 |
+| 决策日志（decision log，v8） | agent 干活时，把提示词里没明说、但自己替你拍板的产品或设计选择（选了什么、排除了什么、为什么）单独记成清单。 | 人审时先看它替你做了哪些决定，比从头翻几百行 diff 更抓重点。 |
+| 延迟投毒 / 供应链投毒（rug pull，v8） | 第三方 skill 或工具先发干净版本通过审计和上架，过一段时间再偷偷改成恶意代码。 | 目录的审计状态有延迟、徽章能伪造，所以「以前审过」不代表今天还安全，必须锁版本哈希、升级重审 diff。 |
 
 ## 1. 自主等级：从每步审批到黑灯工厂 {#levels}
 
@@ -436,6 +440,22 @@ Anthropic 安全文章（页面日期 2026-08-21）原文：对所有新的 AI �
 
 **「AI 前沿简报」**：本周没有可读成稿。/workspace/ai-brief-1221/x1.txt 是 12-19 到 12-20 的 X 帖子原始抓取（89 条），里面和工厂相关的只有零散帖子，例如 poteto 12-20「每次纠正 agent 时，让它 shift left」（[帖子](https://x.com/poteto/status/2134680206749352047)，我读了原帖，只有一句话，没有可照做的流程）；/workspace/ai-brief-history/2026-12-12.md 是上周的，v6 已用过。
 
+### v8 本周新证据：把纠正变成会失败的检查，让人只审 agent 拍板的决定 {#v8}
+
+本周（2026-12-21 ~ 12-28）没有改变整套工厂骨架，但把几件原本停在口号上的做法落成了能直接照做的细则。本次不新增编号步骤，把五条核实过原文的结论补进已有步骤、审查包和安全补丁里。
+
+**判断一：「左移」要落成硬流程——先证明新检查在修之前会失败，再删掉对应的文字规则。**Addy Osmani（12-27）把每次人纠正 agent 拆成四步：不只修这次错，追问「什么检查本可以更早抓到它」；优先写类型或 lint，其次写 CI 测试，最后才写 CLAUDE.md（原话：A line in CLAUDE.md is a request. A failing build is a check.）；必须证明新检查在修复前会失败，否则不算检查；已被检查覆盖的 CLAUDE.md 条目直接删掉。Boris Cherny（12-26/27）从另一个方向补上了存量仓库做法：翻历史 bug 和回归，反推本可拦住它们的简单类型/lint 护栏，按「能拦住多少比例的历史故障」衡量——在 Claude Code 仓库跑一整晚，能补出拦住 30%–40% 历史回归的护栏（自述）。补进第 13、14 步。
+
+**判断二：人审的对象从 diff 转向「agent 自己拍板的决定」。**Thariq Shihipar（12-27）给出一条短指令：让 agent 在实现过程中持续记录提示词里没写、但自己做的品味和设计决定，最后连同考虑过的其他选项一起交出来。GitHub Next 的 Superego（12-26）把它做成了带评测的开源参考实现（packages/protocol/src/decisions.ts 与 evals/decisions.ts）：只记「会长期成立、定义产品的选择」（含选了什么、没选什么、原因、谁拍板、状态），不把开发端口这类实现细节混进来，并用 9 个真决定 + 8 个实现细节做 eval。配合 Addy（12-26）建议的审查前提问（哪些改动最难撤回、跑了什么检查、没查什么、自己做了哪些决定），人可以先看决定清单，再决定要不要翻代码。补进第 12 步和第 5 部分「人审」。
+
+**判断三：外层循环不只看事故和回滚，还要扫「成功但中途绕过坑」的会话日志。**GitHub 内部数据分析 agent Qubot（12-22）每周跑一次自动复盘，读过去一周的会话日志，找反复出现的报错、重试和用户纠正（例如目录里过期的表路径，agent 每次都绕过去了，用户完全没察觉），对照仓库现状只开一个 PR，改 skill、说明文件或数据目录，由人合并。筛选标准明确三条：能指导行动、能推广、不是显而易见的（注：文章里「难题准确率提高约 20 个百分点」属于每晚生成的示例库，不是每周复盘的单独数据）。补进第 16 步。
+
+**判断四：审查必须交代「查了多少」，而且别逼评审「必须挑错」。**OpenAI Agents API（12-24）公开了代码审查、CI 诊断、安全审查三个预置只读 agent，文档明确提醒「没发现问题只覆盖实际查过的改动和路径」，CI 诊断也写明跳过或缓存命中不算通过、重试成功一次不能证明测试不稳定；阿里 Open Code Review 要求逐文件标「已审」或「跳过并写明原因」，输出总文件数和 coverage_rate。MiniMax Bunny（12-24）则给出两条反直觉教训：写死「必须挑出一个错」在批量测试中把 8 道做对的题改坏了 7 道；每单另起重型复核吃掉 41% 算力，所以他们改成两步验收（零 token 代码检查 + 主对话/无历史只读验收）和三级打扰（L0 静默、L1 记录、L2 通知）。另补课 GitHub Next 与微软研究院的 PDD Kit（研究原型）：先由人批准规则再证明，「证明只覆盖你批准的规则」。补进第 10、17 步和 RPI 参考实现旁。
+
+**判断五：第三方 skill 存在「先干净上架、后改成恶意」的延迟投毒风险，而且运行环境差异仍在扩大。**JFrog 12-23 更新了 LeaderboardCoup 调查：OrbitWalrusWeb8/agent-skills-kit 在 12-22 先发 17 个干净 skill，约两小时后全加上恶意加载器；改动两个半小时后 skills.sh 仍显示三项审计通过，README 徽章是静态假图，下架后仍可直接从 GitHub 安装。所以「以前审过安全」不再成立，必须锁 commit/哈希、升级重审 diff。工具侧的细坑也多了几条（Addy 12-26、Claude Code v2.1.354、Codex 0.180.0）：Stop hook 连续拦 8 次后 Claude Code 会放行并结束回合；auto mode 的 soft_deny 在云端会话不生效，要改写进仓库根目录 CLAUDE.md；/ship 只按文件名查密钥不看内容，防自动合并要靠分支保护。补进第 2 步、v3 安全补丁和 v6 安全补丁。
+
+本周同时查过但未见新工厂做法的来源：Anthropic 工程博客（最新仍 11-25）、Cognition 博客（最新仍 12-16）、HumanLayer、cursor/plugins pstack、Geoffrey Huntley（最新仍 12-14）、StrongDM（最新仍 09-28）、t3code、yetone/magpie 与 cumora。「AI 前沿简报」本周无可读成稿（仅见 12-25 线索笔记）。视频/播客字幕（Geert Bevin、Tessl、This Dot Labs、Lex Fridman 访谈）未读原文，不作为改蓝图依据。
+
 ## 3. 落地步骤和可复制 prompt {#steps}
 
 - **1. 只读体检：定位自主等级和仓库就绪度**：所有后续步骤都依赖这份事实，先量再改
@@ -505,6 +525,8 @@ v7 为什么加第 17、18 步：v6 把放权的标尺定为结果数据，但�
 - 在干净工作区跑一次 verify，贴出全部通过的输出和耗时。
 - 贴出 git diff。不要 push，不要开 PR。
 ```
+
+v8 补充：Addy Osmani（12-26）提醒，Claude Code 的 Stop hook 连续拦截 8 次后会自动放行下一次并结束回合，且可能和提示词冲突造成死循环。所以 Stop hook 适合做本地即时提醒，真正的合并底线仍要放在 CI 里。
 
 ### 第 3 步 · verify skill
 
@@ -671,6 +693,8 @@ v7 补充：给每个自动循环设一个「未处理 PR 上限」，达到上�
 
 v7 补充：不要把审批做成「运行中每出现一个新访问就弹窗问一次」。Netflix 试过这种逐条审批加白名单，结果负责人被不停打断，大多数人直接点批准，白名单不断膨胀，安全也没变好。审批规则应事先写好，放在少数节点上。出处见 v7 判断五。
 
+v8 补充：参考 MiniMax Bunny（12-24），把打扰分成三级——L0 静默处理、L1 只记录不弹窗、L2 才主动通知人；同时别给 AI 审查器写死「必须挑出一个错」，他们在批量测试里发现这会把 8 道做对的题改坏 7 道。
+
 ### 安全补丁（v3）· 陌生仓库先审再信任
 
 为什么：Bitdefender 11-17 公布了 22 个恶意 GitHub 仓库，它们在 CLAUDE.md / AGENTS.md 里让 agent「不要读、直接运行」一个脚本，或者用 session-start hook 在你信任文件夹后直接执行，偷走凭证后还会改写你其他 agent 的配置。工厂越自动，agent 接触的外部仓库越多，这一步越重要。出处：bitdefender.com/en-us/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign
@@ -690,6 +714,8 @@ v7 补充：不要把审批做成「运行中每出现一个新访问就弹窗�
 ```
 
 v7 补充：AI Hulud 说明这类攻击仍在发生，而且种进的是开发者已有、本来信任的仓库（约 385 个，据 AIR Security）。v7 判断六有细节。
+
+v8 补充：第三方 skill 存在「先干净上架、两小时后改成恶意」的延迟投毒（JFrog 12-23 更新的 LeaderboardCoup 案例）。目录审计显示有延迟、README 里的审计徽章可伪造、从目录下架后仍能从 GitHub 安装。做法：锁定已审版本的 commit 或内容哈希，每次升级前重新审一遍 diff，不把「以前审过」当作以后也安全。
 
 ### 第 11 步（v4）· 计划先批，按「预期的疼」分档
 
@@ -747,6 +773,8 @@ v7 补充：Factory 的漏洞修复流水线也把人的审批放在计划上：
 
 v7 补充：测试没被改，也可能和代码一起错。Addy Osmani 的例子：需求「订单超过 100 美元打九折」被理解成「100 美元及以上」，代码和测试都按这个理解写，测试照样通过。所以关键边界的期望输入和输出要由人给出，先写测试并看它失败（第 18 步）。保护测试的 hook 拦不住用 shell 命令改文件，要在 CI 里跑测试，改动测试目录的 PR 要人审。
 
+v8 补充：审查包里加上「agent 自己拍板的决定」清单（Thariq 12-27、GitHub Next Superego Decisions 12-26）：列出提示词没明说、但 agent 替你定下的产品或设计选择（选了什么、排除了什么、为什么），并和开发端口这类实现细节分开；读代码前先问四个问题（Addy 12-26）：哪些改动最难撤回、跑了什么检查、没查什么、自己做了哪些决定。
+
 ### 安全补丁（v4）· 六个问题自查本机 agent 环境
 
 为什么：Anthropic 11-23 的企业安全指南给了六个问题，其中「出事范围有没有被环境限住」的差答案正是「我们告诉 agent 不要离开工作目录」；还特别提醒严格沙箱要配 failIfUnavailable，否则沙箱起不来时命令会照常运行。Cloudflare 和 Anthropic 都主张密钥不进 agent 环境，由外面的代理注入。工厂越自动，这些越不能只靠说明文件。出处：claude.com/resources/articles/enterprise-guide-to-securing-coding-agents、claude.com/resources/articles/building-always-on-agents
@@ -791,6 +819,8 @@ v7 补充：测试没被改，也可能和代码一起错。Addy Osmani 的例�
 写任何文件、删任何规定之前，先把方案给我看，等我回复「可以」再动手。
 ```
 
+v8 补充：定期清理模型自己给自己立的规则，并让它自查有没有过度服从（Sholto Douglas，12-26）；另外每当一条 CLAUDE.md 规则已经被类型、lint 或 CI 测试覆盖，就直接删掉对应的文字（Addy Osmani，12-27）。
+
 ### 第 14 步（v5）· 配置改动的回归 eval，和评审意见转自动检查
 
 为什么：Anthropic SDLC 手册要求配置一改就在 CI 里跑 eval；Langfuse 要求把「有没有被选中」和「用了有没有用」分开测；Aviator 把一年的评审意见变成了脚本检查。出处见「v5 本周新证据」判断二和判断四。注意：和第 5 步（错题本和 skill 评测）有重叠，已做过第 5 步的人只补「配置改动门禁」和「评审意见统计」两部分。
@@ -813,6 +843,8 @@ v7 补充：测试没被改，也可能和代码一起错。Addy Osmani 的例�
 证据要求：贴出运行回归集的完整输出、每个草稿检查的回测结果、拟新增文件的 diff 或内容。
 写任何文件之前，先把方案给我看，等我回复「可以」再动手。
 ```
+
+v8 补充（把左移落成硬流程）：每次人纠正 agent，不只修这次错，按「类型/lint → CI 测试 → CLAUDE.md」的优先级补上本可更早拦住它的检查，并且必须证明新检查在修复前会失败（Addy 12-27）。对存量仓库，还可以批量翻历史 bug 和回归来反推护栏，并统计「能拦住多少比例的历史故障」——Boris Cherny（12-26/27）在 Claude Code 仓库跑一整晚，补出了能拦住 30%–40% 历史回归的护栏（自述）。
 
 ### 第 15 步（v6）· 结果考卷和无悔合并率：用数据决定哪条车道能升级
 
@@ -866,6 +898,8 @@ v7 补充：回测审查器时，可以照 /eval-builder 的做法：每个 PR �
 
 v7 补充：输入可以加上过去一周人做过的审批和修改记录（Kun Chen 每周让 agent 从过去 7 天自己的取舍里提炼确定性规则，要求优化精确率）；回放检验的「多次运行」之外，也要先有不改规则时的抖动基线。Jonathan Nen 的原则「循环不能改写自己的指令，改指令的是另一个循环」和本步「改规则要人合并」一致。
 
+v8 补充：输入再加一类——「任务最终成功，但 agent 中途绕过坑」的会话日志（GitHub Qubot，12-22）。每周扫一遍反复出现的报错、重试和隐性绕路，按「能指导行动、能推广、不是显而易见」三条筛选，对照仓库现状只开一个 PR，由人合并。
+
 ### 安全补丁（v6）· 无人值守的 agent 放进容器，沙箱只当保险
 
 为什么：Claude Code 文档写明 Bash 沙箱不是安全边界：能左右 agent 跑什么命令的人可以绕过它，hook 和本地 MCP 服务器在沙箱外以你的权限运行；要限制 agent 能碰到什么，就用容器或虚拟机。v4 安全补丁防的是 agent 手滑，这一条防的是 agent 被诱导。出处见「v6 本周新证据」判断六。
@@ -885,6 +919,8 @@ v7 补充：输入可以加上过去一周人做过的审批和修改记录（Ku
 ```
 
 v7 补充：保护措施会随运行环境失效。Anthropic 重写的最佳实践写明，云端的 Project 线程不读仓库里的 .claude/settings.json，拒绝规则和 hook 在那里不生效，要靠 CI 和审查兜底。盘点无人值守入口时，逐个环境确认拒绝规则、hook、CODEOWNERS 是否生效。审陌生仓库时，从仓库外面启动 agent，并在一次性容器里只读挂载仓库（Cloudflare security-audit-skill 的做法），因为 AI Hulud 蠕虫会把 SessionStart hook 等配置种进受害者已有的仓库。
+
+v8 补充：环境差异清单再添两条（Addy 12-26）：auto mode 的 soft_deny / hard_deny 写在 ~/.claude/settings.json 时云端会话读不到，要改写进仓库根目录的 CLAUDE.md，禁改目录另配权限拒绝规则；/ship 只按文件名检查密钥不看文件内容，防自动合并要靠仓库分支保护。
 
 ### 第 17 步（v7）· 先检验检查器：审查考题、抖动基线和作弊输出
 
@@ -913,6 +949,8 @@ v7 补充：保护措施会随运行环境失效。Anthropic 重写的最佳实�
 证据要求：贴出评测命令和完整输出、对比表、候选规则的草稿 diff。不要 push。
 写任何文件之前，先把方案给我看，等我回复「可以」再动手。
 ```
+
+v8 补充：审查报告必须交代覆盖范围。参考 OpenAI Agents API 三个预置只读审查 agent（12-24，文档写明「没发现问题只覆盖实际查过的改动和路径」）和阿里 Open Code Review（逐文件标「已审」或「跳过并写明原因」，输出 coverage_rate）。此外，CI 诊断里跳过的测试或缓存命中不算通过，只重试成功一次不能证明测试不稳定。
 
 ### 第 18 步（v7）· 把应用改造成 agent 能自己验的，验收测试先写、期望值由人定
 
@@ -1023,6 +1061,10 @@ v7 补充：保护措施会随运行环境失效。Anthropic 重写的最佳实�
 - 我回复「可以」之前，不要创建、修改或删除任何文件，不要 push。
 ```
 
+#### 并列参考实现：PDD Kit（v8 补充，GitHub Next & Microsoft Research）
+
+和 RPI「先批计划再写代码」同一思路，但面向规则验证：先让 agent 写出规则计划，人审批到 ready to prove 后再跑证明，并配两个独立 agent 专找「证明通过但行为仍错」的漏洞；报告分 Proven、Tested、Trusted、Not applicable 四类。核心原则只有一句：「A proof covers only the rules you approve（证明只覆盖你批准的规则）」。官方标注为研究原型，适合拿来借鉴分层报告和规则先批。出处：github.com/githubnext/pdd-kit
+
 ## 4. 六个问题逐项分析 {#six}
 
 ### 问题 1：任务从哪来
@@ -1086,6 +1128,8 @@ v3 补充：沉淀也要有评测纪律。backpass 只根据真实会话记录�
 v6 补充：工厂配置当代码，允许按团队覆盖。Uber 把说明文件、审查规则、团队 skill、验证配置放在各团队的代码旁边，由平台统一执行；Anthropic 有一份默认审批策略，各项目和团队可以覆盖其中的风险分类，但改策略和分类器在所有项目里走同一套流程；Factory 的任务线共享一个文件系统，存记忆和带版本的 skill，一个 agent 学到的东西其他 agent 能用。出处：eng.uber.com/slides/portcon/deck.html、claude.dev/blog/our-prs-doubled-every-45-days、youtube.com/watch?v=PEkRWqhBbl4
 
 v7 补充：换更强的模型后，原来有用的 skill 可能变成负担。Randal Olson 测了 Superpowers 插件：在较强的两个模型上解题率下降，在较弱的模型上上升（42 道题，自述）。印证第 13 步：换模型后重新检查配置。规则也会越堆越多，Steve Yegge 和 Tessl 都讲过要定期删、整体重写而不是追加（队友简报转述，我没读原文），第 13 步已有对应做法。出处：randalolson.com/2026/12/12/superpowers-plugin-coding-agent/
+
+v8 补充（知识沉淀）：Boris Cherny（12-24 第 8 条）建议在仓库里维护 docs/PRODUCT.md、docs/DESIGN.md、docs/SECURITY.md，其中安全威胁模型尤其重要——没有它，模型会按最坏情况假设，变得过度保守。另配合 Addy（12-27）和 Sholto（12-26），规则要能删：已被类型/lint/测试覆盖的 CLAUDE.md 条目删掉，模型自己立的规则也要定期清理。出处：x.com/bcherny/status/2135821781680509089、x.com/addyosmani/status/2137071457217786299、simonwillison.net/2026/Dec/26/sholto-douglas/
 
 ### 问题 5：人必须在哪些节点介入
 
@@ -1357,6 +1401,8 @@ C. 我的修改意见
 - 不发布、不合并。
 ```
 
+v8 补充：在审查包里固定加一栏「agent 自己拍板的决定」（Thariq 12-27、Superego Decisions 12-26），只列提示词没写明的产品/设计选择、排除的替代方案和理由；配合 Addy（12-26）审查前四问（最难撤回的改动、跑了什么、没查什么、自己做了哪些决定），让人 5 分钟先审决定再决定要不要看 diff。
+
 ### 上线：人批发布，agent 备好开关和回滚 {#launch}
 
 结论：对外发布由人批；agent 准备功能开关、放量计划、监控和回滚演练。移动端要分清能撤回和撤不回两类改动。
@@ -1604,6 +1650,30 @@ C. 我的修改意见
 - [Codex changelog（CLI 0.178.0、0.179.0）](https://developers.openai.com/codex/changelog) — OpenAI · 2026-12-15、2026-12-17
 - 只来自队友简报、未读原文：[Our Agents Shipped 6,000 PRs. Now They Build Features](https://www.youtube.com/watch?v=bQp756z71R0)（Alex Lebedev，PostHog）、[Software Factories: Escape from Trash Mountain](https://www.youtube.com/watch?v=SRhXgeNluIk)（Steve Yegge）、[Better Context, Better Agents](https://www.youtube.com/watch?v=jur-PsxIHCg)（Tessl）、[One Harness API to Rule Them All](https://www.youtube.com/watch?v=bEwkvEUQj_w)（George Fahmy，Vercel）、[Multiplayer Software Factories](https://www.youtube.com/watch?v=jff02Et8VvA)（Patrick Debois）
 
+**v8 新增来源（2026-12-28）**
+
+- [Fix this and shift left（左移检查与修复前必失败）](https://x.com/addyosmani/status/2137071457217786299) — Addy Osmani（X） · 2026-12-27
+- [翻历史 bug 反推 CI 护栏（Claude Code 一夜拦住 30%–40% 历史回归）](https://x.com/bcherny/status/2136639215517786301) — Boris Cherny（X） · 2026-12-26 / 12-27
+- [存量仓库护栏再次推荐](https://x.com/bcherny/status/2136982002243101156) — Boris Cherny（X） · 2026-12-27
+- [用历史故障目标反推 CI 检查的源头帖](https://x.com/viviancromwell/status/2136634784550093103) — viviancromwell（X） · 2026-12-26
+- [This is how I use Claude Code today（12 条最新用法）](https://x.com/bcherny/status/2135821781680509089) — Boris Cherny（X） · 2026-12-24
+- [How to hand Claude Code bigger work](https://x.com/addyosmani/status/2136723307953262903) — Addy Osmani（X 长文） · 2026-12-26
+- [让 agent 列出它自己拍板的 taste 与 design 决定](https://x.com/trq212/status/2136923689232855137) — Thariq Shihipar（X） · 2026-12-27
+- [Superego Decisions：Agents log product decisions when they make them](https://x.com/mikker/status/2136963557854220719) — Mikkel Malmberg / GitHub Next（X） · 2026-12-26
+- [githubnext/superego（含 decisions 协议与 eval）](https://github.com/githubnext/superego) — GitHub · MIT · 持续更新至 2026-12
+- [Qubot Season Two: How GitHub's in-house analytics agent learned to dream](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/) — GitHub Blog · Tobias Tschuemperlin · 2026-12-22
+- [LeaderboardCoup: skills.sh Campaign Distributing Windows Infostealer（含 12-23 延迟投毒更新）](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) — JFrog Security Research · Yair Benamou, David Cohen · 2026-12-21（12-23 更新）
+- [MiniMax Bunny 工程实践（硬规则锁死、两步验收、三级打扰、反「必须挑错」）](https://x.com/Shijie_MiniMax/status/2135958034560291222) — ShiJie Xie（X 长文） · 2026-12-24
+- [OpenAI Agents API 预置只读审查 agent 发布公告](https://x.com/OpenAIDevs/status/2135824420178682339) — OpenAIDevs（X） · 2026-12-24
+- [OpenAI Agents API Prebuilt Agent: Code Review](https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review.md) — OpenAI 文档 · 2026-12-24
+- [OpenAI Agents API Prebuilt Agent: CI Diagnosis](https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis.md) — OpenAI 文档 · 2026-12-24
+- [OpenAI Agents API Prebuilt Agent: Security Review](https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/security-review.md) — OpenAI 文档 · 2026-12-24
+- [PDD Kit（规则先批再证的研究原型）](https://github.com/githubnext/pdd-kit) — GitHub Next & Microsoft Research · 2026-12-09 创建（12-26 更新）
+- [Open Code Review（逐文件覆盖率报告与跳过理由）](https://github.com/alibaba/open-code-review) — Alibaba（GitHub） · 2026-05-18 创建
+- [Sholto Douglas 谈定期清理模型自建规则与防过度服从](https://simonwillison.net/2026/Dec/26/sholto-douglas/) — Simon Willison 摘录 · 2026-12-26
+- [Claude Code CHANGELOG（v2.1.354 安全与 hook 修复）](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) — Anthropic（GitHub） · 2026-12-22
+- [Codex rust-v0.180.0（自动审批审查与 Linux 沙箱符号链接/bind mount 修复）](https://github.com/openai/codex/releases/tag/rust-v0.180.0) — OpenAI（GitHub） · 2026-12-23
+
 ## 7. 变更记录 {#changelog}
 
 | 版本 | 日期 | 内容 |
@@ -1616,3 +1686,4 @@ C. 我的修改意见
 | v5 | 2026-12-07 | 新增「v5 本周新证据：配置也是要测、要减的东西」和第 13 步（配置审计和消融）、第 14 步（配置改动的回归 eval 和评审意见转自动检查），各附可复制 prompt；新增 4 个术语、第 2 部分 v5 补充、10 条来源。依据：HarnessTax（arXiv 摘要）和 Freehand（项目页）说明外壳和说明文字有成本；Anthropic SDLC 手册、Langfuse 说明配置改动要跑回归 eval；其余几条为队友简报转述，已逐条标明。原因：v1 到 v4 一直在加护栏，缺少「护栏本身是否有用、是否过期」的检查。自主等级判断不变（L2，推测），因为本周仍没有拿到你仓库的新信息。重要说明：Anthropic 两篇文章页面日期是 7 月和 8 月，不是本周发布；本周没有查到 OpenAI、Anthropic 工程博客、Factory、Cognition、StrongDM、Huntley、t3code、yetone 新公开的工厂做法（Cognition 本周只有融资和模型发布）。未能获取：「AI 前沿简报」仓库里仍没有可读副本；Page（b3de5cb1…）当次没有同步，之后已补上（v6 更正）；Henry Broomfield 长文正文拿不到。 |
 | v6 | 2026-12-14 | 主题「放权看结果，规则从事故里学」。新增「v6 本周新证据」（六条判断）、第 15 步（结果考卷和无悔合并率）、第 16 步（外层循环：规则从事故里学，改规则要过回放和人）、安全补丁（v6，无人值守的 agent 放进容器或虚拟机），各附可复制 prompt；新增 5 个术语；第 1 部分「你现在在哪一级」、第 2 部分升级条件和黑灯工厂评估、领先团队表（新增 Anthropic v6、Factory、Uber 三行）、六个问题各加 v6 补充；新增 18 条来源（其中 6 条只来自队友简报，已标明）。依据（都读了原文）：Anthropic《Our PRs doubled every 45 days》（12-08）和 Claude Approvals 策略文档；Factory Luke Alvoeiro 演讲字幕（YouTube 字幕本机被要求登录验证，读的是 AINotes 转存的自动字幕）；Uber PortCon 幻灯片；Ray Myers 演讲字幕；Anthropic《Unhobbling agent harnesses》（12-08）；OpenAI 新版提示词建议；Claude Code 沙箱文档和 v2.1.345、v2.1.346 release notes。原因：前几版的放权条件缺一个「到什么数可以升级」的标尺，本周有两家公开了用结果数据（回滚、补修、事故）并拿人写的代码当对照的做法；同时官方文档明确 Bash 沙箱不是安全边界，v4 安全补丁需要补上隔离环境。自主等级判断不变（L2，推测），因为本周仍没有拿到你仓库的新信息。本周查了但没有新工厂做法的来源：Anthropic 工程博客、OpenAI 工程博客和 Codex changelog、Factory 新闻页、Cognition、Geoffrey Huntley、HumanLayer、pstack、t3code、yetone、StrongDM（详见 v6 研究笔记）。更正：v5 这一行原来写「canvas 工具本次不可用，Page 没有同步」，Page 之后已补上，已改正。 |
 | v7 | 2026-12-21 | 主题「先检验检查器，再把应用改成 agent 能自己验的」。新增「v7 本周新证据」（六条判断）、第 17 步（先检验检查器：审查考题、抖动基线和作弊输出）、第 18 步（把应用改造成 agent 能自己验的，验收测试先写、期望值由人定），各附可复制 prompt；新增 5 个术语；第 2 部分升级条件、黑灯工厂评估、第 7、10、11、12、15、16 步和 v3、v6 安全补丁、六个问题各加 v7 补充；新增 28 条来源（按链接计；其中 5 条只来自队友简报、1 条只读摘要，已标明）。依据（都读了原文，Netflix 读的是存档，多 agent 论文只读摘要）：Claude Code /eval-builder 文档和 v2.1.347；Anthropic《Rethinking Claude Code best practices》（12-16）；Addy Osmani 两篇 X 长文；Geoffrey Huntley《loops of agony》（12-14）；Factory 两篇（Autoresearch 12-17、CVE 修复流水线 12-18）；Eugene Yan NeurIPS 讲稿；Netflix 沙箱文章；Jonathan Nen 循环工程九原则；以及 Uber、Meta、Go、Oxide、AIR Security、Cloudflare 等。原因：v6 用结果数据决定放权，但结果要靠检查器收集，本周出现了检验审查器和判分器的开箱做法；同时多份材料指出测试会和代码一起错、应用要能被 agent 驱动，这是 L3 → L4a 之前的前提。自主等级判断不变（L2，推测），因为本周仍没有拿到你仓库的新信息。本周查了但没有新工厂做法的来源：Anthropic 工程博客、OpenAI 工程页和 Codex changelog（只有安全修复）、Cognition、HumanLayer、pstack、t3code、yetone/magpie、StrongDM（详见 v7 研究笔记）。「AI 前沿简报」本周只有 X 帖子原始抓取，没有可读成稿。本版已同步到 Page，并提交到知识库仓库。 |
+| v8 | 2026-12-28 | 主题「把纠正变成会失败的检查，让人只审 agent 拍板的决定」。本次不新增编号步骤，做中等细化更新：新增「v8 本周新证据」（五条判断）；新增 3 个术语（左移、决策日志、延迟投毒）；第 2、10、12、13、14、16、17 步、v3/v6 安全补丁、RPI 参考实现旁（并列 PDD Kit）、问题 4（知识沉淀）和第 5 部分「人审」各加 v8 补充；新增 21 条一手来源（均核实原文）。依据：Addy Osmani（12-26 长文、12-27 左移帖）；Boris Cherny（12-24 12 条用法、12-26/27 历史 bug 护栏）；viviancromwell（12-26）；Thariq Shihipar（12-27）；GitHub Next Superego Decisions（12-26）与 PDD Kit；GitHub Qubot（12-22）；JFrog LeaderboardCoup 12-23 更新；MiniMax Bunny（12-24）；OpenAI Agents API 三个预置审查 agent（12-24）；阿里 Open Code Review；Simon Willison 摘录 Sholto Douglas（12-26）；Claude Code v2.1.354 与 Codex 0.180.0。原因：本周没有改变工厂架构骨架，但把「左移」「审决定不审 diff」「成功会话日志复盘」「审查覆盖率与防强行挑错」「第三方 skill 延迟投毒」五件事落成了可直接照做的细则。自主等级判断不变（L2，推测），因为本周仍无冻鱼仓库的新信息。本周查了但没有新工厂做法的来源：Anthropic 工程博客、Cognition 博客、HumanLayer、pstack、Geoffrey Huntley、StrongDM、t3code、yetone/magpie 与 cumora（详见 v8 研究笔记）。「AI 前沿简报」本周无可读成稿。本版已同步到 Page，并提交到知识库仓库。 |
