@@ -774,3 +774,26 @@ from:Kubai087 (999 OR Prompt OR 提示词)
 - 本周主线是 Anthropic 12-16/17 发布的《Rethinking Claude Code best practices》：重点从 prompt 转到配置（auto mode、deny 规则、Stop hook、CI、新会话审查）。X 上大量二手解读帖，只收官方原文。
 - 卡兹克本周以 3D 复原作品和多模态玩法为主，只有圆明园工作流长文里有可复制 prompt。
 
+
+
+## 2026-12-28 巡查新增
+
+### Good Prompts（goodprompts.bot，X 编码 prompt 索引站）
+
+- 链接：[https://goodprompts.bot/](https://goodprompts.bot/)；GitHub：[tomquirk/good-prompts](https://github.com/tomquirk/good-prompts)
+- 类型：community_prompt_library　领域：coding_agent　建议频率：monthly
+- 为什么值得看：专门收录 X 上高赞的 Claude Code / Codex 一句话实操 prompt（2026-12 核实时约 69 条），按测试验证、性能、代码清理、UI 压测分类，标注原帖赞数和作者。适合作为发现入口，**收录前仍须追到 X 原帖和评论区核实全文**。
+- 怎么巡查：每月看一次站内新增高赞条目，逐条用内置 X 工具回查原帖和评论区。
+- 质量信号：2026-12-28 核实可访问，站内多条来自 @poteto、@steveruizok、@emilkowalski_ 等一线实践者。
+
+### Cuvii 排版笔记（中文/中英文混排参考，@thecuvii）
+
+- 链接：[https://cuvii.dev/notes/typography](https://cuvii.dev/notes/typography)；X：[https://x.com/thecuvii/status/2136203006785822774](https://x.com/thecuvii/status/2136203006785822774)
+- 类型：blog　领域：design　建议频率：ad-hoc
+- 为什么值得看：讲清中英文混排、字号视觉大小、标题正文层级、行高字距的实战排版笔记，可直接作为「参考文章」喂给 coding agent 调样式（见 `dotey-design-article-visual-diff`）。
+- 质量信号：2026-12-24 原帖约 2.4 千赞 / 4.1 千收藏；宝玉实测喂给 Agent 调文档页排版有效。
+
+### 本周巡查备注（2026-12-28）
+
+- 本周（2026-12-21 至 12-28）主线是 Opus 5.6 发布后一线大牛的实战转向：Boris Cherny 12-23 发 8.3 万赞长串（核心：别再手把手规定步骤，给结果/数据源/量化指标 + 端到端自检），12-26/27 发「翻历史 bug 做 CI 护栏」；Addy Osmani + @poteto 把「shift left（前置检查 + 证明不带修复会报红）」打成高频口令；补收 Matt Pocock 两条高实用「Prompt of the day」（单向门 PR 一拆二、新技术草稿 PR 六维打分）及宝玉「参考设计文 + 改前/改后对比图报告」工作流。
+- Geoffrey Huntley 12-14《loops of agony》主打 Antithesis + Bombadil/Hegel 混沌故障注入，偏重分布式/高 token 投入，暂未入主库。
