@@ -760,3 +760,16 @@
   - **移出每周轮询（-3，X 列表 0 移出）**：`aihero.dev` RSS（停更超 7 个月，最近更新 2026-05-16，由 `mattpocock/skills` 覆盖）；CS146S Fall 2026 作业仓库 `mihail911/modern-software-dev-assignments`（停更 34 天，最近更新 2026-11-24，Fall 2026 结课转参考归档，继续跟进 `@mihail_eric`）；Airbnb Engineering RSS（停更 40 天，最近更新 2026-11-18，转低频观察）。
   - **句柄备注更新**：`@aiDotEngineer` → `@AIE`。
   - **附注**：官方插件市场（`claude-plugins-official` 316 个、`openai/plugins` 65 个）较 12-24 无新增；`@mattpocockuk` 因公告停更至 2027-01-01（距回归仅 4 天）暂保留至下周一复查。
+
+## 2026-12-29 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 三个基础决策 skills：design-principles / project-goals / empirical-research | https://x.com/poteto/status/2137630422595231887 | lauren（@poteto） | 设计原则、成功指标与实证调研（已介绍） |
+| Should you rewrite your whole test suite? | https://fin.ai/blog/should-you-rewrite-your-whole-test-suite · https://x.com/thorstenball/status/2137508590424625307 | John McDowell（Fin）；Thorsten Ball（@thorstenball） | 记录旧测试行为后重写更快的测试（已介绍） |
+| MrLesk/Backlog.md（补课） | https://github.com/MrLesk/Backlog.md | MrLesk | 7,950★；Git 内 Markdown 任务板，规格、计划、代码三个审查点（已介绍） |
+| My little software factory | https://obryant.dev/p/little-software-factory/ | Jacob O'Bryant | agent 独立账号只能提交 PR，人负责合并（已介绍） |
+| michaelshimeles/rstack（补课） | https://github.com/michaelshimeles/rstack | michaelshimeles | 1,663★；按改动类型提供验证证据的工作流（已介绍） |
+| What Happens After the AI Pilot（补课） | https://www.youtube.com/watch?v=4Az77VWto6k | Mashrur Hossain（OpenAI） | AI DevCon New York 2026；已读完整字幕（已介绍） |
+
+- 来源变动日志（2026-12-29）：未新增或移出活跃来源，X 列表不变。以上内容链接按当日简报收录；补课仓库已加入 watchlist。
+  - **附注**：官方插件市场（claude-plugins-official 316 个、openai/plugins 65 个）较 2026-12-28 无数量变化。
