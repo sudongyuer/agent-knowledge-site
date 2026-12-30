@@ -65,3 +65,4 @@
 | 2026-12-27 | Poka-yoke（防呆设计 / 防错机制）· 不要靠提示词叮嘱「下次小心」，而是用类型约束、lint 规则、CI 检查把错误做成「根本写不进去或立刻卡住」（与 12-21 左移、11-06 确定性 hooks、11-21 棘轮相关；Boris Cherny 历史 bug 爬山补护栏、Sholto Douglas 警惕文字规则过度服从） | https://en.wikipedia.org/wiki/Poka-yoke ；https://x.com/bcherny/status/2136639215517786301 |
 | 2026-12-28 | 多路采样（Best-of-N Sampling）· 对复杂 bug 或难任务，并行启动 N 路独立尝试（如在 N 个 Git worktree 里各自写补丁），再用确定性测试或独立裁判挑出最优解；本质是用推理期算力换一次通过率（结合 Git worktree、Subagent 与 Evals/自动验证；chen9965/shift 双盲 Arena 实战） | https://arxiv.org/abs/2407.21787 ；https://github.com/chen9965/shift |
 | 2026-12-29 | 最小权限（Principle of Least Privilege）· 只给 agent 完成当前任务所必需的权限 | https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html |
+| 2026-12-30 | Compaction（上下文压缩）· 对话太长时，把前文压成一份摘要再继续；摘要可能丢掉目标、约束和细节 | https://code.claude.com/docs/en/context-window ；https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html |

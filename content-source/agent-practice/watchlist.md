@@ -773,3 +773,15 @@
 
 - 来源变动日志（2026-12-29）：未新增或移出活跃来源，X 列表不变。以上内容链接按当日简报收录；补课仓库已加入 watchlist。
   - **附注**：官方插件市场（claude-plugins-official 316 个、openai/plugins 65 个）较 2026-12-28 无数量变化。
+
+## 2026-12-30 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| 并行 agent 流水线：盲写、盲审、唯一合并队列 | https://x.com/poteto/status/2137749795133354178 | lauren（@poteto） | 7 天数据图；与 12-29 三个决策 skills 同一项目的后续（已介绍） |
+| Can You Master a Tool You Can't Understand? | https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html | Drew Breunig | Claude Code 压缩提示变化，摘要更像路径索引（已介绍） |
+| 用户角色测试提示 | https://x.com/shantanugoel/status/2137900534778733041 | Shantanu Goel（@shantanugoel） | 多角色 subagent 端到端试用（已介绍） |
+| getpaseo/paseo（补课） | https://github.com/getpaseo/paseo | Paseo 项目；@dotey 推荐 | 约 29,259★；每任务独立 workspace 和 worktree（已介绍） |
+| Software Factories Are a Discipline, Not a Technology | https://www.youtube.com/watch?v=wiK2SV3gkCo | Massimo Re Ferre（AWS） | AI DevCon New York 2026；已读字幕（已介绍） |
+
+- 来源变动日志（2026-12-30）：未新增或移出 X 列表成员。以上内容链接按当日简报收录；Paseo 仓库加入 watchlist。
+  - **附注**：官方插件市场 claude-plugins-official 316 个，与 2026-12-29 快照一致；openai/plugins 的 plugins 目录 65 个。
