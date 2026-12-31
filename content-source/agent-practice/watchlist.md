@@ -785,3 +785,15 @@
 
 - 来源变动日志（2026-12-30）：未新增或移出 X 列表成员。以上内容链接按当日简报收录；Paseo 仓库加入 watchlist。
   - **附注**：官方插件市场 claude-plugins-official 316 个，与 2026-12-29 快照一致；openai/plugins 的 plugins 目录 65 个。
+
+## 2026-12-31 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| pi-roam-feedback：脚本跑常规 + 无工具隔离 + 每轮 handoff | https://github.com/badlogic/pi-roam-feedback | Mario Zechner（@badlogicgames） | X 列表原帖 2138386846942122292；双模型隔离与定时 handoff 实战（已介绍） |
+| 5 Questions Engineering Leaders Should Ask to Drive ROI | https://www.langchain.com/blog/engineering-leaders-roi | Alexander Lunev（LangChain 工程副总裁） | 单任务/单合并 PR 成本归因，一半 Claude Code 支出未落成 PR（已介绍） |
+| 交互式网页/可视化工程避坑清单 | https://x.com/samwho/status/2138314134546440269 | Sam Rose（@samwho）；@dotey 推荐 | 2,800+ 收藏；直接喂给 agent + Chrome DevTools MCP 压测 60fps（已介绍） |
+| FastAPI 原生 MCP（FastMCP）与 uvx library-skills | https://fastapi.tiangolo.com/tutorial/mcp/ | Sebastián Ramírez / FastAPI 官方 | HN 232 分（item 51086720）；app.mcp() + fastmcp CLI 验证（已介绍） |
+| jarrodwatts/claude-hud（补课） | https://github.com/jarrodwatts/claude-hud | Jarrod Watts | 约 29,460★，MIT，12-30 活跃；状态栏常驻上下文占用/工具/subagent（已介绍） |
+
+- 来源变动日志（2026-12-31）：未新增或移出 X 列表成员。以上内容链接按当日简报收录；`jarrodwatts/claude-hud` 补课仓库加入 watchlist。
+  - **附注**：官方插件市场 `anthropics/claude-plugins-official`（最近提交 2026-12-18）和 `openai/plugins`（最近提交 2026-12-23）较前一日无新提交；AI Engineer 频道 12-29/12-30 上传的 3 条短片均截自 11-29、12-08、12-13 已整理过的完整演讲，已去重。
