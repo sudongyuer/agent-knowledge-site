@@ -797,3 +797,14 @@
 
 - 来源变动日志（2026-12-31）：未新增或移出 X 列表成员。以上内容链接按当日简报收录；`jarrodwatts/claude-hud` 补课仓库加入 watchlist。
   - **附注**：官方插件市场 `anthropics/claude-plugins-official`（最近提交 2026-12-18）和 `openai/plugins`（最近提交 2026-12-23）较前一日无新提交；AI Engineer 频道 12-29/12-30 上传的 3 条短片均截自 11-29、12-08、12-13 已整理过的完整演讲，已去重。
+
+## 2027-01-01 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| It's time to fix your agent's verification loop | https://x.com/BHolmesDev/status/2138010573598032078 | Ben Holmes（@BHolmesDev） | 验证要瘦、快、牢；Addy Osmani 补充漏检后改进验证（已介绍） |
+| A database written in blood | https://clickhouse.com/blog/a-database-written-in-blood | Al Brown（ClickHouse） | 短章程、随机 SQL 对照、误标通过、优化前先补可观测性（已介绍） |
+| How Manus evaluates models across tasks | https://manus.im/blog/how-manus-evaluates-models-across-tasks | Manus 工程团队 | 一次只评一个维度；交付物评审与会话评审分开（已介绍） |
+| Rebuilding PayPal's Chargehound in One Week with a Coordinated Multi-Agent Workflow | https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/ | Sergio De Simone（InfoQ）；Padam Sandhu（PayPal） | 先统一底座，隔离功能目录，新旧页面对照，先建验证框架（已介绍） |
+| Shopify 90-day Storefront Renderer rewrite in Rust（补课） | https://shopify.engineering/rust | Logan Martel（Shopify Engineering） | 语言无关 JSON 规格、known_failure、共享留言板认领（已介绍） |
+
+- 来源变动日志（2027-01-01）：未新增或移出 X 列表成员。Ben Holmes（@BHolmesDev）记入 candidates.md 观察。以上内容链接按当日简报收录。

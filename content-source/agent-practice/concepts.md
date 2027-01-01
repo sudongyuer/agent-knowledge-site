@@ -67,3 +67,4 @@
 | 2026-12-29 | 最小权限（Principle of Least Privilege）· 只给 agent 完成当前任务所必需的权限 | https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html |
 | 2026-12-30 | Compaction（上下文压缩）· 对话太长时，把前文压成一份摘要再继续；摘要可能丢掉目标、约束和细节 | https://code.claude.com/docs/en/context-window ；https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html |
 | 2026-12-31 | Dual LLM Pattern（双模型隔离）· 把「带工具能动手」的特权模型和「读外部不可信文本」的无工具隔离模型物理拆开，防止提示词注入（与 10-29 Lethal trifecta、11-25 沙箱、12-29 最小权限互补；pi-roam-feedback 一线落地） | https://simonwillison.net/2023/Apr/25/dual-llm-pattern/ ；https://github.com/badlogic/pi-roam-feedback |
+| 2027-01-01 | Task charter（任务章程）· 给 agent 一份约 50 行、只写目标、验收、退出条件、重点和忽略项的短说明，不提前写死怎么做（与 11-05 规格驱动开发相关；ClickHouse Al Brown 从长规格改成短章程） | https://clickhouse.com/blog/a-database-written-in-blood |
