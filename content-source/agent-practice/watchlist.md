@@ -808,3 +808,16 @@
 | Shopify 90-day Storefront Renderer rewrite in Rust（补课） | https://shopify.engineering/rust | Logan Martel（Shopify Engineering） | 语言无关 JSON 规格、known_failure、共享留言板认领（已介绍） |
 
 - 来源变动日志（2027-01-01）：未新增或移出 X 列表成员。Ben Holmes（@BHolmesDev）记入 candidates.md 观察。以上内容链接按当日简报收录。
+
+## 2027-01-02 新增
+| 名称 | 链接 | 作者 | 备注 |
+| --- | --- | --- | --- |
+| Decisions as a unit across the skills (trial) | https://github.com/mattpocock/skills/pull/1622 | Matt Pocock（@mattpocockuk） | 决策审查草稿，尚未合并；决策单独记账，人审决定而不是逐行看代码（已介绍） |
+| AI Skills for UI 2.0 | https://aiforui.dev/skills/changelog | Emil Kowalski（@emilkowalski） | 23 个 skill 收到 17 个，相近动画 skill 合成 improve-animations（已介绍） |
+| 用真实 agent 会话做 eval | https://x.com/kunchenguid/status/2139104579002446326 | Kun Chen（@kunchenguid） | 先设计评测，再用留出集改进（已介绍） |
+| Agents Don't Hallucinate | https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/ | Armin Ronacher（@mitsuhiko） | 循环里的错误反馈能纠正猜测；报错清楚时可以少写事先说明（已介绍） |
+| Open Factory Spec（补课） | https://github.com/warpdotdev/open-factory-spec | Ben Holmes / Warp | 约 2,165★；工厂配置版本化，scorers 与 benchmarks（已介绍） |
+| How Booking.com Is Moving to an Agentic SDLC（补课） | https://www.youtube.com/watch?v=A-exnW0115U | Valerio Panzica（Booking.com） | AI DevCon New York 2026；已读字幕（已介绍） |
+
+- 来源变动日志（2027-01-02）：未新增或移出 X 列表成员。以上内容链接按当日简报收录；Open Factory Spec 仓库加入 watchlist。
+  - **附注**：官方插件市场 anthropics/claude-plugins-official 最近提交仍是 2026-12-18，openai/plugins 最近提交仍是 2026-12-23。
